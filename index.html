@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Installer Horizon</title>
+<meta name="description" content="Ajoute ton tableau de bord Horizon à ton écran d’accueil.">
+<meta name="theme-color" content="#140e1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horizon">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<script>
+if(navigator.standalone || matchMedia('(display-mode: standalone)').matches)location.replace('./horizon.html')
+let invitation
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();invitation=e;document.getElementById('install')?.removeAttribute('hidden')})
+</script>
+<script defer src="./boot.js"></script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--pink:#ffabcf;--sub:#d5c1d5;--rim:#ffdeed24}
+body{margin:0;color:#fff4f8;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 74% 44%,#6e375a88,transparent 48%),radial-gradient(ellipse at 0% 12%,#431b384d,transparent 44%),#140e1b;-webkit-font-smoothing:antialiased}
+main{width:min(1080px,89%);min-height:100svh;margin:auto;display:grid;grid-template-columns:52% 48%;align-items:center;padding:44px 0}
+article{z-index:1;max-width:530px}
+.brand{display:flex;align-items:center;gap:12px;font:30px Georgia,serif;letter-spacing:-1px}
+.brand img{width:53px;border-radius:26%;box-shadow:0 6px 24px #0f051e66,inset 0 0 0 1px var(--rim)}
+h1{font:normal clamp(48px,5.1vw,76px)/1.01 Georgia,serif;letter-spacing:-.055em;margin:36px 0 16px}
+em{color:var(--pink);font-weight:400}
+p{color:var(--sub);margin:0 0 25px;max-width:430px;text-wrap:pretty}
+nav{display:inline-flex;background:#10071377;padding:4px;gap:3px;border:1px solid var(--rim);border-radius:24px}
+button,a{font:inherit;color:inherit;cursor:pointer;border:none;background:none;text-decoration:none}
+button{color:var(--sub);font-size:14px;padding:8px 17px;border-radius:30px;font-weight:550}
+button[aria-pressed=true]{color:white;background:#ffffff1a;box-shadow:inset 0 1px #ffffff30}
+ol{list-style:none;padding:0;display:grid;gap:16px;margin:26px 0}
+li{display:flex;align-items:center;gap:15px;color:var(--sub);font-size:15px}
+li i{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:14px;background:#ffabd513;color:var(--pink);border:1px solid var(--rim)}
+strong{color:#fff4f8;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(130deg,#ffcee3,#ff98c2);color:#360e29;border-radius:27px;font-size:15px;font-weight:620;padding:14px 22px}
+.cta:hover{filter:brightness(1.06)}
+#install:not([hidden])+a{background:none;color:var(--pink);padding-inline:0}
+[hidden]{display:none!important}
+small{display:block;color:#bea9c1;font-size:12px;margin-top:18px;max-width:420px}
+aside{display:grid;place-items:center;position:relative;isolation:isolate}
+.phone{width:min(315px,29vw,38vh);padding:7px;background:linear-gradient(135deg,#edb5c9,#392842 31%,#150e19 69%,#d089b7);border:2px solid #110c14;border-radius:14% / 7%;box-shadow:0 40px 64px #07000da1,0 0 95px #f992bb24;transform:rotate(5deg)}
+.phone img{display:block;width:100%;border-radius:12% / 5.8%;border:5px solid #0a060d}
+.orbit{position:absolute;width:110%;height:auto;color:#ffbad7;z-index:-1;overflow:visible}
+.orbit ellipse{stroke:currentColor;fill:none;stroke-opacity:.34}
+.star{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.star{animation:light 3.2s ease-in-out infinite alternate}.star:nth-of-type(even){animation-delay:-2s}@keyframes light{to{opacity:.42;transform:scale(.7)}}}
+@media(max-width:850px){main{grid-template-columns:58% 42%}li{font-size:14px}button{padding-inline:12px}}
+@media(max-width:700px){
+ main{display:block;max-width:480px;padding:max(27px,env(safe-area-inset-top)) 0 55px}
+ .brand{font-size:25px}.brand img{width:44px}h1{font-size:clamp(39px,10.5vw,55px);margin:28px 0 14px}
+ p{font-size:15px;margin-bottom:20px}ol{margin:22px 0;gap:14px}
+ nav{width:100%}nav button{flex:1;padding-inline:4px}
+ li{gap:12px}li i{width:36px;height:36px}
+ .cta{width:100%}.actions{gap:0}aside{margin-top:52px}.phone{width:64%;transform:rotate(2deg)}.orbit{width:99%}
+}
+</style></head>
+<body><main><article>
+<div class="brand"><img src="./apple-touch-icon.png" alt="">Horizon</div>
+<h1>Ton quotidien,<br><em>à portée de main.</em></h1>
+<p>Retrouve ton agenda, tes habitudes et ton journal en un geste. Ajoute Horizon à ton écran d’accueil.</p>
+<nav aria-label="Choisir ton appareil">
+<button data-guide="ios" aria-pressed="true">iPhone / iPad</button>
+<button data-guide="android">Android</button>
+<button data-guide="desktop">Ordinateur</button>
+</nav>
+<ol id="steps" aria-live="polite"></ol>
+<div class="actions">
+<button class="cta" id="install" hidden>Installer Horizon</button>
+<a class="cta" href="./horizon.html">Ouvrir dans le navigateur <span aria-hidden="true">↗</span></a>
+</div>
+<small>Les données restent sur cet appareil, sans synchronisation. Installe Horizon avant ta première saisie.</small>
+<small id="offline" role="status"></small>
+</article>
+<aside aria-label="Aperçu de l’application">
+<svg class="orbit" viewBox="0 0 510 630" aria-hidden="true">
+<defs><path id="spark" d="M0-15Q1-1 11 0Q1 1 0 15Q-1 1-11 0Q-1-1 0-15" fill="currentColor"/></defs>
+<ellipse cx="255" cy="315" rx="231" ry="276" stroke-dasharray="2 7"/>
+<ellipse cx="255" cy="315" rx="275" ry="116" transform="rotate(-32 255 315)"/>
+<g class="star"><use href="#spark" x="48" y="152"/><use href="#spark" x="443" y="505"/></g>
+<g class="star"><use href="#spark" x="478" y="296"/><use href="#spark" x="26" y="424"/></g>
+<circle fill="currentColor" cx="70" cy="114" r="3"/><circle fill="currentColor" cx="468" cy="423" r="4"/>
+</svg><div class="phone"><img src="./apercu.webp" alt="Accueil Horizon avec la courbe solaire et les widgets du jour"></div>
+</aside></main>
+<script>
+const symbols={
+ share:'M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3',
+ add:'M9 12h6m-3-3v6M7 4h10q3 0 3 3v10q0 3-3 3H7q-3 0-3-3V7q0-3 3-3Z',
+ ok:'M4 13l5 5L20 6',
+ more:'M12 5h.1M12 12h.1M12 19h.1',
+ install:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'
+}
+const guides={
+ ios:[['share','Dans <strong>Safari</strong>, touche <strong>Partager</strong>.'],['add','Choisis <strong>Sur l’écran d’accueil</strong>.'],['ok','Confirme avec <strong>Ajouter</strong>.']],
+ android:[['more','Dans <strong>Chrome</strong>, ouvre le menu <strong>⋮</strong> en haut à droite.'],['add','Choisis <strong>Ajouter à l’écran d’accueil</strong>, puis <strong>Installer</strong> si proposé.'],['ok','Confirme, puis touche l’icône <strong>Horizon</strong> pour commencer.']],
+ desktop:[['more','Dans <strong>Chrome</strong>, ouvre le menu <strong>⋮</strong> en haut à droite.'],['install','Va dans <strong>Caster, enregistrer et partager</strong>, puis <strong>Installer la page en tant qu’appli</strong>.'],['ok','Confirme avec <strong>Installer</strong>. Tu pourras ouvrir Horizon depuis tes applications.']]
+}
+const buttons=document.querySelectorAll('nav button')
+function show(key){
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.guide===key))
+ document.getElementById('steps').innerHTML=guides[key].map(([icon,body])=>`<li><i><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${icon==='more'?3.2:1.75}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${symbols[icon]}"/></svg></i><span>${body}</span></li>`).join('')
+}
+buttons.forEach(b=>b.onclick=()=>show(b.dataset.guide))
+const ua=navigator.userAgent
+show(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'desktop')
+const install=document.getElementById('install')
+install.hidden=!invitation
+install.onclick=async()=>{
+ if(!invitation)return
+ const prompt=invitation
+ invitation=null;install.hidden=true
+ await prompt.prompt()
+}
+window.addEventListener('appinstalled',()=>{install.hidden=true;document.getElementById('offline').textContent='Horizon est installé. Ouvre son icône pour commencer.'})
+</script></body></html>
