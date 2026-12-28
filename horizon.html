@@ -1231,6 +1231,35 @@ body #lueur.distractionFree{
 #home .tile.inStack .pager button{touch-action:manipulation}
 #home .tile.inStack .pager .dot{min-width:5px}
 #home .tile.inStack .pager{overflow-x:auto;scrollbar-width:none}
+[hidden]{display:none!important}
+#lost,#demoBar,#dateBar,.rescue{padding:14px 18px;border-radius:20px;background:var(--card,#fff);color:var(--ink,#30273f);margin:10px auto}
+#lost{position:fixed;inset:auto 12px max(16px,env(safe-area-inset-bottom));max-width:530px;background:#ffe5cf;color:#541f12;box-shadow:0 6px 32px #0002;z-index:2147483647}
+dialog #lost{position:sticky;bottom:0}
+#demoBar,#dateBar{text-align:center;background:var(--soft,#eee6fc)}
+#lost button,#dateBar button,.dataPage a{font-weight:bold;text-decoration:underline;padding:8px}
+.emptyAction{display:flex;width:100%;gap:10px;justify-content:center;align-items:center;padding:24px 6px;color:var(--main)}
+.dataPage :is(.upload,.soft,.revise,a),.rescue button,form .revise{display:block;width:100%;margin:12px auto;text-align:center;padding:10px}
+.dataPage pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#habits .hrow{grid-template-columns:minmax(64px,1fr) repeat(7,24px);gap:clamp(2px,.7vw,5px)}
+#habits .hrow button{min-height:28px}
+#habits .hrow .tick{width:24px;height:24px;min-height:24px}
+#habits .hrow button:first-child{overflow-wrap:anywhere;white-space:normal}
+#habits .hrow button:disabled{cursor:default}
+.tile.moreBelow::after{content:"⌄";position:absolute;bottom:4px;right:50%;transform:translateX(50%);background:var(--ink,#372950);color:var(--card,#fff);box-shadow:0 2px 6px #0002;border-radius:15px;line-height:14px;height:18px;width:32px;text-align:center;pointer-events:none}
+#bookroom .filterBooks{flex-wrap:wrap}
+.readingLog .soft{margin-top:12px}
+#modal .choice span{overflow-wrap:anywhere}
+#modal .choice small{display:block}
+@media(max-width:365px){#habits .hrow button:first-child svg{display:none}#home #habits{padding-inline:10px}}
+
+.trackHead h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.trackHead button{min-width:26px;min-height:26px}
+.track.reached h2:after{right:auto;left:5px;top:8px}
+#lost[hidden]{display:none!important}
+#lost{max-height:40vh;overflow:auto}
+#modal .choice strong{flex-shrink:0}
+.tile.moreBelow.inStack::after{bottom:38px}
+.selectedDate{display:flex;margin:8px auto 16px}#lueur.distractionFree .selectedDate{display:none}
 </style><!--MIT License
 
 Copyright (c) 2020-2026 Paweł Kuna
@@ -1452,13 +1481,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <header><div class="wrap row">
 <button class="brand" data-do="home"><i id="mark"></i>Horizon</button>
 <nav id="nav" aria-label="Navigation principale"></nav>
-<div class="row right"><button id="customize" aria-label="Personnaliser le tableau de bord" title="Personnaliser" data-do="editBoard"><i data-i="adjustments-horizontal"></i><span>Modifier</span></button><button class="appearance" data-do="themes"><i data-i="palette"></i><span>Apparence</span></button><button data-do="rpg" aria-label="Mon personnage" class="user">H</button></div>
+<div class="row right"><button id="customize" aria-label="Personnaliser le tableau de bord" title="Personnaliser" data-do="editBoard"><i data-i="adjustments-horizontal"></i><span>Modifier</span></button><button class="appearance" data-do="themes"><i data-i="palette"></i><span>Apparence</span></button><button data-do="data" aria-label="Mes données et sauvegardes" title="Mes données" class="user">H</button></div>
 </div><div class="wrap" id="editBar"></div></header>
-<main class="wrap" id="home">
+<div id="lost" role="alert" hidden><span></span><button data-do="export">Exporter</button></div>
+<div id="demoBar" hidden>Démo temporaire · <a href="./horizon.html">Quitter</a></div>
+<main class="wrap" id="home"><div id="dateBar" hidden></div>
 <div id="overview"><div class="intro"><div><h1 id="date"></h1><div id="welcome">Bienvenue sur Horizon</div></div>
 <button id="xp" data-do="rpg"><svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" stroke="var(--line)" stroke-width="5" fill="none"/><circle id="xpRing" cx="24" cy="24" r="20" stroke="var(--main)" stroke-width="5" fill="none" stroke-linecap="round" transform="rotate(-90 24 24)" pathLength="100"/><path d="M25 10 14 26h8l-1 12 13-18h-9Z" fill="var(--main)"/></svg><span><b id="level"></b><small></small></span><i data-i="chevron-right"></i></button></div>
 <section id="weather">
-<div class="solar-top"><div><div class="solar-title"><i data-i="sunset"></i><span id="forecast"></span></div><strong id="nextTime"></strong></div>
+<div class="solar-top"><div><div class="solar-title"><i data-i="sunset"></i><small>Simulation</small><span id="forecast"></span></div><strong id="nextTime"></strong></div>
 <button id="cycle" data-do="cycle" title="Simuler une journée"></button></div>
 <div class="orbit"><svg viewBox="0 0 360 122" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true">
 <defs>
@@ -1515,6 +1546,7 @@ function journalPage(){
  ${B('shelf',I('books')+'<span>Bibliothèque</span>','shelfBtn','Bibliothèque')}
  <div class="row end">${B('machine',I('keyboard')+'<span>Machine à écrire</span>','machineBtn','Machine à écrire')} ${B('lamp',I('lamp')+'<span>Lampe</span>','lamp','Lampe de lecture')}
  ${brightness('large')} ${B('focus',I(writingFocus?'minimize':'maximize')+'<span>'+(writingFocus?'Quitter':'Concentration')+'</span>','zen','Mode concentration')}</div></div>
+ ${date===today?'':B('selectedDay','Afficher le '+fmt(date,{dateStyle:'long'})+' sur le tableau de bord','soft selectedDate')}
  <div class="studio"><div class="collection">
  <div class="shelfTitle"><h2>Mes carnets</h2>${B('noteToday',I('calendar',16)+'Aujourd’hui','toNow')}</div>
  <div class="volumes">${arr(12,i=>{
@@ -1536,16 +1568,17 @@ function journalPage(){
  const editor=$('#note'),paper=$('.stationery')
  editor.value=entry.journal||''
  $('#noteDate').onchange=e=>{if(e.target.value)changePage(e.target.value)}
- $('.findNote input').oninput=listNotes
+ $('.findNote input').value=journalQuery
+ $('.findNote input').oninput=e=>{journalQuery=e.target.value;journalScroll=0;noteLimit=30;scheduleSearch()}
  const count=()=>{const n=editor.value.trim().split(/\s+/).filter(Boolean).length;$('#words').textContent=n+(n>1?' mots':' mot')}
  const storeNote=()=>{
-  entry.journal=editor.value;entry.noteTitle=$('#noteTitle').value
-  save();count();listNotes();journalPreview()
-  $('#autosave').textContent=saveOK?'Enregistré sur cet appareil':'Échec de sauvegarde · copie ton texte'
+  day().journal=editor.value;day().noteTitle=$('#noteTitle').value
+  saveNote(date);count();scheduleSearch();journalPreview()
+
  }
  editor.oninput=storeNote;$('#noteTitle').oninput=storeNote
  setupWriter(editor,paper)
- listNotes();count();journalTools()
+ listNotes();$('#entries').scrollTop=journalScroll;count();journalTools()
  $('#autosave').textContent=saveOK?(entry.journal||entry.noteTitle?'Enregistré sur cet appareil':'Sauvegarde locale automatique'):'Stockage indisponible'
 }
 function journalTools(){
@@ -1562,18 +1595,25 @@ function journalTools(){
  $('.zen').innerHTML=I(writingFocus?'minimize':'maximize')+'<span>'+(writingFocus?'Quitter':'Concentration')+'</span>'
 }
 function listNotes(){
- const q=$('.findNote input').value.trim().toLocaleLowerCase('fr')
+ const q=journalQuery.trim().toLocaleLowerCase('fr')
  const keys=Object.keys(S.days).filter(k=>{
- const e=S.days[k],body=[e.noteTitle,e.journal].filter(Boolean).join(' ').trim()
- return q?body.toLocaleLowerCase('fr').includes(q):k.startsWith(date.slice(0,7))&&(k===date||body)
+ const e=S.days[k]
+ let cached=noteIndex.get(k)
+ if(!cached||cached.title!==e.noteTitle||cached.text!==e.journal){
+  cached={title:e.noteTitle,text:e.journal,body:[e.noteTitle,e.journal].filter(Boolean).join(' ').trim().toLocaleLowerCase('fr')}
+  noteIndex.set(k,cached)
+ }
+ const body=cached.body
+ return q?body.includes(q):k.startsWith(date.slice(0,7))&&(k===date||body)
  }).sort().reverse()
- $('#entries').innerHTML=keys.map(k=>{
+ $('#entries').innerHTML=keys.slice(0,noteLimit).map(k=>{
  const e=S.days[k],title=e.noteTitle?.trim()||e.journal?.trim()||'Nouvelle page'
  return B('readNote:'+k,`<span class="stamp">${+k.slice(-2)}<small>${fmt(k,{month:'short'})}</small></span><span class="entryLine">${safe(title.slice(0,52))}<small>${cap(fmt(k,{weekday:'long'}))+' · '+k.slice(0,4)}</small></span>`,k===date?'active':'')
  }).join('')||'<small>Aucune page trouvée</small>'
+ if(keys.length>noteLimit)$('#entries').insertAdjacentHTML('beforeend',B('moreNotes','Voir la suite','soft'))
 }
 function changePage(d){
- date=d;monthShelf=innerWidth>820?monthShelf:false;journalPage();motion($('.stationery'),8)
+ journalScroll=$('#entries').scrollTop;date=d;monthShelf=innerWidth>820?monthShelf:false;journalPage();motion($('.stationery'),8)
 }
 function journalAction(a,i){
  switch(a){
@@ -1589,7 +1629,7 @@ function journalAction(a,i){
  journalTools();if($('.collection').offsetWidth)motion($('.collection'),-15);break
  case 'machine':S.machine=S.machine===false;save();journalTools();$('#note').focus({preventScroll:true});break
  case 'lamp':S.lamp=S.lamp===false;if(S.lamp&&!S.light)S.light=65;save();journalTools();break
- case 'focus':writingFocus=!writingFocus;monthShelf=false;journalTools();$('#note').focus({preventScroll:true});break
+ case 'focus':writingFocus=!writingFocus;if(writingFocus)focusHint();monthShelf=false;journalTools();$('#note').focus({preventScroll:true});break
  default:return false
  }
  return true
@@ -1677,10 +1717,10 @@ function routeFromHash(){
 }
 function adventure(){
  const {xp,lvl,skills}=stats()
- const quests=[['Terminer une tâche',items('tasks').some(t=>t[1]),'15 XP / tâche','tasks'],['Tenir une habitude',items('ticks').some(Boolean),'10 XP / habitude','habits'],['Lire une page',S.logs.some(l=>l[0]===date&&l[2]>0),'2 XP / page','reading'],['Écrire dans Lueur',day().journal?.trim(),'20 XP / jour','journal']]
+ const quests=[['Terminer une tâche',items('tasks').some(t=>t[1]),'15 XP / tâche','tasks'],['Tenir une habitude',habitCount(date)>0,'10 XP / habitude','habits'],['Lire une page',S.logs.some(l=>l[0]===date&&l[2]>0),'2 XP / page','reading'],['Écrire dans Lueur',date<=today&&day().journal?.trim(),'20 XP / jour','journal']].filter(q=>!(S.board?.hidden||[]).includes(q[3]))
  $('#adventure').innerHTML=`<div class="journey"><div class="crest">${badge('rpg')}</div><div class="journeyLevel"><h1>Mon profil · Niveau ${lvl}</h1>
  ${meter(xp%1000/1000)}<div class="row"><small>${xp.toLocaleString('fr-FR')} XP</small><small class="end">${1000-xp%1000} XP avant le niveau ${lvl+1}</small></div></div></div>
- <div class="questGrid"><section><h2>Quêtes du jour</h2><p>${cap(fmt(date,{dateStyle:'long'}))} · ${quests.filter(q=>q[1]).length} sur 4</p>
+ <div class="questGrid"><section><h2>Quêtes du jour</h2><p>${cap(fmt(date,{dateStyle:'long'}))} · ${quests.filter(q=>q[1]).length} sur ${quests.length} · XP sur les actions réalisées, retirée en cas d’annulation.</p>
  ${quests.map(([name,done,reward,target])=>B('quest:'+target,`<span class="check">${done?I('check',15):''}</span><span>${name}<small>${reward}</small></span>${I('chevron-right',16)}`,'line '+(done?'done':''))).join('')}</section>
  <section><h2>Compétences</h2><p>100 XP par niveau de compétence</p>
  ${skills.map((n,k)=>`<div class="skill"><div class="row">${badge(['month','home','write','rpg'][k])}${['Organisation','Discipline','Savoir','Introspection'][k]} <small class="end">Niv. ${1+Math.floor(n/100)}</small></div>${meter(n%100/100,cols[k])}</div>`).join('')}</section></div>
@@ -1696,7 +1736,8 @@ function motion(el,x=0){
  if(!reduce()&&el)el.animate([{opacity:.48,transform:`translate(${x}px,${x?0:5}px)`},{opacity:1,transform:'none'}],{duration:245,easing:'cubic-bezier(.23,1,.32,1)'})
 }
 function openRoute(on){
- if(layoutDraft)finishBoard(true)
+ peekKey=null
+ if(layoutDraft)finishBoard(false)
  const leaving=inJournal&&on!=='lueur'
  if(on&&cycle)pause()
  inBooks=on==='bibliotheque';$('#bookroom').hidden=!inBooks
@@ -1711,8 +1752,8 @@ function openRoute(on){
   b.classList.toggle('current',active)
   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
  }
- if(leaving){paperObserver?.disconnect();$('#lueur').classList.remove('distractionFree');$('#lueur').replaceChildren();writingFocus=false;monthShelf=false;render()}
- if(inBooks)booksPage()
+ if(leaving){paperObserver?.disconnect();$('#lueur').classList.remove('distractionFree');$('#lueur').replaceChildren();writingFocus=false;monthShelf=false;clearTimeout(searchTimer);render(false)}
+ if(inBooks){if(!libraryReady)booksPage()}
  else if(inAdventure)adventure()
  else if(inJournal)journalPage()
  else if(inCalendar)calendarPage(true)
@@ -1724,8 +1765,16 @@ function navigate(on){
  openRoute(on);window.scrollTo(0,0);motion(inBooks?$('#bookroom'):inAdventure?$('#adventure'):inJournal?$('#lueur'):inCalendar?$('#planner'):$('#home'))
 }
 window.addEventListener('popstate',()=>{dlg.close();openRoute(routeFromHash())})
-function eventsFor(d){
- return (S.days[d]?.events||[]).map(([start,end,title,c],i)=>({start,end,title,c,i})).filter(e=>!muted.has(e.c)).sort((a,b)=>a.start.localeCompare(b.start))
+function eventsFor(d,all=false){
+ const list=[]
+ for(const origin in S.days){
+  if(origin>d)continue
+  S.days[origin].events?.forEach(([start,end,title,c,last=origin],index)=>{
+   if(last<d||(!all&&muted.has(c))||(last===d&&origin<d&&end==='00:00'))return
+   list.push({start:origin===d?start:'00:00',end:last===d?end:'24:00',title,c,i:origin+'~'+index})
+  })
+ }
+ return list.sort((a,b)=>a.start.localeCompare(b.start))
 }
 function firstDay(d){return d.slice(0,7)+'-01'}
 function nextMonth(d,n){
@@ -1773,13 +1822,13 @@ function calendarPage(reset=false){
  const restore=reset?undefined:$('#planner .timeline')?.scrollTop
  const oldWeek=$('#planner .weekly'),left=oldWeek?.scrollLeft,oldDay=oldWeek?.dataset.date,oldWidth=oldWeek?.clientWidth
  let start=view==='week'?monday(date):date,end=view==='week'?move(start,6):date
- let title=(view==='day'?+date.slice(-2)+' ':'')+mLabel(start)+(mLabel(start)!==mLabel(end)?' – '+mLabel(end):'')
+ let title=(view==='day'?+date.slice(-2)+' ':'')+mLabel(start)+(start.slice(0,4)!==end.slice(0,4)?' '+start.slice(0,4):'')+(mLabel(start)!==mLabel(end)?' – '+mLabel(end):'')
  $('#planner').innerHTML=`<div class="caltools">
  ${ico('layout-sidebar','sidebar','Afficher ou masquer les calendriers')}
  <h1>${title} <span>${end.slice(0,4)}</span></h1>
  <div class="segments" data-view="${view}">${[['day','Jour'],['week','Semaine'],['month','Mois']].map(([k,l])=>B('view:'+k,l,view===k?'active':'')).join('')}</div>
  <div class="row period">${ico('chevron-left','period:-1','Période précédente')}${B('today','Aujourd’hui')}${ico('chevron-right','period:1','Période suivante')}</div>
- ${add('event','Nouvel événement')}</div>
+ ${add('event','Nouvel événement')}</div>${date===today?'':B('selectedDay','Afficher le '+fmt(date,{dateStyle:'long'})+' sur le tableau de bord','soft selectedDate')}
  <div class="workspace ${collapsed?'closed':''}">
  <aside><div class="row"><b>${mLabel(date)} ${date.slice(0,4)}</b><div class="end"></div>${ico('chevron-left','shift:-1','Mois précédent')}${ico('chevron-right','shift:1','Mois suivant')}</div>
  ${monthView(true)}
@@ -1800,7 +1849,7 @@ function calendarPage(reset=false){
 }
 function selectCal(d,mode=view,dir=0){
  const reset=view!==mode,oldIndex=['day','week','month'].indexOf(view)
- view=mode;date=d;render();motion($('.schedule'),dir*12)
+ view=mode;date=d;render(false);motion($('.schedule'),dir*12)
  if(reset&&!reduce()){
  const delta=(oldIndex-['day','week','month'].indexOf(view))*100
  $('.segments .active').animate([{transform:'translateX('+delta+'%)'},{transform:'translateX(0)'}],{duration:245,easing:'cubic-bezier(.23,1,.32,1)',pseudoElement:'::before'})
@@ -1812,16 +1861,16 @@ function calAction(a,i,d){
  switch(a){
  case 'month':view=S.calendarView||'month';navigate(true);break
  case 'today':selectCal(today);break
- case 'view':S.calendarView=i;selectCal(date,i);break
+ case 'view':S.calendarView=i;save();selectCal(date,i);break
  case 'period':selectCal(view==='month'?nextMonth(date,j):move(date,j*(view==='week'?7:1)),view,j);break
  case 'shift':selectCal(nextMonth(date,j),view,j);break
  case 'pick':case 'focusDay':
  if(innerWidth<960)collapsed=true
  selectCal(i,a==='focusDay'?'day':view);break
  case 'sidebar':collapsed=!collapsed;calendarPage();motion($('aside'),-12);break
- case 'filter':if(muted.has(j))muted.delete(j);else muted.add(j);calendarPage();break
- case 'newDay':date=i;render();eventForm();break
- case 'edit':case 'slot':date=i;pendingTime=a==='slot'?+d:null;render();eventForm(a==='slot'?undefined:d);break
+ case 'filter':if(muted.has(j))muted.delete(j);else muted.add(j);S.muted=[...muted];save();calendarPage();break
+ case 'newDay':date=i;render(false);eventForm();break
+ case 'edit':case 'slot':date=i;pendingTime=a==='slot'?+d:null;render(false);eventForm(a==='slot'?undefined:d);break
  default:return false
  }
  return true
@@ -1846,6 +1895,7 @@ function celestial(m){
  if($('#home').hidden)return
  const x=minute/4,y=solarY(minute),light=minute>=384&&minute<1248
  const h=clockText(minute),shape=$('.orbit').getBoundingClientRect()
+ if(!shape.width||!shape.height)return
  const factor=(shape.width/360)/(shape.height/122),scale=Math.min(1,440/shape.width)
  $('#orb').setAttribute('transform',`translate(${x},${y}) scale(${scale},${factor*scale})`)
  const cut=Math.min(8.99,Math.max(-8.99,(55-y)/(factor*scale))),dx=Math.sqrt(81-cut*cut)
@@ -1910,7 +1960,7 @@ function initGarden(){
  <text id="percent" text-anchor="middle" fill="var(--ink)" y="8" font-family="Georgia,serif" font-size="24"></text></g></svg>
  </button><div class="summary"></div>`
  $('#trackers').innerHTML=['Eau','Sommeil','Activité','Lecture'].map((name,k)=>`<section class="track" data-k="${k}">
- <h2>${name}</h2><button class="art" data-do="${k===3?'library':'measure:'+k}" aria-label="${k===3?'Choisir le livre':'Saisir la valeur · '+name}">${illustration(k)}</button>
+ <div class="row trackHead"><h2>${name}</h2>${B('settings',I('target',16),'end','Régler les cibles')}</div><button class="art" data-do="${k===3?'library':'measure:'+k}" aria-label="${k===3?'Choisir le livre':'Saisir la valeur · '+name}">${illustration(k)}</button>
  <div class="amount"><b></b><small></small></div>
  <div class="stepper">${[-1,1].map(n=>B('increment:'+k+':'+n,I(n>0?'plus':'minus',17),'',(n>0?'Augmenter':'Diminuer')+' · '+name)).join('')}</div></section>`).join('')
 }
@@ -1939,12 +1989,13 @@ function illustration(k){
  const books=`<g class="stack">${arr(4,i=>`<g transform="translate(${[11,21,17,28][i]} ${[86,66,47,26][i]}) rotate(${[1,-3,1,-7][i]})"><g class="bookLeaf"><path d="M92 0H10A10 10 0 0 0 10 20H92V16H87V4H92Z" fill="${['var(--lilac)','var(--main)','var(--violet)','var(--petalLight)'][i]}"/><path d="M89 4H26Q18 10 26 16H89Q86 10 89 4" fill="#fff2e4"/><path d="M31 9H82M37 12H84" stroke="#c5a6bf" stroke-width=".85"/><path d="M13 2Q7 10 13 18" fill="none" stroke="white" stroke-width="2" opacity=".45"/>${i===2?'<path d="M58 10h10v21l-5-5-5 5Z" fill="var(--apricot)"/>':''}</g></g>`)}</g>${glint(14,32,.8)+glint(110,9,.7)+glint(24,16,.47)}`
  return `<svg viewBox="0 0 130 120" aria-hidden="true">${[glass,moon,move,books][k]}</svg>`
 }
-const targets=[8,8,30,30],units=['verres','h','min','pages'],steps=[1,.5,5,1]
+let targets=[8,8,30,30];const units=['verres','h','min','pages'],steps=[1,.5,5,1]
 function amounts(){
- return [...(day().wellness||[0,0,0]),pages(S.book,date)]
+ return valuesFor()
 }
 function renderGarden(){
- const n=items('tasks').filter(t=>t[1]).length+items('ticks').filter(Boolean).length,total=items('tasks').length+S.habits.length
+ targets=limits().targets
+ const n=items('tasks').filter(t=>t[1]).length+habitCount(date),total=items('tasks').length+currentHabits().length
  const ratio=total?n/total:0
  bloomTo(ratio)
  $('#percent').textContent=Math.round(100*ratio)+'%'
@@ -1954,15 +2005,19 @@ function renderGarden(){
  $$('.track').forEach((el,k)=>{
   const v=values[k],book=S.books[S.book]
   el.querySelector('.amount b').textContent=v.toLocaleString('fr-FR')
-  el.querySelector('.amount small').textContent='/ '+targets[k]+' '+units[k]
-  el.querySelector('.stepper button').disabled=v<=0
-  el.querySelector('.stepper button:last-child').disabled=k===3?pages(S.book)+book.start>=book.total:v>=[80,24,1440][k]
-  el.classList.toggle('reached',v>=targets[k])
+  el.querySelector('.amount small').textContent=(targets[k]?'/ '+targets[k]+' ':'')+units[k]
+  el.querySelector('.stepper button').disabled=date>today||(k===3?!pages(S.book,date):v<=0)
+  el.querySelector('.stepper button:last-child').disabled=date>today||(k===3?!!book&&pages(S.book)+book.start>=book.total:v>=[80,24,1440][k])
+  el.classList.toggle('reached',!!targets[k]&&v>=targets[k])
  })
- $$('.track')[3].querySelector('.art').title='Livre en cours · '+S.books[S.book].name
- fillGlass(values[0])
- $('#heartLevel').style.transform='translateY('+(103-87*Math.min(1,values[2]/30))+'px)'
- $$('.phase').forEach((el,i)=>el.style.opacity=values[1]>=i+1?1:values[1]>i?.65:.22)
+ const reading=$('#pagesRead')
+ const current=S.books[S.book]?.name
+ reading.querySelector('h2').textContent=current?'Lecture · '+current:'Lecture'
+ for(const btn of reading.querySelectorAll('.stepper button'))btn.setAttribute('aria-label',(btn===reading.querySelector('.stepper button')?'Diminuer':'Augmenter')+' · '+(current||'Lecture'))
+ $$('.track')[3].querySelector('.art').title=S.books[S.book]?'Livre en cours · '+S.books[S.book].name:'Choisir un livre'
+ fillGlass(targets[0]?values[0]*8/targets[0]:0)
+ $('#heartLevel').style.transform='translateY('+(103-87*Math.min(1,targets[2]?values[2]/targets[2]:0))+'px)'
+ $$('.phase').forEach((el,i)=>el.style.opacity=targets[1]&&values[1]*8/targets[1]>=i+1?1:targets[1]&&values[1]*8/targets[1]>i?.65:.22)
 }
 function updateMetric(k,value){
  const before=amounts()[k],diff=value-before
@@ -1982,7 +2037,7 @@ function updateMetric(k,value){
   const draft=$('.quick input').value
   render()
   $('.quick input').value=draft
- }else{renderGarden();save()}
+ }else{renderGarden();habitGrid();renderGoals();refreshXP();save()}
  const track=$$('.track')[k]
  if(!reduce()){
   track.querySelector('.amount b').animate([{transform:'translateY(3px)',opacity:.35},{transform:'translateY(0)',opacity:1}],{duration:190,easing:'ease-out'})
@@ -2004,7 +2059,7 @@ function shower(el){
 function gardenAction(a,i,d){
  const k=+i
  if(a==='bloomAgain'){bloomTo(parseInt($('#percent').textContent)/100,true);return true}
- if(a==='increment'){updateMetric(k,Math.max(0,Math.min([80,24,1440,Infinity][k],amounts()[k]+steps[k]*Number(d))));return true}
+ if(a==='increment'){if(k===3&&!S.books[S.book]){bookForm();return true}updateMetric(k,Math.max(0,Math.min([80,24,1440,Infinity][k],amounts()[k]+steps[k]*Number(d))));return true}
  if(a==='measure'){
   form(['Hydratation','Sommeil','Activité'][k],field('amount',['Verres bus','Heures de sommeil','Minutes actives'][k],amounts()[k],'number','min="0" max="'+[80,24,1440][k]+'" step="'+[1,.5,1][k]+'"'),v=>updateMetric(k,+v.amount));return true
  }
@@ -2047,7 +2102,7 @@ function setupBoard(){
  board.replaceChildren(...tiles.values())
  board.insertAdjacentHTML('afterbegin','<div id="gridGuide" aria-hidden="true"></div><div id="landing" hidden></div>')
  board.insertAdjacentHTML('afterend',B('editBoard',I('plus')+'Choisir mes widgets','soft').replace('<button','<button hidden id="emptyBoard"'))
- const widthWatch=new ResizeObserver(()=>{if(board.clientWidth!==boardWidth)placeTiles()})
+ const widthWatch=new ResizeObserver(()=>{if(board.clientWidth&&board.clientWidth!==boardWidth)requestAnimationFrame(()=>placeTiles())})
  widthWatch.observe(board)
  window.addEventListener('resize',()=>placeTiles())
  board.addEventListener('pointerdown',boardDown)
@@ -2071,6 +2126,7 @@ function setupBoard(){
 }
 function startBoard(){
  if(layoutDraft)return
+ peekKey=null
  layoutDraft=JSON.parse(JSON.stringify(layoutState()))
  document.body.classList.add('editing')
  for(const tile of tiles.values())tile.firstElementChild.inert=true
@@ -2080,7 +2136,11 @@ function startBoard(){
  if(!boardOrder().some(k=>!tiles.get(k).hidden))widgetList()
 }
 function finishBoard(commit){
- if(commit){const previous=S.board;S.board=layoutDraft;save();if(!saveOK){S.board=previous;return}}
+ if(commit){
+  const previous=S.board,draft=layoutDraft
+  S.board=draft
+  save().then(ok=>{if(!ok&&S.board===draft){S.board=previous;startBoard();layoutDraft=draft;placeTiles()}})
+ }
  layoutDraft=null;clearSwap()
  for(const tile of tiles.values())tile.firstElementChild.inert=false
  document.body.classList.remove('editing')
@@ -2189,7 +2249,7 @@ function boardDown(e){
 }
 
 function jacket(b,id){
- const src=b.cover?.startsWith('data:image/jpeg;base64,')?b.cover:id===0&&b.cover!==null?'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MCAxMzIiPgo8cGF0aCBmaWxsPSIjZjNhMDVmIiBkPSJNMCAwSDkwVjEzMkgwWiIvPjxjaXJjbGUgY3g9IjQ1IiBjeT0iNjgiIHI9IjI0IiBmaWxsPSIjZmZlMmEyIi8+CjxwYXRoIGZpbGw9IiNkZjU3MjYiIGQ9Ik0wIDgyUTQwIDc3IDkwIDQ4VjEzMkgwIi8+PHBhdGggZmlsbD0iIzk4MzExNiIgZD0iTTAgNjFRMjcgODUgOTAgOTFWMTMySDAiLz48cGF0aCBmaWxsPSIjMzUxZjIxIiBkPSJNMCAxMTJRNTUgOTggOTAgNzhWMTMySDAiLz4KPHRleHQgeD0iNDYiIHk9IjM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDMyNDFhIiBmb250LWZhbWlseT0iR2VvcmdpYSIgZm9udC1zaXplPSIyNCI+RFVORTwvdGV4dD4KPHRleHQgeD0iNDYiIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZTdiYyIgZm9udC1mYW1pbHk9IkFyaWFsIiBsZXR0ZXItc3BhY2luZz0iMSIgZm9udC1zaXplPSI3Ij5GUkFOSyBIRVJCRVJUPC90ZXh0PjxwYXRoIGZpbGw9IiMzODE5MDciIG9wYWNpdHk9Ii4xNyIgZD0iTTAgMEg1VjEzMkgwWiIvPgo8L3N2Zz4K':''
+ const src=b.cover?.startsWith('data:image/jpeg;base64,')?b.cover:b.sample&&b.cover!==null?'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MCAxMzIiPgo8cGF0aCBmaWxsPSIjZjNhMDVmIiBkPSJNMCAwSDkwVjEzMkgwWiIvPjxjaXJjbGUgY3g9IjQ1IiBjeT0iNjgiIHI9IjI0IiBmaWxsPSIjZmZlMmEyIi8+CjxwYXRoIGZpbGw9IiNkZjU3MjYiIGQ9Ik0wIDgyUTQwIDc3IDkwIDQ4VjEzMkgwIi8+PHBhdGggZmlsbD0iIzk4MzExNiIgZD0iTTAgNjFRMjcgODUgOTAgOTFWMTMySDAiLz48cGF0aCBmaWxsPSIjMzUxZjIxIiBkPSJNMCAxMTJRNTUgOTggOTAgNzhWMTMySDAiLz4KPHRleHQgeD0iNDYiIHk9IjM0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNDMyNDFhIiBmb250LWZhbWlseT0iR2VvcmdpYSIgZm9udC1zaXplPSIyNCI+RFVORTwvdGV4dD4KPHRleHQgeD0iNDYiIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZTdiYyIgZm9udC1mYW1pbHk9IkFyaWFsIiBsZXR0ZXItc3BhY2luZz0iMSIgZm9udC1zaXplPSI3Ij5GUkFOSyBIRVJCRVJUPC90ZXh0PjxwYXRoIGZpbGw9IiMzODE5MDciIG9wYWNpdHk9Ii4xNyIgZD0iTTAgMEg1VjEzMkgwWiIvPgo8L3N2Zz4K':''
  return src?`<img src="${safe(src)}" alt="">`:`<span class="cloth">${I('sparkles',19)}<b>${safe(b.name||'Mon livre')}</b><small>${safe(b.author||'')}</small></span>`
 }
 function library(){navigate('bibliotheque')}
@@ -2205,17 +2265,13 @@ function bookForm(id){
  (logged?`<small>${logged} pages déjà enregistrées en plus de la page de départ.</small>`:''),
  v=>{
   const next={...b,name:v.n,author:v.a,total:+v.total,start:+v.start,cover}
-  const index=id??S.books.length,old=S.book
+  const norm=s=>s.trim().toLocaleLowerCase('fr')
+  if(S.books.some((other,i)=>i!==id&&norm(other.name)===norm(next.name)&&norm(other.author)===norm(next.author))&&!confirm('Ce livre existe déjà. Créer une seconde fiche ?'))return false
+  const index=id??S.books.length
   if(next.start+logged>next.total)return false
   S.books[index]=next
-  if(id==null)S.book=index
-  save()
-  if(!saveOK){
-   if(id==null)S.books.pop();else S.books[index]=b
-   S.book=old;status.textContent='Espace insuffisant. Essaie sans couverture.';return false
-  }
+  if(id==null){S.book=index;bookFilter='all';bookQuery=''}
   render()
-  if(id!=null&&!inBooks){library();return false}
  })
  const f=$('#modal form'),file=f.querySelector('[type=file]'),status=f.querySelector('[role=status]'),remove=f.querySelector('.erase'),submit=f.querySelector('.primary')
  const preview=()=>{
@@ -2268,7 +2324,7 @@ function setupWriter(editor,paper){
   const pos=editor.selectionDirection==='backward'?editor.selectionStart:editor.selectionEnd
   const pointer=document.createElement('span')
   pointer.textContent='\u200b'
-  mirror.replaceChildren(editor.value.slice(0,pos),pointer,editor.value.slice(pos))
+  mirror.replaceChildren(editor.value.slice(0,pos),pointer,editor.value.slice(pos).split('\n',1)[0])
   px=pointer.offsetLeft;py=Math.round(pointer.offsetTop/line)*line
   light()
   if(!roll||S.machine===false||editor.selectionStart!==editor.selectionEnd)return
@@ -2282,7 +2338,8 @@ function setupWriter(editor,paper){
   }
   rollFrame=requestAnimationFrame(movePaper)
  }
- const schedule=()=>requestAnimationFrame(()=>measure())
+ let frame
+ const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>measure())}
  editor.addEventListener('input',()=>{
   exit.classList.remove('show');schedule()
   if(!reduce()&&S.machine!==false){
@@ -2325,11 +2382,12 @@ window.visualViewport?.addEventListener('scroll',focusViewport)
 let geometry,slots=new Map(),sequence=[]
 const stackOf=k=>layoutState().stacks?.find(s=>s.keys.includes(k))
 const leader=k=>stackOf(k)?.keys[0]||k
-const currentCard=k=>stackOf(k)?.active||k
+let peekKey=null
+const currentCard=k=>peekKey&&leader(peekKey)===k?peekKey:stackOf(k)?.active||k
 const rowCounts={
  overview:[7,7,6],bloom:[7,10,12],calendar:[7,15,18],feelings:[4,5,6],
  journal:[8,10,13],tasks:[7,10,13],habits:[7,9,12],music:[5,6,8],
- goals:[7,8,11],reading:[7,8,10],pixels:[6,7,9]
+ goals:[7,8,11],reading:[7,8,10],pixels:[8,9,10]
 }
 const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y
 function gridShape(k,size,cols){
@@ -2345,7 +2403,7 @@ function gridShape(k,size,cols){
 }
 function planGrid(state,cols){
  const positions=state.positions?.[cols]||{}
- const bases=boardOrder().filter(k=>!state.hidden.includes(k)&&leader(k)===k)
+ const bases=boardOrder().filter(k=>(!state.hidden.includes(k)||peekKey&&leader(peekKey)===k)&&leader(k)===k)
  const pinned=Object.keys(positions).reverse().filter(k=>bases.includes(k))
  const ordered=[...pinned,...bases.filter(k=>!pinned.includes(k))]
  const work=new Map(),waiting=[]
@@ -2386,6 +2444,7 @@ function placeTiles(animate=false){
  geometry={cols,step,row,gap}
  const prev=new Map()
  if(animate&&!reduce())for(const [k,t] of tiles)if(!t.hidden)prev.set(k,t.getBoundingClientRect())
+ refreshOverflow()
  slots=planGrid(state,cols)
  sequence=[...slots].sort((a,b)=>a[1].y-b[1].y||a[1].x-b[1].x).map(([k])=>k)
  for(const [k,t] of tiles){
@@ -2411,6 +2470,7 @@ function placeTiles(animate=false){
  const end=Math.max(0,...[...slots.values()].map(r=>r.y+r.h))
  const count=end+(layoutDraft?12:0)
  board.style.height=count*row+'px'
+ if(!loading){celestial(minute);refreshOverflow()}
  const guide=$('#gridGuide')
  if(layoutDraft){
   const signature=[cols,count,gap,row].join(',')
@@ -2504,13 +2564,14 @@ function chooseStack(id){
   tiles.get(picked[0]).scrollIntoView({block:'center',behavior:reduce()?'instant':'smooth'})
  }
 }
-function showSlide(k,dir=0){
+function showSlide(k,dir=0,temporary=false){
  const stack=stackOf(k)
  if(!stack)return
- const index=stack.keys.indexOf(stack.active)
+ const index=stack.keys.indexOf(currentCard(k))
+ peekKey=null
  stack.active=dir?stack.keys[(index+dir+stack.keys.length)%stack.keys.length]:k
  placeTiles()
- if(!layoutDraft)save()
+ if(!layoutDraft&&!temporary)save()
  const tile=tiles.get(stack.active)
  if(!reduce())tile.firstElementChild.animate([{transform:'translateX('+(dir<0?-28:28)+'px)',opacity:.15},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})
  if(stack.active==='overview')celestial(minute)
@@ -2562,17 +2623,20 @@ function addHere(e){
  B('placeHere:'+k,I(stackOf(k)?'stack-2':icon,17)+(stackOf(k)?'Carrousel · ':'')+name+I(layoutDraft.hidden.includes(k)?'plus':'arrow-up-right',14))).join('')+'</div>','catalog')
 }
 
-let inBooks=false,bookFilter='all',bookQuery=''
+let libraryReady=false,inBooks=false,bookFilter='all',bookQuery=''
 badges.bookshelf=`<g stroke="var(--edge)" stroke-linejoin="round"><rect x="3" y="7" width="8" height="24" rx="2.6" fill="url(#enamel)"/><rect x="11" y="4" width="9" height="27" rx="2.8" fill="var(--shade)"/><path d="M5 12H9M5 25H9M14 9H17M14 25H17M14 27H17" stroke="var(--petalLight)" stroke-width="1.7"/><g transform="rotate(-16 29 30)"><rect x="24" y="7" width="8.5" height="24" rx="2" fill="url(#enamel)"/><path d="M26 11H31M26 26H31" stroke="var(--shade)" stroke-width="1.7"/></g></g>`
 const readCount=k=>S.books[k].start+pages(k)
 function booksPage(){
- const id=S.book,b=S.books[id],p=readCount(id),pct=Math.floor(100*p/b.total)
+ libraryReady=true
+ const id=S.book,b=S.books[id],p=b?readCount(id):0,pct=b?Math.floor(100*p/b.total):0
+ const active=S.books.flatMap((v,k)=>v.archived?[]:[k])
+ const adjacent=n=>active[(active.indexOf(id)+n+active.length)%active.length]
  const library=S.books.map((book,k)=>({book,k,n:readCount(k)}))
  const recent=S.logs.filter(log=>log[1]===id&&log[2]>0).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,4)
- const complete=library.filter(({book,n})=>n>=book.total).length
+ const complete=library.filter(({book,n})=>!book.archived&&n>=book.total).length
  $('#bookroom').innerHTML=`<div class="libraryHeader row"><h1>Bibliothèque</h1>
  ${B('book',I('plus',18)+'<span>Ajouter un livre</span>','primary','Ajouter un livre')}</div>
- <div class="bookOverview">
+ ${b?`<div class="bookOverview">
  <section class="featured">
  <div class="bookPedestal"><div class="cover">${jacket(b,id)}</div></div>
  <div class="bookInfo"><div class="row"><small>${p===b.total?'Livre terminé':'Lecture sélectionnée'}</small>${B('editBook:'+id,I('pencil',17),'end','Modifier le livre')}</div>
@@ -2580,30 +2644,28 @@ function booksPage(){
  ${meter(p/b.total)}
  <div class="row"><small>${p} / ${b.total} pages</small><strong class="end">${pct} %</strong></div>
  <div class="row bookControls">${p<b.total?B('pages',I('plus',16)+'Pages lues','primary'):I('check')+'Terminé'}
- ${S.books.length>1?'<div class="end">'+ico('chevron-left','select:'+((id+S.books.length-1)%S.books.length),'Livre précédent')+ico('chevron-right','select:'+((id+1)%S.books.length),'Livre suivant')+'</div>':''}</div></div></section>
+ ${active.length>1?'<div class="end">'+ico('chevron-left','select:'+adjacent(-1),'Livre précédent')+ico('chevron-right','select:'+adjacent(1),'Livre suivant')+'</div>':''}</div></div></section>
  <section class="readingLog"><h2>Mes séances</h2><div class="dailyRead">${pages(id,date)} <span>pages · ${date===today?'aujourd’hui':fmt(date,{day:'numeric',month:'long'})}</span></div>
  ${recent.map(([d,,n])=>`<div class="row">${I('book-2',17)}${fmt(d,{day:'numeric',month:'long',year:'numeric'})}<strong class="end">+${n} p.</strong></div>`).join('')||'<small>Ajoute tes premières pages pour commencer le suivi.</small>'}
- </section></div>
- <div class="shelfTools"><div class="filterBooks">${[['all','Tous',library.length],['reading','En cours',library.length-complete],['finished','Terminés',complete]].map(([key,title,n])=>B('bookFilter:'+key,title+' <span>'+n+'</span>',bookFilter===key?'current':'')).join('')}</div>
+ ${B('history:'+id,'Séances de ce livre','soft')} ${B('history','Toutes les séances','soft')}</section></div>`:B('history','Historique de lecture','soft')}
+ <div class="shelfTools"><div class="filterBooks">${[['all','Tous',active.length],['reading','En cours',active.length-complete],['finished','Terminés',complete],['archive','Archives',library.length-active.length]].map(([key,title,n])=>B('bookFilter:'+key,title+' <span>'+n+'</span>',bookFilter===key?'current':'')).join('')}</div>
  <label class="shelfSearch">${I('search',17)}<input type="search" value="${safe(bookQuery)}" placeholder="Titre ou auteur" aria-label="Rechercher un livre"></label></div>
- <div id="bookShelf" class="shelfGrid">${library.map(({book,k,n})=>`<article>
- ${B('select:'+k,`<span class="cover">${jacket(book,k)}</span><strong>${safe(book.name)}</strong><small>${safe(book.author)}</small>${meter(n/book.total)}<small>${n>=book.total?'Terminé':n+' / '+book.total+' pages'}</small>`,'volume'+(id===k?' chosen':''),'Sélectionner '+book.name)}
- ${B('editBook:'+k,I('pencil',14)+'Modifier','revise','Modifier '+book.name)}</article>`).join('')}
- ${B('book',I('plus',27)+'Ajouter un livre','newVolume')}</div>
+ <div id="bookShelf" class="shelfGrid"></div>
  <p id="noBook" hidden></p>`
  const search=$('#bookroom input')
  function apply(){
   bookQuery=search.value
   const normalize=s=>s.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{Diacritic}/gu,'').trim()
   const query=normalize(bookQuery)
-  $$('#bookShelf article').forEach((el,k)=>{
-   const {book,n}=library[k]
-   el.hidden=(bookFilter==='finished'&&n<book.total)||(bookFilter==='reading'&&n>=book.total)||!normalize(book.name+' '+book.author).includes(query)
-  })
-  $('#noBook').hidden=!!$('#bookShelf article:not([hidden])')
-  $('#noBook').textContent=query?'Aucun livre trouvé.':bookFilter==='finished'?'Aucun livre terminé pour le moment.':'Aucune lecture en cours.'
+  const rows=library.filter(({book,n})=>!!book.archived===(bookFilter==='archive')&&!(bookFilter==='finished'&&n<book.total)&&!(bookFilter==='reading'&&n>=book.total)&&normalize(book.name+' '+book.author).includes(query))
+  $('#bookShelf').innerHTML=rows.slice(0,shelfLimit).map(({book,k,n})=>`<article>
+  ${B((book.archived?'archiveBook:':'select:')+k,`<span class="cover">${jacket(book,k)}</span><strong>${safe(book.name)}</strong><small>${safe(book.author)}</small>${meter(n/book.total)}<small>${n} / ${book.total} pages</small>`,'volume'+(id===k?' chosen':''))}
+  ${book.archived?'':B('editBook:'+k,I('pencil',14)+'Modifier','revise')}
+  ${B('archiveBook:'+k,book.archived?'Restaurer':'Archiver','revise')}</article>`).join('')+(rows.length>shelfLimit?B('moreBooks','Voir la suite','newVolume'):B('book',I('plus',27)+'Ajouter un livre','newVolume'))
+  $('#noBook').hidden=!!rows.length
+  $('#noBook').textContent=query?'Aucun livre trouvé.':bookFilter==='archive'?'Aucune archive.':'Aucun livre dans cette sélection.'
  }
- search.oninput=apply;apply()
+ search.oninput=()=>{shelfLimit=12;apply()};apply()
 }
 function brightness(size){
  return `<label class="brightness ${size}">${I('sun',16)}<input type="range" min="0" max="100" step="1" value="${S.light??68}" aria-label="Intensité de la lampe"><output></output></label>`
@@ -2667,11 +2729,8 @@ function journalPreview(){
   <div class="deskControls">${B('miniLamp',I('lamp',18),'miniLamp','Lampe de la machine')}${brightness('small')}${B('write',I('writing',17),'openPage','Continuer dans Lueur')}</div>`
   const field=$('#miniNote')
   field.oninput=e=>{
-   day().journal=field.value;$('.paperLine').textContent=day().noteTitle||field.value.trim().slice(0,82)||'Une pensée à déposer…';save()
-   const xp=stats().xp
-   $('#level').textContent='Niveau '+(1+Math.floor(xp/1000))
-   $('#xp small').textContent=xp%1000+' / 1 000 XP'
-   $('#xpRing').style.strokeDasharray=(xp%1000/10)+' 100'
+   day().journal=field.value;$('.paperLine').textContent=day().noteTitle||field.value.trim().slice(0,82)||'Une pensée à déposer…';saveNote(date)
+   clearTimeout(xpTimer);xpTimer=setTimeout(()=>{refreshXP();renderGoals()},120)
    if(reduce())return
    const keys=$$('.typeKey')
    keys[(e.data?.charCodeAt(0)??field.value.length)%keys.length].animate([{opacity:1},{opacity:.28},{opacity:1}],{duration:180})
@@ -2716,6 +2775,537 @@ function deskAction(a,k){
  return true
 }
 
+// Les anciennes données restent intactes. Les écritures du carnet ne touchent jamais au profil.
+const demo=new URLSearchParams(location.search).has('demo')
+const fresh=()=>({version:2,theme:'alpes',days:{},moods:{},logs:[],books:[],book:-1,habits:[],goals:[],years:{},periods:[],settings:{},muted:[]})
+let db,revision=0,generation='',rawLegacy,blocked=false,pending=0,dirty=false,chain=Promise.resolve(true),copies=[],noteVersions={},lastWrite=chain
+const uid=()=>crypto.randomUUID()
+const validDay=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&key(parse(d))===d
+const record=x=>x&&typeof x==='object'&&!Array.isArray(x)
+const pos=n=>Number.isSafeInteger(n)&&n>=0
+const str=x=>typeof x==='string'
+function checked(x){
+ const require=ok=>{if(!ok)throw Error('Sauvegarde incomplète ou de format inconnu.')}
+ require(record(x)&&[undefined,2].includes(x.version)&&record(x.days)&&record(x.moods)&&Object.hasOwn(themes,x.theme))
+ require(Array.isArray(x.habits)&&x.habits.every(str)&&Array.isArray(x.books)&&Array.isArray(x.logs)&&Array.isArray(x.goals))
+ require(x.books.length===0||x.book===-1||pos(x.book)&&x.books[x.book])
+ for(const b of x.books)require(record(b)&&str(b.name)&&str(b.author)&&pos(b.start)&&pos(b.total)&&b.total>0&&b.total>=b.start&&(!b.cover||str(b.cover)&&/^data:image\/jpeg;base64,[\w+/=]+$/.test(b.cover)))
+ for(const [d,i,n] of x.logs)require(validDay(d)&&pos(i)&&x.books[i]&&pos(n))
+ for(const [d,v] of Object.entries(x.moods))require(validDay(d)&&pos(v)&&v<5)
+ for(const [d,o] of Object.entries(x.days)){
+  require(validDay(d)&&record(o))
+  for(const name of ['journal','noteTitle'])require(o[name]==null||str(o[name]))
+  for(const name of ['ticks','tasks','events','wellness'])require(o[name]==null||Array.isArray(o[name]))
+  for(const [name,done] of o.tasks||[])require(str(name)&&typeof done==='boolean')
+  for(const [t,u,n,c,end] of o.events||[])require([t,u].every(v=>str(v)&&/^\d\d:\d\d$/.test(v))&&str(n)&&pos(c)&&c<5&&(!end||validDay(end)&&end>=d))
+  require(!o.wellness||o.wellness.length===3&&o.wellness.every(n=>Number.isFinite(n)&&n>=0))
+ }
+ for(const flag of ['lamp','miniOn','machine'])require(x[flag]==null||typeof x[flag]==='boolean')
+ if(x.light!=null)require(Number.isFinite(x.light)&&x.light>=0&&x.light<=100)
+ if(x.board){
+  const b=x.board,known=k=>str(k)&&Object.hasOwn(widgets,k)
+  require(record(b.sizes)&&Array.isArray(b.hidden)&&b.hidden.every(known)&&Object.entries(b.sizes).every(([k,n])=>known(k)&&[0,1,2].includes(n)))
+  if(b.stacks)require(Array.isArray(b.stacks)&&new Set(b.stacks.flatMap(s=>s.keys)).size===b.stacks.flatMap(s=>s.keys).length)
+  if(b.order)require(Array.isArray(b.order)&&b.order.length===Object.keys(widgets).length&&b.order.every(known)&&new Set(b.order).size===Object.keys(widgets).length)
+  for(const stack of b.stacks||[])require(Array.isArray(stack.keys)&&stack.keys.every(known)&&stack.keys.includes(stack.active))
+  for(const map of Object.values(b.positions||{}))for(const r of Object.values(map))require(pos(r.x)&&pos(r.y)&&r.y<100000)
+ }
+ require(!x.calendarView||['month','week','day'].includes(x.calendarView))
+ require(!x.muted||Array.isArray(x.muted)&&x.muted.every(pos))
+ require(!x.years||record(x.years))
+ for(const [year,goals] of Object.entries(x.years||{[today.slice(0,4)]:x.goals})){
+  require(/^\d{4}$/.test(year)&&Array.isArray(goals))
+  for(const [n,v,t,kind,unit] of goals)require(str(n)&&pos(v)&&pos(t)&&t>0&&(!kind||['manual','books','pages','activity','tasks','journal'].includes(kind))&&(!unit||str(unit)))
+ }
+ require(!x.periods||Array.isArray(x.periods))
+ for(const period of x.periods||[])require(record(period)&&validDay(period.start)&&(!period.end||validDay(period.end))&&(!period.link||['water','sleep','activity','pages'].includes(period.link)))
+ require(!x.settings||record(x.settings))
+ for(const [d,v] of Object.entries(x.settings||{}))require(validDay(d)&&record(v)&&Array.isArray(v.targets)&&v.targets.length===4&&v.targets.every(n=>Number.isFinite(n)&&n>=0)&&pos(v.ml)&&v.ml>0)
+ require(!x.copies||Array.isArray(x.copies)&&x.copies.every(c=>validDay(c.date)&&str(c.journal)&&str(c.noteTitle)))
+ return x
+}
+function upgrade(x){
+ const old=!x.version
+ checked(x)
+ x.version=2;x.years??={[today.slice(0,4)]:x.goals};x.settings??={};x.muted??=[]
+ x.periods??=x.habits.map(()=>({start:'1000-01-01'}))
+ if(x.periods.length!==x.habits.length)throw Error('Historique incomplet')
+ if(old){x.legacy=true;if(x.books[0]?.name==='Dune'&&x.books[0].cover===undefined)x.books[0].sample=true}
+ if(!x.books.length)x.book=-1
+ return x
+}
+function download(data,name){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}))
+ link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+function exportData(){
+ download(JSON.stringify({...S,copies}), 'Horizon-'+today+'.json')
+}
+function fault(msg){
+ saveOK=false;dirty=true
+ const box=$('#lost')
+ if(!box)return
+ ;(dlg.open?$('#modal'):document.body).append(box)
+ box.hidden=false
+ box.querySelector('span').textContent=msg
+}
+function connect(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('horizon-v2-'+location.pathname.replace(/[^/]*$/,''),1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('records')
+  req.onsuccess=()=>resolve(req.result)
+  req.onerror=req.onblocked=()=>reject(Error('Stockage indisponible'))
+ })
+}
+function transaction(work,mode='readwrite'){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('records',mode),store=tx.objectStore('records')
+  let result,error
+  const get=(k,cb)=>{
+   const req=store.get(k)
+   req.onsuccess=()=>{try{cb(req.result)}catch(e){error=e;tx.abort()}}
+  }
+  tx.oncomplete=()=>resolve(result)
+  tx.onabort=()=>reject(error||tx.error||Error('Écriture impossible'))
+  work(store,get,v=>result=v)
+ })
+}
+function snapshot(s){
+ const days={}
+ for(const [d,{journal,noteTitle,...rest}] of Object.entries(s.days))if(Object.keys(rest).length)days[d]=rest
+ const {copies:unused,...rest}=s
+ return {...rest,days}
+}
+function persistAll(data,force=false){
+ const token=uid()
+ return transaction((store,get,done)=>get('main',old=>{
+  if(!force&&old)throw Error('Profil déjà créé')
+  if(old){
+   if(generation&&old.generation!==generation)throw Error('Profil remplacé ailleurs')
+   get('previous',prev=>{
+    if(prev&&str(prev.generation)&&prev.generation!==old.generation)
+     store.delete(IDBKeyRange.bound(prev.generation+'/',prev.generation+'/\uffff'))
+   })
+   store.put(old,'previous')
+  }
+  store.put({generation:token,revision:0,state:snapshot(data)},'main')
+  for(const [date,o] of Object.entries(data.days))if(o.journal||o.noteTitle)
+   store.put({date,journal:o.journal||'',noteTitle:o.noteTitle||'',id:uid()},token+'/note/'+date)
+  for(const c of data.copies||[])store.put({...c,conflict:true},token+'/copy/'+uid())
+  done(token)
+ }))
+}
+async function loadProfile(){
+ if(demo)return upgrade(sampleData())
+ db=await connect()
+ let main=await transaction((store,get,done)=>get('main',done),'readonly')
+ if(!main){
+  rawLegacy=localStorage.getItem('horizon-v1')
+  const s=rawLegacy===null?fresh():upgrade(JSON.parse(rawLegacy))
+  try{await persistAll(s)}catch(e){if(e.message!=="Profil déjà créé")throw e}
+  main=await transaction((s,get,done)=>get('main',done),'readonly')
+ }
+ generation=main.generation;revision=main.revision
+ if(!str(generation)||!pos(revision))throw Error('Profil invalide')
+ const s=main.state
+ const list=await transaction((store,get,done)=>{
+  const req=store.getAll(IDBKeyRange.bound(generation+'/',generation+'/\uffff'))
+  req.onsuccess=()=>done(req.result)
+ },'readonly')
+ for(const n of list){
+  if(!validDay(n.date)||!str(n.journal)||!str(n.noteTitle))throw Error('Entrée invalide')
+  if(n.conflict){copies.push(n);continue}
+  Object.assign(s.days[n.date]??={},{journal:n.journal,noteTitle:n.noteTitle})
+  noteVersions[n.date]=n.id
+ }
+ return upgrade(s)
+}
+let bus
+const failedNotes=new Set(),pendingText=new Map()
+const draftKey='horizon-draft-'+location.pathname
+function rescueDraft(){
+ if(demo)return
+ try{
+  const draft=JSON.parse(sessionStorage.getItem(draftKey))
+  if(draft?.generation!==generation)return
+  for(const n of draft.notes){
+   if(!validDay(n.date)||!str(n.journal)||!str(n.noteTitle))continue
+   const o=S.days[n.date]||{}
+   if((o.journal||'')===n.journal&&(o.noteTitle||'')===n.noteTitle)continue
+   const copy={...n,conflict:true}
+   copies.push(copy)
+   queue(()=>transaction(store=>store.put(copy,generation+'/copy/'+uid())))
+   notify('Brouillon récupéré dans Mes données')
+  }
+  chain.then(ok=>{if(ok&&!pendingText.size)sessionStorage.removeItem(draftKey)})
+ }catch{}
+}
+function keepDraft(){
+ if(!pendingText.size)return
+ try{sessionStorage.setItem(draftKey,JSON.stringify({generation,notes:[...pendingText.values()]}))}catch{}
+}
+window.addEventListener('pagehide',keepDraft)
+
+let failedMain=false
+function queue(work,isMain=false){
+ if(demo)return Promise.resolve(true)
+ pending++
+ lastWrite=chain=chain.then(async()=>{
+  try{
+   if(blocked)throw Error('Un autre profil a été ouvert. Exporte tes saisies avant de recharger.')
+   await work()
+   if(isMain)failedMain=false
+   saveOK=!failedMain&&!failedNotes.size
+   if(saveOK){dirty=false;$('#lost').hidden=true}
+   return true
+  }catch(e){
+   if(isMain)failedMain=true
+   fault(e.name==='Error'?e.message:'Échec de sauvegarde. Garde cette page ouverte et exporte tes données.')
+   return false
+  }finally{pending--}
+ })
+ return lastWrite
+}
+function save(){
+ if(loading||demo)return Promise.resolve(true)
+ const state=structuredClone(snapshot(S))
+ return queue(async()=>{
+  await transaction((store,get)=>get('main',old=>{
+   if(old?.generation!==generation||old.revision!==revision){blocked=true;throw Error('Profil modifié dans un autre onglet. Exporte tes changements puis recharge.')}
+   store.put({generation,revision:revision+1,state},'main')
+  }))
+  revision++
+  bus?.postMessage({generation,revision})
+ },true)
+}
+function saveNote(d){
+ const entry=day(d),n={date:d,journal:entry.journal||'',noteTitle:entry.noteTitle||'',id:uid()}
+ if(!demo)pendingText.set(d,n)
+ const status=$('#autosave')
+ if(status)status.textContent=demo?'Démo temporaire':'Enregistrement…'
+ return queue(async()=>{
+  let copy
+  failedNotes.add(d)
+  await transaction((store,get)=>get('main',main=>{
+   if(main?.generation!==generation)throw Error('Profil remplacé. Exporte ton texte avant de recharger.')
+   const k=generation+'/note/'+d
+   get(k,old=>{
+    if(old&&old.id!==noteVersions[d]&&(old.journal!==n.journal||old.noteTitle!==n.noteTitle)){
+     copy={...old,conflict:true};store.put(copy,generation+'/copy/'+uid())
+    }
+    store.put(n,k)
+   })
+  }))
+  noteVersions[d]=n.id;failedNotes.delete(d)
+  if(pendingText.get(d)===n)pendingText.delete(d)
+  if(copy){copies.push(copy);notify('Deux versions conservées dans Mes données')}
+  if(status&&status.isConnected)status.textContent=copy?'Conflit · versions conservées':'Enregistré sur cet appareil'
+  bus?.postMessage({generation,n,copy})
+ }).then(ok=>{if(!ok&&status)status.textContent='Échec de sauvegarde';return ok})
+}
+function watchTabs(){
+ if(demo||!window.BroadcastChannel)return
+ bus=new BroadcastChannel('horizon-'+location.pathname)
+ bus.onmessage=({data})=>{
+  if(data.generation!==generation){blocked=true;fault('Profil remplacé. Exporte tes saisies puis recharge.');return}
+  if(data.n){
+   const n=data.n
+   if(data.copy)copies.push(data.copy)
+   if(failedNotes.has(n.date)||n.date===date&&(inJournal||S.miniOn||pending)){
+    if($('#autosave'))$('#autosave').textContent='Modifié ailleurs · les deux versions seront conservées'
+    notify('Note modifiée ailleurs. Recharge pour la relire.');return
+   }
+   Object.assign(day(n.date),{journal:n.journal,noteTitle:n.noteTitle})
+   noteVersions[n.date]=n.id
+   if(!inJournal){journalPreview();refreshXP();renderGoals()}
+   return
+  }
+  if(data.revision<=revision||dirty||pending||dlg.open||layoutDraft)return
+  transaction((store,get,done)=>get('main',done),'readonly').then(main=>{
+   if(!main||main.generation!==generation||main.revision<=revision||pending||dirty||dlg.open||layoutDraft)return
+   const next=upgrade(main.state)
+   for(const [d,o] of Object.entries(S.days))if(o.journal||o.noteTitle)Object.assign(next.days[d]??={},{journal:o.journal,noteTitle:o.noteTitle})
+   S=next;revision=main.revision;muted=new Set(S.muted);render(false);if(!inJournal&&!inBooks&&!inAdventure&&!inCalendar)placeTiles()
+  }).catch(()=>fault('Impossible de relire le profil.'))
+ }
+}
+window.addEventListener('beforeunload',e=>{if(pending||dirty){keepDraft();e.preventDefault();e.returnValue=''}})
+function dataPage(){
+ if(demo)return modal('Démo temporaire','<p>Aucune modification ne sera enregistrée.</p><a href="./horizon.html">Quitter la démo</a>')
+ modal('Mes données',`<p>Les données restent sur cet appareil. Le fichier exporté contient aussi tes notes privées et tes couvertures.</p>
+ ${B('export','Exporter ma sauvegarde','primary')}
+ <label class="upload">Importer une sauvegarde JSON<input type="file" id="restore" accept=".json,application/json"></label>
+ <div role="alert" id="importError"></div>
+ ${S.legacy?'<p>La version précédente contenait des exemples mélangés à tes saisies. Ils ont été conservés.</p>':''}
+ ${B('backups','Restaurer le profil précédent','soft')}
+ <a href="?demo" target="_blank" rel="noopener">Découvrir la démo</a>
+ ${B('restart','Repartir à zéro','revise')}
+ ${copies.length?'<h3>Versions en conflit</h3>'+copies.map(c=>`<details><summary>${c.date} · ${safe(c.noteTitle||'Sans titre')}</summary><pre>${safe(c.journal)}</pre></details>`).join(''):''}`,'dataPage')
+ bindRestore()
+}
+function bindRestore(){
+ $('#restore').onchange=async e=>{
+  try{const data=upgrade(JSON.parse(await e.target.files[0].text()));confirmReplace(data)}
+  catch{$('#importError').textContent='Fichier invalide. Tes données restent intactes.'}
+ }
+}
+function confirmReplace(data){
+ modal('Remplacer le profil ?',`<p>${data.books.length} livre(s) · ${Object.values(data.days).filter(o=>o.journal).length} note(s). Une copie de sécurité du profil actuel sera conservée sur cet appareil.</p>
+ ${B('export','Exporter avant de continuer','soft')}<button class="primary" id="replace">Confirmer le remplacement</button>`)
+ $('#replace').onclick=async e=>{
+  try{
+   e.target.disabled=true
+   await chain
+   await persistAll(data,true)
+   dirty=false;bus?.postMessage({generation:'reset'});location.reload()
+  }catch{e.target.disabled=false;fault('Restauration impossible. Profil précédent conservé.')}
+ }
+}
+function recovery(){
+ document.body.innerHTML=`<main class="wrap rescue"><h1>Horizon</h1><p>Le profil ne peut pas être ouvert. Aucune réinitialisation automatique.</p>
+ <button id="raw" class="soft">Exporter les données brutes</button>
+ <label class="upload">Restaurer une sauvegarde JSON<input id="restore" type="file" accept=".json"></label><p id="importError"></p><button id="retry" class="primary">Réessayer</button></main>`
+ $('#raw').onclick=async()=>{
+  if(rawLegacy!=null)download(rawLegacy,'Horizon-original.json')
+  else if(db)download(JSON.stringify(await transaction((s,g,done)=>{const r=s.getAll();r.onsuccess=()=>done(r.result)},'readonly')),'Horizon-brut.json')
+  else $('#importError').textContent='Autorise le stockage dans ton navigateur, puis réessaie.'
+ }
+ $('#retry').onclick=()=>location.reload()
+ $('#restore').onchange=async e=>{
+  try{
+   const data=upgrade(JSON.parse(await e.target.files[0].text()))
+   if(confirm('Remplacer le profil par cette sauvegarde ?')){await persistAll(data,true);location.reload()}
+  }catch{$('#importError').textContent='Restauration impossible. Vérifie le fichier et le stockage disponible.'}
+ }
+}
+
+
+let loading=true,quickDrafts={},journalQuery='',journalScroll=0,searchTimer,clockHold=false
+const defaults=[8,8,30,30],metrics=['water','sleep','activity','pages'],metricLabels=['Eau','Sommeil','Activité','Lecture']
+function limits(d=date){
+ const active=Object.keys(S.settings).filter(k=>k<=d).sort().at(-1)
+ return S.settings[active]||{targets:defaults,ml:250}
+}
+function valuesFor(d=date){
+ return [...(S.days[d]?.wellness||[0,0,0]),sum(S.logs.filter(l=>l[0]===d).map(l=>l[2]))]
+}
+function validPeriod(i,d){
+ const p=S.periods[i]
+ return !!p&&p.start<=d&&(!p.end||p.end>=d)
+}
+function tickAt(i,d){
+ if(!validPeriod(i,d)||d>today)return false
+ const p=S.periods[i],k=metrics.indexOf(p.link)
+ if(k<0)return !!S.days[d]?.ticks?.[i]
+ const value=valuesFor(d)[k]
+ return k===0?value*limits(d).ml>=p.amount:value>=p.amount
+}
+function habitCount(d){return S.habits.reduce((n,_,i)=>n+Number(tickAt(i,d)),0)}
+function currentHabits(){return S.habits.map((_,i)=>i).filter(i=>validPeriod(i,date))}
+function habitGrid(){
+ const list=currentHabits()
+ $('#habits').innerHTML=head('flame','Habitudes',add('habit','Nouvelle habitude'))+(list.length?`<div class="hrow"><small></small>${days.map(n=>'<small>'+n[0]+'</small>').join('')}</div>`+list.map(i=>{
+ const n=S.habits[i],p=S.periods[i],k=metrics.indexOf(p.link)
+ return `<div class="hrow" style="--c:${cols[(i+1)%4]}">${B('habit:'+i,I(k<0?'flower':['droplet','moon','heart','books'][k],16)+safe(n),'',n+(k<0?' · Manuelle':' · Automatique'))}${arr(7,j=>{
+ const d=move(monday(date),j),v=tickAt(i,d)
+ return `<button aria-label="${safe(n)} ${d}" aria-pressed="${v}" class="tick ${v?'on':''} ${d===today?'now':''}" data-do="tick:${i}:${d}" ${d>today||!validPeriod(i,d)||k>=0?'disabled':''}>${v?I('check',15):''}</button>`
+ })}</div>`
+ }).join(''):B('habit',I('plus',17)+'Créer une habitude','emptyAction'))
+ if(list.some(i=>S.periods[i].link))$('#habits').insertAdjacentHTML('beforeend','<small>Les habitudes liées se cochent automatiquement.</small>')
+}
+function selectField(name,label,options,selected){
+ return `<label>${label}<select name="${name}">${Object.entries(options).map(([v,n])=>`<option value="${v}" ${v===selected?'selected':''}>${n}</option>`).join('')}</select></label>`
+}
+function habitForm(i){
+ const p=S.periods[i]||{}
+ form(p.start?'Modifier une habitude':'Nouvelle habitude',field('name','Nom',S.habits[i]||'')+
+ selectField('link','Validation',{manual:'Manuelle',water:'Eau · ml',sleep:'Sommeil · heures',activity:'Activité · minutes',pages:'Lecture · pages'},p.link||'manual')+
+ field('amount','Seuil automatique',p.amount||1,'number','min="0.5" step="0.5"')+
+ `<small>À partir du ${fmt(date,{dateStyle:'long'})}. Les jours précédents conservent leurs habitudes.</small>`+
+ (p.start?B('archiveHabit:'+i,'Archiver à partir de demain','revise')+B('replaceHabit:'+i,'Remplacer par une autre activité','revise'):''),
+ v=>{
+  const link=v.link==='manual'?null:v.link
+  const next={start:date,link,amount:Number(v.amount||1)}
+  if(p.start&&p.end)next.end=p.end
+  if(p.start&&p.start===date){S.habits[i]=v.name;S.periods[i]=next}
+  else{
+   if(p.start)p.end=move(date,-1)
+   const id=S.habits.push(v.name)-1;S.periods.push(next)
+   if(p.start&&!link&&!p.link)for(const [d,o] of Object.entries(S.days))if(d>=date&&o.ticks?.[i])o.ticks[id]=true
+  }
+  render()
+ })
+ const link=$('form select'),threshold=$('form [name=amount]')
+ const adapt=()=>{
+  const manual=link.value==='manual'
+  threshold.parentElement.hidden=manual;threshold.disabled=manual
+  threshold.step=link.value==='sleep'?'0.5':'1';threshold.min=threshold.step
+  threshold.parentElement.firstChild.textContent='Seuil · '+({water:'ml',sleep:'heures',activity:'minutes',pages:'pages'}[link.value]||'')
+ }
+ link.onchange=()=>{adapt();threshold.value=({water:2000,sleep:8,activity:30,pages:30}[link.value]||1)};adapt()
+}
+function targetForm(){
+ const config=limits()
+ form('Mes cibles quotidiennes',`<p>Une cible à zéro désactive sa jauge. Les mesures restent disponibles.</p>`+
+ field('from','À partir du',date,'date')+metricLabels.map((s,k)=>field('value'+k,s+' · '+units[k],config.targets[k],'number','min="0" max="'+[80,24,1440,100000][k]+'" step="'+(k===1?.5:1)+'"')).join('')+
+ field('ml','Volume par verre · ml',config.ml,'number','min="1" max="3000"')+
+ '<small>Les habitudes manuelles restent indépendantes de ces cibles.</small>',v=>{
+  S.settings[v.from]={targets:metrics.map((_,k)=>+v['value'+k]),ml:+v.ml}
+  render()
+ })
+}
+const modes={manual:'Suivi manuel',books:'Livres terminés',pages:'Pages lues',activity:'Minutes actives',tasks:'Tâches terminées',journal:'Jours écrits'}
+function progress(goal,year){
+ const kind=goal[3]
+ if(!kind||kind==='manual')return goal[1]
+ const inYear=d=>d<=today&&d.startsWith(year+'-')
+ if(kind==='books')return S.books.filter((b,i)=>{
+  let count=b.start
+  for(const [d,,n] of S.logs.filter(([d,id])=>id===i&&d<=today).sort((a,b)=>a[0].localeCompare(b[0]))){
+   count+=n;if(count>=b.total)return inYear(d)
+  }
+  return false
+ }).length
+ if(kind==='pages')return sum(S.logs.filter(l=>inYear(l[0])).map(l=>l[2]))
+ return sum(Object.entries(S.days).filter(([d])=>inYear(d)).map(([,row])=>kind==='activity'?row.wellness?.[2]||0:kind==='journal'?Number(!!row.journal?.trim()):(row.tasks||[]).filter(t=>t[1]).length))
+}
+function goalForm(i){
+ const [n,v,t,kind,unit]=goals()[i]||['',0,100,'manual','fois']
+ form('Objectif · '+date.slice(0,4),field('n','Objectif',n)+selectField('kind','Source de progression',modes,kind||'manual')+field('unit','Unité',unit||'fois')+
+ field('v','Progression',v,'number','min="0"')+field('t','Cible',t,'number','min="1"')+
+ '<small>La barre s’arrête à 100 %. Le compteur conserve les dépassements.</small>'+del('goals',i),data=>change(()=>{
+ goals()[i??goals().length]=[data.n,Number(data.v||0),+data.t,data.kind,data.unit||'']
+ },'Objectif'))
+ const menu=$('form select')
+ menu.onchange=()=>{for(const n of ['unit','v']){const el=$('form [name='+n+']');el.disabled=el.parentElement.hidden=menu.value!=='manual'}}
+ menu.onchange()
+}
+function renderGoals(){
+ $('#goals').innerHTML=head('target','Objectifs '+date.slice(0,4),add('goal','Nouvel objectif'))+
+ (goals().map((g,i)=>{
+  const v=progress(g,date.slice(0,4))
+  return `<div class="stat">${B('goal:'+i,`<span>${safe(g[0])}</span><small>${v} / ${g[2]} ${safe(g[4]||'')}</small>`,'row')}${meter(v/g[2],cols[i%5])}<small>${modes[g[3]||'manual']}</small></div>`
+ }).join('')||B('goal',I('target',18)+'Définir un objectif','emptyAction'))
+}
+function stats(){
+ const past=Object.entries(S.days).filter(([d])=>d<=today)
+ const skills=[sum(past.map(([,o])=>(o.tasks||[]).filter(t=>t[1]).length))*15,sum(past.map(([d])=>habitCount(d)))*10,sum(S.logs.filter(l=>l[0]<=today).map(l=>l[2]))*2,past.filter(([,o])=>o.journal?.trim()).length*20]
+ const xp=sum(skills)+sum(Object.entries(S.years).filter(([y])=>y<=today.slice(0,4)).map(([y,gs])=>gs.filter(g=>progress(g,y)>=g[2]).length))*100
+ return {xp,skills,lvl:1+Math.floor(xp/1000)}
+}
+function refreshDay(){
+ const next=key(new Date())
+ if(next===today)return
+ const prev=today;today=next
+ if(date===prev&&!inJournal&&!dlg.open&&!document.activeElement?.matches('#miniNote,.quick input'))date=today
+ else if(date===prev)notify('Le jour a changé. Ta saisie reste sur la page du '+fmt(date,{dateStyle:'short'}))
+ render(false)
+ if(inAdventure)adventure()
+}
+function launch(){
+ initIllustrations();initGarden();setupBoard();view=S.calendarView||'month';muted=new Set(S.muted);initWave()
+ loading=false;render(false);openRoute(routeFromHash());watchTabs();rescueDraft()
+ window.addEventListener('resize',()=>celestial(minute))
+ document.addEventListener('pointerdown',refreshDay,true)
+ document.addEventListener('focusin',refreshDay,true)
+ window.addEventListener('pageshow',refreshDay);document.addEventListener('visibilitychange',refreshDay)
+ setInterval(refreshDay,15000)
+ if(demo)$('#demoBar').hidden=false
+ if(!demo&&S.legacy&&!S.legacySeen&&!inJournal)modal('Tes données sont conservées','<p>Cette ancienne version mélangeait des exemples et tes saisies. Tu peux conserver le profil ou exporter une copie avant de repartir à zéro.</p>'+B('keepLegacy','Conserver ce profil','primary')+B('data','Mes données','soft'))
+}
+function actionLife(a,i,d){
+ const j=Number(i)
+ if(date>today&&['increment','measure','pages','feel','taskToggle'].includes(a)){notify('Réservé aux jours passés et à aujourd’hui');return true}
+ switch(a){
+ case 'moreBooks':shelfLimit+=12;booksPage();break
+ case 'moreNotes':noteLimit+=30;listNotes();break
+ case 'data':dataPage();break
+ case 'export':exportData();break
+ case 'restart':confirmReplace(fresh());break
+ case 'keepLegacy':S.legacySeen=true;save();dlg.close();break
+ case 'settings':targetForm();break
+ case 'habit':habitForm(i);break
+ case 'archiveHabit':S.periods[j].end=date;render();dlg.close();notify('Habitude archivée après cette journée');break
+ case 'replaceHabit':form('Remplacement dès demain',field('name','Nouvelle habitude manuelle'),v=>{
+ S.periods[j].end=date;S.habits.push(v.name);S.periods.push({start:move(date,1)});render()
+ });break
+ case 'goal':goalForm(i);break
+ case 'history':readingHistory(i);break
+ case 'session':sessionForm(j);break
+ case 'deleteSession':S.logs.splice(j,1);render();dlg.close();break
+ case 'archiveBook':archiveBook(j);break
+ case 'backups':restorePrevious();break
+ default:return false
+ }
+ return true
+}
+
+
+let shelfLimit=12,noteLimit=30,overflowFrame,xpTimer
+const noteIndex=new Map()
+function scheduleSearch(){
+ clearTimeout(searchTimer)
+ searchTimer=setTimeout(()=>{if(inJournal)listNotes()},110)
+}
+function focusHint(){
+ requestAnimationFrame(()=>{
+  const exit=$('.exitFocus')
+  if(!exit||!writingFocus)return
+  exit.classList.add('show')
+  clearTimeout(exitTimer);exitTimer=setTimeout(()=>exit.classList.remove('show'),3500)
+ })
+}
+function refreshXP(){
+ const {xp,lvl}=stats()
+ $('#level').textContent='Niveau '+lvl
+ $('#xp small').textContent=xp%1000+' / 1 000 XP'
+ $('#xpRing').style.strokeDasharray=(xp%1000/10)+' 100'
+}
+function refreshOverflow(){
+ cancelAnimationFrame(overflowFrame)
+ overflowFrame=requestAnimationFrame(()=>{
+  for(const [,tile] of tiles){
+   if(tile.hidden)continue
+   const card=tile.firstElementChild
+   const update=()=>tile.classList.toggle('moreBelow',card.scrollHeight-card.clientHeight-card.scrollTop>4)
+   card.onscroll=update;update()
+  }
+ })
+}
+function archiveBook(i){
+ const b=S.books[i]
+ b.archived=!b.archived
+ if(!b.archived){S.book=i;bookFilter='all'}
+ else if(i===S.book)S.book=S.books.findIndex(v=>!v.archived)
+ render()
+}
+function readingHistory(id){
+ modal(id===undefined?'Toutes les séances':safe(S.books[id].name),S.logs.map(([d,k,n],i)=>({d,k,n,i})).filter(row=>id===undefined||row.k===+id).sort((a,b)=>b.d.localeCompare(a.d)).map(({d,k,n,i})=>
+ B('session:'+i,`<span>${safe(S.books[k].name)}<small>${fmt(d,{dateStyle:'medium'})}</small></span><strong>${n} p.</strong>${I('pencil',16)}`,'choice')).join('')||'<p>Aucune séance pour le moment.</p>')
+}
+function sessionForm(i){
+ const [d,k,n]=S.logs[i],book=S.books[k]
+ form(safe(book.name),field('d','Date de lecture',d,'date','max="'+today+'"')+
+ field('n','Pages lues',n,'number','min="1" max="'+(book.total-readCount(k)+n)+'"')+B('deleteSession:'+i,'Supprimer cette séance','revise'),
+ v=>change(()=>{S.logs[i]=[v.d,k,+v.n]},'Lecture'))
+}
+async function restorePrevious(){
+ try{
+  const prev=await transaction((s,get,done)=>get('previous',done),'readonly')
+  if(!prev){$('#importError').textContent='Aucun profil précédent.';return}
+  const data=prev.state
+  data.copies=[]
+  const rows=await transaction((s,get,done)=>{
+   const r=s.getAll(IDBKeyRange.bound(prev.generation+'/',prev.generation+'/\uffff'))
+   r.onsuccess=()=>done(r.result)
+  },'readonly')
+  for(const n of rows)if(n.conflict)data.copies.push(n)
+  else Object.assign(data.days[n.date]??={},{journal:n.journal,noteTitle:n.noteTitle})
+  confirmReplace(upgrade(data))
+ }catch{$('#importError').textContent='Impossible de relire la copie précédente.'}
+}
+
 
 const icons={"layout-grid": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n", "calendar-week": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" />\n  <path d=\"M16 3v4\" />\n  <path d=\"M8 3v4\" />\n  <path d=\"M4 11h16\" />\n  <path d=\"M7 14h.013\" />\n  <path d=\"M10.01 14h.005\" />\n  <path d=\"M13.01 14h.005\" />\n  <path d=\"M16.015 14h.005\" />\n  <path d=\"M13.015 17h.005\" />\n  <path d=\"M7.01 17h.005\" />\n  <path d=\"M10.01 17h.005\" />\n", "notebook": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\" />\n  <path d=\"M13 8l2 0\" />\n  <path d=\"M13 12l2 0\" />\n", "sword": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M20 4v5l-9 7l-4 4l-3 -3l4 -4l7 -9l5 0\" />\n  <path d=\"M6.5 11.5l6 6\" />\n", "palette": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" />\n  <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n", "chevron-left": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 6l-6 6l6 6\" />\n", "chevron-right": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 6l6 6l-6 6\" />\n", "plus": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 5l0 14\" />\n  <path d=\"M5 12l14 0\" />\n", "arrow-up-right": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M17 7l-10 10\" />\n  <path d=\"M8 7l9 0l0 9\" />\n", "check": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l5 5l10 -10\" />\n", "book-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" />\n  <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" />\n  <path d=\"M9 8h6\" />\n", "headphones": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" />\n  <path d=\"M15 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" />\n  <path d=\"M4 15v-3a8 8 0 0 1 16 0v3\" />\n", "list-check": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" />\n  <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" />\n  <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" />\n  <path d=\"M11 6l9 0\" />\n  <path d=\"M11 12l9 0\" />\n  <path d=\"M11 18l9 0\" />\n", "flame": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />\n", "target": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n", "dots": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n", "writing": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2\" />\n  <path d=\"M16 7h4\" />\n  <path d=\"M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3\" />\n", "feather": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 20l10 -10m0 -5v5h5m-9 -1v5h5m-9 -1v5h5m-5 -5l4 -4l4 -4\" />\n  <path d=\"M19 10c.638 -.636 1 -1.515 1 -2.486a3.515 3.515 0 0 0 -3.517 -3.514c-.97 0 -1.847 .367 -2.483 1m-3 13l4 -4l4 -4\" />\n", "brand-spotify": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n  <path d=\"M8 11.973c2.5 -1.473 5.5 -.973 7.5 .527\" />\n  <path d=\"M9 15c1.5 -1 4 -1 5 .5\" />\n  <path d=\"M7 9c2 -1 6 -2 10 .5\" />\n", "moon": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008\" />\n", "sun": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" />\n  <path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\" />\n", "player-play": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 4v16l13 -8l-13 -8\" />\n", "player-pause": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />\n  <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />\n", "x": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M18 6l-12 12\" />\n  <path d=\"M6 6l12 12\" />\n", "trash": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7l16 0\" />\n  <path d=\"M10 11l0 6\" />\n  <path d=\"M14 11l0 6\" />\n  <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" />\n  <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />\n", "arrow-left": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l14 0\" />\n  <path d=\"M5 12l6 6\" />\n  <path d=\"M5 12l6 -6\" />\n", "arrow-right": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l14 0\" />\n  <path d=\"M13 18l6 -6\" />\n  <path d=\"M13 6l6 6\" />\n", "sparkles": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" />\n", "barbell": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M2 12h1\" />\n  <path d=\"M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2\" />\n  <path d=\"M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\" />\n  <path d=\"M9 12h6\" />\n  <path d=\"M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\" />\n  <path d=\"M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2\" />\n  <path d=\"M22 12h-1\" />\n", "code": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 8l-4 4l4 4\" />\n  <path d=\"M17 8l4 4l-4 4\" />\n  <path d=\"M14 4l-4 16\" />\n", "coffee": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1\" />\n  <path d=\"M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\" />\n  <path d=\"M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\" />\n  <path d=\"M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5\" />\n  <path d=\"M16.746 16.726a3 3 0 1 0 .252 -5.555\" />\n", "run": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 17l5 1l.75 -1.5\" />\n  <path d=\"M15 21v-4l-4 -3l1 -6\" />\n  <path d=\"M7 12v-3l5 -1l3 3l3 1\" />\n", "school": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M22 9l-10 -4l-10 4l10 4l10 -4v6\" />\n  <path d=\"M6 10.6v5.4a6 3 0 0 0 12 0v-5.4\" />\n", "device-laptop": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 19l18 0\" />\n  <path d=\"M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\" />\n", "music": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />\n  <path d=\"M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />\n  <path d=\"M9 17v-13h10v13\" />\n  <path d=\"M9 8h10\" />\n", "bolt": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />\n", "pencil": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" />\n  <path d=\"M13.5 6.5l4 4\" />\n", "checkup-list": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" />\n  <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />\n  <path d=\"M9 14h.01\" />\n  <path d=\"M9 17h.01\" />\n  <path d=\"M12 16l1 1l3 -3\" />\n", "mountain": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612\" />\n  <path d=\"M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2\" />\n", "flag": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9\" />\n  <path d=\"M5 21v-7\" />\n", "trophy": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M8 21l8 0\" />\n  <path d=\"M12 17l0 4\" />\n  <path d=\"M7 4l10 0\" />\n  <path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\" />\n  <path d=\"M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n", "square-rounded-check": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 12l2 2l4 -4\" />\n  <path d=\"M12 3c7.2 0 9 1.8 9 9c0 7.2 -1.8 9 -9 9c-7.2 0 -9 -1.8 -9 -9c0 -7.2 1.8 -9 9 -9\" />\n", "flower": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n  <path d=\"M12 2a3 3 0 0 1 3 3c0 .562 -.259 1.442 -.776 2.64l-.724 1.36l1.76 -1.893c.499 -.6 .922 -1 1.27 -1.205a2.968 2.968 0 0 1 4.07 1.099a3.011 3.011 0 0 1 -1.09 4.098c-.374 .217 -.99 .396 -1.846 .535l-2.664 .366l2.4 .326c1 .145 1.698 .337 2.11 .576a3.011 3.011 0 0 1 1.09 4.098a2.968 2.968 0 0 1 -4.07 1.098c-.348 -.202 -.771 -.604 -1.27 -1.205l-1.76 -1.893l.724 1.36c.516 1.199 .776 2.079 .776 2.64a3 3 0 0 1 -6 0c0 -.562 .259 -1.442 .776 -2.64l.724 -1.36l-1.76 1.893c-.499 .601 -.922 1 -1.27 1.205a2.968 2.968 0 0 1 -4.07 -1.098a3.011 3.011 0 0 1 1.09 -4.098c.374 -.218 .99 -.396 1.846 -.536l2.664 -.366l-2.4 -.325c-1 -.145 -1.698 -.337 -2.11 -.576a3.011 3.011 0 0 1 -1.09 -4.099a2.968 2.968 0 0 1 4.07 -1.099c.348 .203 .771 .604 1.27 1.205l1.76 1.894c-1 -2.292 -1.5 -3.625 -1.5 -4a3 3 0 0 1 3 -3\" />\n", "leaf": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" />\n  <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />\n", "wind": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24\" />\n  <path d=\"M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24\" />\n  <path d=\"M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24\" />\n", "calendar-event": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" />\n  <path d=\"M16 3l0 4\" />\n  <path d=\"M8 3l0 4\" />\n  <path d=\"M4 11l16 0\" />\n  <path d=\"M8 15h2v2h-2l0 -2\" />\n", "star": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />\n", "brush": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 21v-4a4 4 0 1 1 4 4h-4\" />\n  <path d=\"M21 3a16 16 0 0 0 -12.8 10.2\" />\n  <path d=\"M21 3a16 16 0 0 1 -10.2 12.8\" />\n  <path d=\"M10.6 9a9 9 0 0 1 4.4 4.4\" />\n", "heart": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />\n", "brain": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8\" />\n  <path d=\"M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8\" />\n  <path d=\"M17.5 16a3.5 3.5 0 0 0 0 -7h-.5\" />\n  <path d=\"M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0\" />\n  <path d=\"M6.5 16a3.5 3.5 0 0 1 0 -7h.5\" />\n  <path d=\"M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10\" />\n", "droplet": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546\" />\n", "chart-bar": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\" />\n  <path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10\" />\n  <path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14\" />\n  <path d=\"M4 20h14\" />\n", "world": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" />\n  <path d=\"M3.6 9h16.8\" />\n  <path d=\"M3.6 15h16.8\" />\n  <path d=\"M11.5 3a17 17 0 0 0 0 18\" />\n  <path d=\"M12.5 3a17 17 0 0 1 0 18\" />\n", "sunrise": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0\" />\n  <path d=\"M3 21l18 0\" />\n  <path d=\"M12 9v-6l3 3m-6 0l3 -3\" />\n", "sunset": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0\" />\n  <path d=\"M3 21l18 0\" />\n  <path d=\"M12 3v6l3 -3m-6 0l3 3\" />\n", "settings-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033\" />\n  <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n", "clock": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" />\n  <path d=\"M12 7v5l3 3\" />\n", "refresh": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" />\n  <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />\n", "layout-sidebar": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" />\n  <path d=\"M9 4l0 16\" />\n", "calendar": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" />\n  <path d=\"M16 3v4\" />\n  <path d=\"M8 3v4\" />\n  <path d=\"M4 11h16\" />\n", "calendar-month": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" />\n  <path d=\"M16 3v4\" />\n  <path d=\"M8 3v4\" />\n  <path d=\"M4 11h16\" />\n  <path d=\"M8 14v4\" />\n  <path d=\"M12 14v4\" />\n  <path d=\"M16 14v4\" />\n", "chevron-down": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M6 9l6 6l6 -6\" />\n", "sun-high": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656\" />\n  <path d=\"M6.343 17.657l-1.414 1.414\" />\n  <path d=\"M6.343 6.343l-1.414 -1.414\" />\n  <path d=\"M17.657 6.343l1.414 -1.414\" />\n  <path d=\"M17.657 17.657l1.414 1.414\" />\n  <path d=\"M4 12h-2\" />\n  <path d=\"M12 4v-2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"M12 20v2\" />\n", "minus": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l14 0\" />\n", "books": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" />\n  <path d=\"M9 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" />\n  <path d=\"M5 8h4\" />\n  <path d=\"M9 16h4\" />\n  <path d=\"M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041\" />\n  <path d=\"M14 9l4 -1\" />\n  <path d=\"M16 16l3.923 -.98\" />\n", "lamp": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 20h6\" />\n  <path d=\"M12 20v-8\" />\n  <path d=\"M5 12h14l-4 -8h-6l-4 8\" />\n", "minimize": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 19v-2a2 2 0 0 1 2 -2h2\" />\n  <path d=\"M15 5v2a2 2 0 0 0 2 2h2\" />\n  <path d=\"M5 15h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M5 9h2a2 2 0 0 0 2 -2v-2\" />\n", "maximize": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" />\n  <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" />\n  <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />\n", "search": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" />\n  <path d=\"M21 21l-6 -6\" />\n", "grip-horizontal": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M4 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M18 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M18 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n", "arrows-diagonal-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M16 20l4 0l0 -4\" />\n  <path d=\"M14 14l6 6\" />\n  <path d=\"M8 4l-4 0l0 4\" />\n  <path d=\"M4 4l6 6\" />\n", "keyboard": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2l0 -8\" />\n  <path d=\"M6 10l0 .01\" />\n  <path d=\"M10 10l0 .01\" />\n  <path d=\"M14 10l0 .01\" />\n  <path d=\"M18 10l0 .01\" />\n  <path d=\"M6 14l0 .01\" />\n  <path d=\"M18 14l0 .01\" />\n  <path d=\"M10 14l4 .01\" />\n", "photo-plus": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 8h.01\" />\n  <path d=\"M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5\" />\n  <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4\" />\n  <path d=\"M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54\" />\n  <path d=\"M16 19h6\" />\n  <path d=\"M19 16v6\" />\n", "adjustments-horizontal": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 6l8 0\" />\n  <path d=\"M16 6l4 0\" />\n  <path d=\"M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 12l2 0\" />\n  <path d=\"M10 12l10 0\" />\n  <path d=\"M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 18l11 0\" />\n  <path d=\"M19 18l1 0\" />\n", "stack-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 4l-8 4l8 4l8 -4l-8 -4\" />\n  <path d=\"M4 12l8 4l8 -4\" />\n  <path d=\"M4 16l8 4l8 -4\" />\n", "power": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 6a7.75 7.75 0 1 0 10 0\" />\n  <path d=\"M12 4l0 8\" />\n", "bulb": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" />\n  <path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" />\n  <path d=\"M9.7 17l4.6 0\" />\n"}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
@@ -2728,73 +3318,106 @@ const meter=(v,c='var(--main)')=>`<span class="meter"><em style="background:${c}
 const pad=x=>String(x).padStart(2,'0'),key=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
 const parse=s=>new Date(s+'T12:00:00'), move=(s,n)=>{let d=parse(s);d.setDate(d.getDate()+n);return key(d)}
 const fmt=(s,o)=>parse(s).toLocaleDateString('fr-FR',o),cap=s=>s[0].toUpperCase()+s.slice(1)
-const today=key(new Date()),monday=s=>move(s,-((parse(s).getDay()+6)%7)),arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+let today=key(new Date());const monday=s=>move(s,-((parse(s).getDay()+6)%7)),arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 let date=today,month=date.slice(0,7)+'-01',timer,cycle,minute=1000
 const cols=['var(--violet)','var(--lilac)','var(--apricot)','var(--mint)','var(--main)'],days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],moods=['Difficile','Bof','Neutre','Bien','Super'],mc=['#d88799','#f7bc83','#f1d36d','#77cdb3','#6593ea']
 const themes={alpes:'Orchidée',nuit:'Clair de lune',papier:'Matcha',rose:'Lait de rose',ambre:'Caramel'}
 let S
-try{S=JSON.parse(localStorage.getItem('horizon-v1'))}catch{}
-if(!S){
+function sampleData(){
+ let S
  S={theme:'alpes',days:{},habits:['Méditer','Bouger','Lire','Boire 2 L'],books:[{name:'Dune',author:'Frank Herbert',total:688,start:224}],book:0,goals:[['Lire 20 livres',8,20],['Courir 500 km',312,500],['Apprendre le japonais',62,100]],moods:{},logs:[]}
  for(let i=1;i<=360;i++){let d=move(today,-i);S.moods[d]=Math.floor((Math.sin(i*791.38)*.5+.5)*4.999);if(i<14)S.days[d]={ticks:[i%4!=0,i%5!=1,i%3!=0,i%6!=1]}}
  S.days[today]={wellness:[5,7.5,15],events:[['09:00','10:30','Design du portfolio',0],['11:00','12:00','Cours de japonais',1],['13:00','14:00','Déjeuner avec Lucas',2],['17:30','18:30','Séance de sport',3],['20:30','21:00','Lecture',4]],tasks:[['Finaliser la maquette',false],['Préparer le sac de sport',false],['Appeler le dentiste',true],['Envoyer le dossier',true]],ticks:[true,false,true,false],journal:'Ce matin, j’ai pris le temps de…'}
  for(let [n,t,u,label,c] of [[-3,'10:00','11:00','Point projet',0],[-3,'14:00','16:00','Révisions',1],[-2,'09:00','10:00','Course à pied',3],[-2,'15:00','16:00','Prototypes',0],[-1,'11:00','12:00','Bibliothèque',4],[1,'12:30','14:00','Déjeuner en famille',2],[2,'10:00','11:00','Natation',3],[3,'16:00','17:00','Lecture',4]]){
  const row=S.days[move(today,n)]??={};(row.events??=[]).push([t,u,label,c])}
- S.logs.push([today,0,24]);S.moods[today]=3
+ S.logs.push([today,0,24]);S.moods[today]=3;return S
 }
 function day(d=date){return S.days[d]??={}}
 function items(what){return day()[what]??=[]}
 function pages(id,when){return S.logs.reduce((p,[d,b,n])=>p+(b===id&&(!when||d===when)?n:0),0)}
 const sum=a=>a.reduce((v,n)=>v+n,0)
-function stats(){
- const ds=Object.values(S.days),skills=[sum(ds.map(d=>(d.tasks||[]).filter(t=>t[1]).length))*15,sum(ds.map(d=>(d.ticks||[]).filter(Boolean).length))*10,sum(S.logs.map(l=>l[2]))*2,ds.filter(d=>d.journal?.trim()).length*20]
- const xp=11835+sum(skills)+Object.values(S.years||{base:S.goals}).flat().filter(g=>g[1]>=g[2]).length*100
- return {xp,skills,lvl:1+Math.floor(xp/1000)}
-}
-function save(){try{localStorage.setItem('horizon-v1',JSON.stringify(S));saveOK=true}catch{saveOK=false;notify('Stockage local indisponible')}}
 function notify(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').className='show';timer=setTimeout(()=>$('#toast').className='',2100)}
-function change(f,msg){let a=stats();f();render();let b=stats(),d=b.xp-a.xp;notify(b.lvl>a.lvl?'Niveau '+b.lvl+' atteint !':(msg||'Enregistré')+(d?'  ·  '+(d>0?'+':'')+d+' XP':''))}
+function change(f,msg){
+ const a=stats();f();render();const b=stats(),d=b.xp-a.xp
+ lastWrite.then(ok=>{if(ok)notify(b.lvl>a.lvl?'Niveau '+b.lvl+' atteint !':(msg||'Enregistré')+(d?'  ·  '+(d>0?'+':'')+d+' XP':''))})
+}
 const dlg=$('dialog')
 function modal(title,content,cl=''){
+ if($('#lost'))document.body.append($('#lost'))
  dlg.className=cl;$('#modal').innerHTML=`<div class="head"><h2>${title}</h2><div class="end">${ico('x','close','Fermer')}</div></div>${content}`
- if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+ if(!$('#lost').hidden)$('#modal').append($('#lost'));if(!dlg.open)dlg.showModal();dlg.scrollTop=0
 }
 function field(name,title,v='',type='text',extra=''){return `<label>${title}<input required name="${name}" type="${type}" value="${safe(v)}" ${extra} ${type==='text'?'maxlength="72"':''}></label>`}
 function form(title,body,fn,label='Enregistrer',cl=''){
  modal(title,`<form>${body}<button class="primary">${label}</button></form>`,cl)
- $('form').onsubmit=e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));for(let k in data)data[k]=data[k].trim()
- if(Object.values(data).some(s=>!s))return
- if(fn(data)!==false)dlg.close()}
+ const f=$('#modal form')
+ f.addEventListener('input',e=>e.target.setCustomValidity?.(''))
+ f.onsubmit=async e=>{
+  e.preventDefault()
+  const data=Object.fromEntries(new FormData(f))
+  for(const k in data){
+   data[k]=data[k].trim()
+   if(f.elements[k].type==='number'&&Math.abs(Number(data[k]))>Number.MAX_SAFE_INTEGER){f.elements[k].setCustomValidity('Nombre trop grand.');f.elements[k].reportValidity();return}
+   if(f.elements[k].type==='date'&&!validDay(data[k])){f.elements[k].setCustomValidity('Vérifie cette date.');f.elements[k].reportValidity();return}
+   if(!data[k]&&f.elements[k].required){
+    f.elements[k].setCustomValidity('Renseigne une valeur autre que des espaces.')
+    f.elements[k].reportValidity();return
+   }
+  }
+  if(f.dataset.pending)return
+  const backup=structuredClone(S),originalDate=date
+  if(fn(data)===false)return
+  f.dataset.pending='yes'
+  const ok=await lastWrite
+  delete f.dataset.pending
+  if(!ok){S=backup;date=originalDate;muted=new Set(S.muted);render(false);return}
+  if(f.isConnected)dlg.close()
+ }
 }
 function week(d){return arr(7,i=>dayButton(move(monday(d),i),days[i]))}
-function dayButton(d,l=''){let count=S.days[d]?.events?.length;return B('date:'+d,`${l?'<span>'+l+'</span>':''}${+d.slice(-2)}`,'day '+(d===date?'selected':count?'soft':''),fmt(d,{dateStyle:'long'})+(count?' · '+count+' événements':''))}
+function dayButton(d,l=''){let count=eventsFor(d,true).length;return B('date:'+d,`${l?'<span>'+l+'</span>':''}${+d.slice(-2)}`,'day '+(d===date?'selected':count?'soft':''),fmt(d,{dateStyle:'long'})+(count?' · '+count+' événements':''))}
 function goals(){
  S.years??={[today.slice(0,4)]:S.goals}
  return S.years[date.slice(0,4)]??=[]
 }
-function render(){
+function render(write=true){
+ libraryReady=false
+ const quick=$('.quick input'),wasFocused=quick&&document.activeElement===quick
+ if(quick)quickDrafts[quick.dataset.day]=[quick.value,quick.selectionStart]
+ $('#dateBar').hidden=date===today
+ $('#dateBar').innerHTML=fmt(date,{dateStyle:'long'})+' · '+B('home','Revenir à aujourd’hui')
+ 
  document.body.dataset.theme=S.theme
  $('#date').textContent=cap(fmt(date,{weekday:'long',day:'numeric',month:'long'}));$('#welcome').textContent=date===today?'Bienvenue sur Horizon':fmt(date,{year:'numeric'})
  let {xp,lvl}=stats()
  $('#level').textContent='Niveau '+lvl;$('#xp small').textContent=xp%1000+' / 1 000 XP';$('#xpRing').style.strokeDasharray=(xp%1000/10)+' 100'
- let ev=items('events').sort((a,b)=>a[0].localeCompare(b[0])),tasks=items('tasks')
+ let ev=eventsFor(date,true),tasks=items('tasks')
  $('#calendar').innerHTML=head('calendar-week','Programme',ico('arrow-up-right','month','Calendrier complet')+add('event','Ajouter un événement'))+`<div class="row month"><b>${cap(fmt(date,{month:'long',year:'numeric'}))}</b><div class="end">${date===today?'':B('home','Aujourd’hui','count')}</div>${ico('chevron-left','week:-7','Semaine précédente')}${ico('chevron-right','week:7','Semaine suivante')}</div>
- <div class="week">${week(date)}</div><div class="agenda">${ev.map(([t,end,n,c],i)=>B('event:'+i,`<time>${t}<small>${end}</small></time><article style="--c:${cols[c]}">${I(['device-laptop','school','coffee','barbell','book-2'][c],21)}<div><strong>${safe(n)}</strong><small>${types[c]}</small></div></article>`,'event')).join('')||B('event','Ajouter un événement','soft')}</div>`
+ <div class="week">${week(date)}</div><div class="agenda">${ev.map(({start:t,end,title:n,c,i})=>B('event:'+i,`<time>${t}<small>${end}</small></time><article style="--c:${cols[c]}">${I(['device-laptop','school','coffee','barbell','book-2'][c],21)}<div><strong>${safe(n)}</strong><small>${types[c]}</small></div></article>`,'event')).join('')||B('event','Ajouter un événement','soft')}</div>`
  $('#tasks').innerHTML=head('list-check','Mes tâches',add('task','Ajouter une tâche'),`<span class="count">${tasks.filter(t=>t[1]).length} / ${tasks.length}</span>`)+tasks.map(([n,v],i)=>`<div class="line"><button class="line label ${v?'done':''}" data-do="taskToggle:${i}"><span class="check">${v?I('check',15):''}</span><span class="label" style="text-align:left">${safe(n)}</span></button>${B('task:'+i,`<i class="point" style="--c:${cols[i%5]}"></i>`,'ico','Modifier la tâche')}</div>`).join('')+(tasks.length?'':B('task','Ajouter une tâche','soft'))
  $('#tasks').insertAdjacentHTML('beforeend','<div class="quick"><input maxlength="72" aria-label="Nouvelle tâche" placeholder="Ajouter une tâche…">'+B('quick',I('plus',17),'soft','Ajouter à la liste')+'</div>')
- $('.quick input').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('.quick button').click()}}
- $('#habits').innerHTML=head('flame','Habitudes',add('habit','Nouvelle habitude'))+`<div class="hrow"><small></small>${days.map(n=>'<small>'+n[0]+'</small>').join('')}</div>`+S.habits.map((n,i)=>`<div class="hrow" style="--c:${[cols[1],cols[2],cols[3],cols[0]][i%4]}">${B('habit:'+i,I(['flower','run','book-2','droplet'][i%4],17)+safe(n))}${arr(7,j=>{let d=move(monday(date),j),v=S.days[d]?.ticks?.[i];return `<button aria-label="${safe(n)} ${d}" aria-pressed="${!!v}" class="tick ${v?'on':''} ${d===today?'now':''}" data-do="tick:${i}:${d}" ${d>today?'disabled':''}>${v?I('check',15):''}</button>`})}</div>`).join('')
+ const input=$('.quick input')
+ input.dataset.day=date
+ const [draft,cursor]=quickDrafts[date]||['',0]
+ input.value=draft
+ if(wasFocused){input.focus({preventScroll:true});input.setSelectionRange(cursor,cursor)}
+ input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('.quick button').click()}}
+ habitGrid()
+ if(!S.books[S.book])$('#reading').innerHTML=head('book-2','Livre en cours',add('book','Nouveau livre'))+B('book',I('book-2',33)+'Ajouter un premier livre','emptyAction')+B('library','Ma bibliothèque','soft')
+ else{
  let id=S.book,b=S.books[id],p=b.start+pages(id),pc=Math.round(100*p/b.total)
  $('#reading').innerHTML=head('book-2','Livre en cours',ico('arrow-up-right','library','Ma bibliothèque')+add('book','Nouveau livre'))+`<div class="row book">${B('library',jacket(b,id),'cover')}<div class="booktext"><h3>${safe(b.name)}</h3><span class="sub">${safe(b.author)}</span>${meter(p/b.total)}<div class="row"><small>${p} / ${b.total} pages</small><b>${pc} %</b></div></div></div><div class="row readingfoot"><span><strong>+${pages(id,date)} pages</strong> ${date===today?'aujourd’hui':'ce jour'}</span>${B(p<b.total?'pages':'book',p<b.total?I('plus',15)+' Pages':'Nouveau livre','soft')}</div>`
- $('#music').innerHTML=head('headphones','Musique',B('spotify',I('brand-spotify',24),'spotify','Spotify · Démo'))+B('spotify',`<img class="album" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MiA5MiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0idCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTYxNzM3Ii8+PHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiM5NTZiOTEiLz48c3RvcCBvZmZzZXQ9Ii43NSIgc3RvcC1jb2xvcj0iI2ZmOTk2MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFiMTgzYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3QpIiBkPSJNMCAwSDkyVjkySDBaIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI1NCIgcj0iMTAiIGZpbGw9IiNmZmUwOWYiLz4KPHBhdGggZmlsbD0iIzM2MzE1YSIgZD0iTTAgNTBMMTQgNTQgMjggNjIgNDcgNjQgNTggNjEgNzUgNTQgOTIgNDdWOTJIMCIvPgo8cGF0aCBmaWxsPSIjMTQxNjMzIiBkPSJNMCA1NUwyMCA2NSA0NiA2OSA3MCA2MyA5MiA1M1Y5MkgwIi8+CjxwYXRoIGZpbGw9IiM2ODYwODAiIGQ9Ik00NCA2OUw0OCA2OSA4MyA5Mkg5WiIvPjxwYXRoIHN0cm9rZT0iI2ZmYjc4NyIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0IiBkPSJNNDYgNjlWOTIiLz4KPHRleHQgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDYiIHk9IjIxIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNiIgbGV0dGVyLXNwYWNpbmc9IjMiPk04MzwvdGV4dD4KPC9zdmc+Cg==" alt=""><span class="label"><strong>Midnight City</strong><br><small>M83 · 4 min 03</small></span><span class="eq">${arr(8,i=>`<i style="height:${[9,15,24,17,11,22,18,8][i]}px;animation-delay:-${i*.23}s"></i>`)}</span>`,'line')+'<small style="display:block;margin-top:12px">Spotify · Aperçu fictif</small>'
+ }
+ $('#music').innerHTML=head('headphones','Musique · Démo',B('spotify',I('brand-spotify',24),'spotify','Spotify · Démo'))+B('spotify',`<img class="album" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MiA5MiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0idCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTYxNzM3Ii8+PHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiM5NTZiOTEiLz48c3RvcCBvZmZzZXQ9Ii43NSIgc3RvcC1jb2xvcj0iI2ZmOTk2MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFiMTgzYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3QpIiBkPSJNMCAwSDkyVjkySDBaIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI1NCIgcj0iMTAiIGZpbGw9IiNmZmUwOWYiLz4KPHBhdGggZmlsbD0iIzM2MzE1YSIgZD0iTTAgNTBMMTQgNTQgMjggNjIgNDcgNjQgNTggNjEgNzUgNTQgOTIgNDdWOTJIMCIvPgo8cGF0aCBmaWxsPSIjMTQxNjMzIiBkPSJNMCA1NUwyMCA2NSA0NiA2OSA3MCA2MyA5MiA1M1Y5MkgwIi8+CjxwYXRoIGZpbGw9IiM2ODYwODAiIGQ9Ik00NCA2OUw0OCA2OSA4MyA5Mkg5WiIvPjxwYXRoIHN0cm9rZT0iI2ZmYjc4NyIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0IiBkPSJNNDYgNjlWOTIiLz4KPHRleHQgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDYiIHk9IjIxIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNiIgbGV0dGVyLXNwYWNpbmc9IjMiPk04MzwvdGV4dD4KPC9zdmc+Cg==" alt=""><span class="label"><strong>Midnight City</strong><br><small>M83 · 4 min 03</small></span><span class="eq">${arr(8,i=>`<i style="height:${[9,15,24,17,11,22,18,8][i]}px;animation-delay:-${i*.23}s"></i>`)}</span>`,'line')+'<small style="display:block;margin-top:12px">Spotify · Aperçu fictif</small>'
  journalPreview()
- $('#goals').innerHTML=head('target','Objectifs '+date.slice(0,4),add('goal','Nouvel objectif'))+goals().map(([n,v,total],i)=>`<div class="stat">${B('goal:'+i,`<span>${safe(n)}</span><small>${v} / ${total}</small>`,'row')}${meter(v/total,cols[i%5])}</div>`).join('')
+ renderGoals()
  const start=date.slice(0,4)+'-01-01'
  $('#pixels').innerHTML=head('layout-grid','Année en pixels',ico('pencil','mood','Humeur du jour'))+`<div class="year">${arr(366,i=>{let d=move(start,i);return d.slice(0,4)===start.slice(0,4)?`<i title="${d}" style="background:${mc[S.moods[d]]||'var(--line)'}"></i>`:''})}</div>`+moodButtons()
  renderGarden()
  if(inCalendar)calendarPage()
  if(inBooks)booksPage()
- save()
+ if(write)save()
+ refreshOverflow()
 }
 function moodButtons(){return `<div class="moods">${moods.map((s,i)=>B('feel:'+i,`<i style="background:${mc[i]}"></i>${s}`,S.moods[date]===i?'active':'')).join('')}</div>`}
 
@@ -2811,31 +3434,47 @@ function play(){
  cycle=requestAnimationFrame(update)
 }
 const del=(what,i)=>i===undefined?'':B('remove:'+what+':'+i,I('trash',15)+' Supprimer','sub')
-function go(d){date=d;dlg.close();render();motion($('.agenda'),8)}
+function go(d){date=d;dlg.close();render(false);motion($('.agenda'),8)}
 document.onclick=e=>{
  let btn=e.target.closest('[data-do]');if(!btn)return
+ if(loading)return
  let [a,i,d]=btn.dataset.do.split(':'),j=+i
- if(studioAction(a,i,btn)||journalAction(a,i)||gardenAction(a,i,d)||calAction(a,i,d))return
+ if(actionLife(a,i,d)||studioAction(a,i,btn)||journalAction(a,i)||gardenAction(a,i,d)||calAction(a,i,d))return
  switch(a){
  case 'quick':{
  const t=$('.quick input').value.trim()
- if(t){items('tasks').push([t,false]);render();motion($('#tasks .line:nth-last-child(2)'))}
+ if(t){
+  const row=items('tasks'),entry=[t,false],target=date,input=$('.quick input')
+  if(input.readOnly)break
+  input.readOnly=true;row.push(entry)
+  save().then(ok=>{
+   if(ok){quickDrafts[target]=['',0];if(date===target)$('.quick input').value=''}
+   else row.splice(row.indexOf(entry),1)
+   render(false);if(ok)motion($('#tasks .line:nth-last-child(2)'))
+  })
+ }else{const input=$('.quick input');input.setCustomValidity('Saisis une tâche.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}
  $('.quick input').focus();break}
  case 'close':dlg.close();break
  case 'cycle':play();break
- case 'home':go(inBooks||inCalendar||inJournal||inAdventure?date:today);navigate(false);break
+ case 'selectedDay':dlg.close();navigate(false);render(false);break
+ case 'home':{
+ const refresh=date!==today&&!inJournal
+ date=today;dlg.close();navigate(false);if(refresh)render(false);break}
  case 'lunar':modal('Soleil et lune','<p>Cycle de démonstration sur 24 heures.</p><br><div class="line">'+I('sunrise')+'Lever du soleil <b class="end">06:24</b></div><div class="line">'+I('sunset')+'Coucher du soleil <b class="end">20:48</b></div><div class="line">'+I('sun')+'Durée du jour <b class="end">14 h 24</b></div><div class="line">'+I('moon')+'Durée de la nuit <b class="end">9 h 36</b></div><br><p class="sub">Fais glisser le doigt sur la courbe pour parcourir la journée. Les heures sont fictives.</p>');break
  case 'week':go(move(date,j));break
  case 'date':go(i);break
- case 'themes':modal('Apparence',Object.entries(themes).map(([k,n])=>B('theme:'+k,`<i class="swatch ${k}">${floret()}</i><strong>${n}</strong>${S.theme===k?I('check'):''}`,'choice '+(S.theme===k?'soft':''))).join('')+'<br><p class="sub">Le ciel est simulé. Fais glisser le soleil ou lance le cycle de 24 h avec le bouton ▶.</p>');break
+ case 'themes':modal('Apparence',B('settings',I('target')+'Mes cibles quotidiennes','choice')+B('data',I('books')+'Mes données et sauvegardes','choice')+Object.entries(themes).map(([k,n])=>B('theme:'+k,`<i class="swatch ${k}">${floret()}</i><strong>${n}</strong>${S.theme===k?I('check'):''}`,'choice '+(S.theme===k?'soft':''))).join('')+'<br><p class="sub">Le ciel est simulé. Fais glisser le soleil ou lance le cycle de 24 h avec le bouton ▶.</p>');break
  case 'theme':S.theme=i;render();dlg.close();motion(inBooks?$('#bookroom'):inAdventure?$('#adventure'):inJournal?$('#lueur'):inCalendar?$('#planner'):$('#home'));break
  case 'event':eventForm(i);break
- case 'task':case 'habit':{
- let task=a==='task',list=task?items('tasks'):S.habits
- form(task?'Tâche':'Habitude',field('name','Nom',(task?list[j]?.[0]:list[j])||'')+del(task?'tasks':'habits',i),v=>{list[i??list.length]=task?[v.name,list[j]?.[1]||false]:v.name;render()});break}
+ case 'task':{
+ const target=date
+ form('Tâche',field('name','Nom',items('tasks')[j]?.[0]||'')+del('tasks',i),v=>{
+ const list=day(target).tasks??=[]
+ list[i??list.length]=[v.name,list[j]?.[1]||false];render()
+ });break}
+ case 'deleteEvent':day(i).events.splice(+d,1);dlg.close();render();break
  case 'remove':{
- if(i==='habits'){S.habits.splice(+d,1);Object.values(S.days).forEach(o=>o.ticks?.splice(+d,1))}
- else if(i==='goals')goals().splice(+d,1)
+ if(i==='goals')goals().splice(+d,1)
  else items(i).splice(+d,1)
  dlg.close();render();break}
  case 'taskToggle':change(()=>items('tasks')[j][1]=!items('tasks')[j][1],'Tâches');break
@@ -2847,25 +3486,33 @@ document.onclick=e=>{
  case 'select':S.book=j;dlg.close();render();if(inBooks){window.scrollTo({top:0,behavior:reduce()?'instant':'smooth'});motion($('.featured'))}break
  case 'mood':modal('Humeur · '+fmt(date,{day:'numeric',month:'long'}),moodButtons());break
  case 'feel':S.moods[date]=j;render();dlg.close();motion($('#feelings .chosenMood'));notify('Humeur enregistrée');break
- case 'goal':{let [n,v,t]=goals()[j]||['',0,100];form('Objectif annuel',field('n','Objectif',n)+field('v','Progression',v,'number','min="0"')+field('t','Cible',t,'number','min="1"')+del('goals',i),data=>change(()=>goals()[i??goals().length]=[data.n,+data.v,+data.t],'Objectif'));break}
  case 'spotify':modal('Spotify · Démonstration','<p>Le morceau et les statistiques sont des exemples. Aucun compte connecté.</p><br><h3>Cette semaine · 6 h 42</h3>'+['M83','Bonobo','Men I Trust'].map((n,k)=>'<div class="stat">'+n+meter([.88,.6,.35][k],'#28bd7a')+'</div>').join(''));break
  case 'rpg':navigate('aventure');break
  case 'quest':
  if(i==='journal')navigate('lueur')
- else{navigate(false);if(stackOf(i))showSlide(i);else if(tiles.get(i)?.hidden){S.board.hidden=S.board.hidden.filter(k=>k!==i);save()}placeTiles();$('#'+i).scrollIntoView({block:'center',behavior:reduce()?'instant':'smooth'})}
+ else{navigate(false);if(tiles.get(i)?.hidden)peekKey=i;placeTiles();$('#'+i).scrollIntoView({block:'center',behavior:reduce()?'instant':'smooth'})}
  break
  }
 }
 $('#nav').innerHTML=[['home','layout-grid','Aujourd’hui'],['month','calendar-week','Calendrier'],['write','notebook','Lueur'],['bookshelf','books','Bibliothèque'],['rpg','sword','Aventure']].map(([a,k,n],i)=>B(a,badge(a)+n,i?'':'current')).join('')
 $$('[data-i]').forEach(x=>x.innerHTML=I(x.dataset.i,18))
 $('.appearance').setAttribute('aria-label','Apparence')
-initIllustrations();initGarden();setupBoard();view=S?.calendarView||'month';initWave();render();openRoute(routeFromHash());window.addEventListener('resize',()=>celestial(minute))
-
+dlg.addEventListener('close',()=>{if($('#lost')&&$('#lost').parentElement!==document.body)document.body.append($('#lost'))})
+loadProfile().then(profile=>{S=profile;launch()}).catch(e=>{console.error(e.message);recovery()})
 
 function eventForm(i){
- let j=+i,hour=pendingTime??10;pendingTime=null
- let [t,u,n,c]=items('events')[j]||[pad(hour)+':00',hour===23?'23:59':pad(hour+1)+':00','',0]
- form(i?'Événement':'Nouvel événement',field('n','Titre',n)+field('d','Date',date,'date')+field('t','Début',t,'time')+field('u','Fin',u,'time')+`<label>Catégorie<select name="c">${['Travail','Études','Perso','Sport','Lecture'].map((l,k)=>`<option value="${k}" ${k===c?'selected':''}>${l}</option>`).join('')}</select></label>`+del('events',i),v=>{
- if(v.u<=v.t){let f=$('[name=u]');f.setCustomValidity('La fin doit suivre le début.');f.reportValidity();f.form.oninput=()=>f.setCustomValidity('');return false}
- if(i)items('events').splice(j,1);date=v.d;items('events').push([v.t,v.u,v.n,+v.c]);muted.delete(+v.c);render();if(inCalendar&&$('.timeline'))$('.timeline').scrollTop=(mins(v.t)/60-1)*parseFloat(getComputedStyle($('.timeline')).getPropertyValue('--hour'))})}
+ const [origin,index]=i?.split('~')||[date],hour=pendingTime??10
+ pendingTime=null
+ const [t,u,n,c,endDate=origin]=S.days[origin]?.events?.[index]||[pad(hour)+':00',pad((hour+1)%24)+':00','',0,hour===23?move(origin,1):origin]
+ form(i?'Événement':'Nouvel événement',field('n','Titre',n)+field('d','Date de début',origin,'date')+field('t','Début',t,'time')+field('endDate','Date de fin',endDate,'date')+field('u','Fin',u,'time')+selectField('c','Catégorie',types,String(c))+(i?B('deleteEvent:'+origin+':'+index,'Supprimer','sub'):''),v=>{
+ if(v.endDate<v.d||v.d===v.endDate&&v.u<=v.t){
+  const f=$('[name=u]');f.setCustomValidity('La fin doit suivre le début. Vérifie la date de fin.');f.reportValidity();f.form.oninput=()=>f.setCustomValidity('');return false
+ }
+ if(i)day(origin).events.splice(+index,1)
+ date=v.d;items('events').push([v.t,v.u,v.n,+v.c,v.endDate]);muted.delete(+v.c);S.muted=[...muted];render()
+ if(inCalendar&&$('.timeline'))$('.timeline').scrollTop=(mins(v.t)/60-1)*parseFloat(getComputedStyle($('.timeline')).getPropertyValue('--hour'))
+ })
+ const fields=$('#modal form').elements
+ fields.d.onchange=()=>{if(fields.endDate.value===origin||fields.endDate.value<fields.d.value)fields.endDate.value=fields.d.value}
+}
 </script></body></html>
