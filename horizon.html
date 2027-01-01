@@ -1321,6 +1321,74 @@ dialog:is(.tour,.account,.prefs){max-height:90dvh;overflow:auto}
 .setupBookList li{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .setupBookList small{display:block;color:var(--sub)}
 #setupFinishBooks,#setupBack{width:100%;margin-top:8px;min-height:44px}
+/* L’arrivée reprend le mouvement de la courbe solaire du tableau de bord. */
+.introBrand{display:flex;flex-direction:column;align-items:center;gap:12px}
+.introBrand span{animation:introName .7s .13s var(--out) both}
+@keyframes introName{from{opacity:0;transform:translateY(9px);letter-spacing:.13em}to{opacity:1;transform:none;letter-spacing:-.02em}}
+
+dialog.onboard{width:min(870px,calc(100% - 44px));max-height:calc(100dvh - 44px);border-radius:24px;overflow:auto;box-shadow:0 24px 70px #08041070}
+.onboard::backdrop{background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(8px)}
+.onboard #modal{padding:0}
+.setupLayout{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);min-height:456px}
+.setupVisual{position:relative;display:grid;align-content:center;justify-items:center;overflow:hidden;padding:32px;background:radial-gradient(ellipse at 42% 52%,color-mix(in srgb,var(--main) 19%,var(--card)),var(--bg) 76%);border-inline-end:1px solid var(--line);isolation:isolate}
+.setupBrand{position:absolute;inset:30px auto auto 30px;display:flex;align-items:center;gap:8px;font:400 28px/1 var(--title);color:var(--ink)}
+.setupBrand svg{width:26px;height:26px;color:var(--main)}
+.setupOrbit,.setupVisual .guideArt{width:100%;max-width:320px;max-height:none;margin:0}
+.orbitTrace{stroke-dasharray:1;animation:orbitDraw .62s cubic-bezier(.16,1,.3,1) both}
+.orbitSubject{transform-origin:150px 111px;animation:orbitBloom .62s cubic-bezier(.16,1,.3,1) both}
+@keyframes orbitDraw{from{stroke-dashoffset:1}}
+@keyframes orbitBloom{from{transform:translateY(12px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+.setupContent{align-self:center;min-width:0;padding:38px clamp(28px,5vw,62px)}
+.setupContent > :is(.head,p,form,button,.emailOption,ul){animation:setupReveal .44s cubic-bezier(.16,1,.3,1) both}
+.setupContent > :is(form,button,.emailOption,ul){animation-delay:.045s}
+@keyframes setupReveal{from{opacity:0;transform:translateY(12px);clip-path:inset(0 0 12% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.setupProgress{display:flex;gap:6px;margin-bottom:26px}
+.setupProgress span{width:28px;height:3px;border-radius:4px;background:var(--line)}
+.setupProgress .filled{background:var(--main)}
+#modal .setupContent .head{margin:0;align-items:flex-start}
+#modal .setupContent h2{color:var(--ink);font:400 clamp(29px,4.6vw,43px)/1.07 var(--title);letter-spacing:-.03em;text-wrap:balance;outline:none}
+.setupContent .head .ico{min-width:34px;min-height:34px}
+.setupContent p{margin:12px 0 20px;max-width:34ch;line-height:1.55;color:var(--sub);font-size:15px}
+.setupContent .primary,.setupContent .setupBack{width:100%;min-height:46px}
+.setupContent .setupBack{color:var(--sub);margin-top:5px}
+.setupContent form{gap:12px;margin:0}
+.setupContent button:focus-visible,.emailOption summary:focus-visible{outline:2px solid var(--main);outline-offset:3px}
+#modal .setupContent input{min-height:46px;min-width:0;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);padding:10px 12px}
+#googleLogin{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;color:#242124;background:#fff;border:1px solid #dadce0}
+#googleLogin:disabled{opacity:.68}
+.emailOption{margin-top:10px;color:var(--sub)}
+.emailOption summary{width:100%;padding:12px 4px;cursor:pointer;text-align:center;border-radius:8px;font-size:14px}
+.emailOption[open] form{margin-top:8px}
+.emailOption #forgot{width:100%;min-height:42px}
+#authStatus:empty{display:none}
+.sleepGoal{display:grid;grid-template-columns:48px minmax(76px,1fr) 48px;align-items:center;gap:12px;width:min(100%,264px);margin:4px auto 16px}
+.sleepGoal label{min-width:0;display:grid;justify-items:center;gap:3px}
+.sleepGoal button{display:grid;place-items:center;width:48px;height:48px;background:var(--soft);color:var(--main);border-radius:50%}
+#modal .sleepGoal input{width:100%;text-align:center;appearance:textfield;font:400 38px/1 var(--title);font-variant-numeric:tabular-nums;padding-inline:0}
+.sleepGoal input::-webkit-inner-spin-button,.sleepGoal input::-webkit-outer-spin-button{appearance:none}
+.sleepGoal span{font-size:13px;color:var(--sub)}
+.setupGoals{display:grid;gap:7px;margin-bottom:7px}
+.setupGoals .setupGoal{display:grid;grid-template-columns:1fr minmax(70px,95px) 57px;align-items:center;gap:8px}
+.setupGoal span:last-child{font-size:13px;color:var(--sub)}
+#modal .setupGoal input{width:100%;text-align:center}
+@media(max-width:640px){
+ dialog.onboard{width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
+ .setupLayout{grid-template-columns:minmax(0,1fr);min-height:auto}
+ .setupVisual{height:clamp(115px,23dvh,185px);padding:20px;border-inline-end:0;border-bottom:1px solid var(--line)}
+ .setupBrand{inset:16px auto auto 16px;font-size:22px}
+ .setupBrand svg{width:19px;height:19px}
+ .setupOrbit,.setupVisual .guideArt{max-width:175px}
+ .setupContent{padding:21px clamp(16px,5vw,28px) 25px}
+ .setupProgress{margin-bottom:17px}
+}
+@media(max-height:500px){
+ .setupVisual{min-height:0}
+ .setupContent{padding-block:20px}
+}
+@media(prefers-reduced-motion:reduce){
+ dialog.onboard[open],.orbitSubject,.orbitTrace,.setupContent>*{animation:none}
+}
+
 </style><!--MIT License
 
 Copyright (c) 2020-2026 Paweł Kuna
@@ -3528,14 +3596,15 @@ function nextAction(a,i){
  case 'taskFilter':taskMode=i;todoPage();break
  case 'account':account();break
  case 'preferences':preferences();break
- case 'guide':guide(0,true);break
+ case 'guide':guide();break
+ case 'resumeSetup':resumeSetup();break
  case 'manageHabits':modal('Mes habitudes',currentHabits().map(id=>B('habit:'+id,I('pencil')+safe(S.habits[id]),'choice')).join('')+B('habit','Ajouter une habitude','primary'));break
  case 'progress':dlg.close();navigate('aventure');break
  default:return false
  }
  return true
 }
-function preferences(afterSave){
+function preferences(){
  const cfg=limits(today),keys=['water','sleep','activity','pagesRead','tasks','habits','journal','goals','pixels','feelings']
  const labels=['Verres d’eau','Sommeil en heures','Activité en minutes','Pages à lire']
  const hidden=S.board?.hidden||[]
@@ -3557,7 +3626,7 @@ function preferences(afterSave){
   })
   board.hidden=[...visibility]
   render();placeTiles()
- },'Enregistrer','prefs',afterSave)
+ },'Enregistrer','prefs')
 }
 function guideArt(i){
  const checks=arr(3,k=>`<g transform="translate(79 ${54+k*32})"><circle r="9" stroke="var(--main)" stroke-width="2" fill="none"/><path class="ink" style="animation-delay:${k*.35}s" pathLength="1" d="M-4 0l3 3 6-7"/><rect x="21" y="-3" width="${[96,71,109][k]}" height="6" rx="3" fill="var(--sub)"/></g>`)
@@ -3566,48 +3635,175 @@ function guideArt(i){
  `<path d="M140 47Q99 28 62 44v88q38-16 78 3 40-19 78-3V44q-37-16-78 3" fill="var(--soft)" stroke="var(--main)" stroke-width="2"/><path d="M140 47v88" stroke="var(--main)"/>${arr(4,k=>`<path class="ink" style="animation-delay:${k*.24}s" pathLength="1" d="M78 ${61+k*14}h44"/>`)}<g class="bob"><path d="M181 55l6 19 15 6-15 6-6 19-6-19-15-6 15-6Z" fill="var(--main)"/></g>`][i]
  return `<svg class="guideArt" aria-hidden="true" viewBox="0 0 280 172"><g fill="var(--main)" opacity=".55">${glint(33,76,.7)+glint(243,101,1)+glint(227,22,.55)}</g>${i===2?'':'<rect x="52" y="22" width="176" height="128" rx="21" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>'}${art}</svg>`
 }
-function guide(i=0,replay=false){
- const steps=[['Ta journée, à ton rythme','Coche tes tâches et tes habitudes pour faire fleurir ta journée. Avec Modifier, déplace les cartes ou regroupe-les.'],['Du bout des doigts','Balaie le calendrier pour changer de période. En vue Jour ou Semaine, garde le doigt sur une heure puis étire le créneau.'],['Une page à la fois','Choisis tes premières lectures pendant la configuration. Retrouve-les ensuite dans Livres. Dans Notes, écris et retrouve tes idées par mot-clé.']]
- modal('Horizon',`${guideArt(i)}<h1>${steps[i][0]}</h1><p>${steps[i][1]}</p><div class="dots">${arr(3,k=>`<i class="${k===i?'on':''}"></i>`)}</div>
- <button class="primary" id="nextGuide">${i<2?'Continuer':replay?'Choisir mes livres':'Configurer Horizon'}</button>
- <button id="skipGuide">${i?'Retour':'Passer'}</button>`,'tour')
- $('#nextGuide').onclick=()=>i<2?guide(i+1,replay):replay?setupBooks():welcomeAccount()
- $('#skipGuide').onclick=()=>i?guide(i-1,replay):replay?dlg.close():welcomeAccount()
+function guide(i=0){
+ const steps=[
+  [false,'Ta journée en un coup d’œil','Coche tes tâches et tes habitudes pour faire fleurir ta journée. Avec Modifier, tu peux déplacer les cartes.'],
+  [true,'Une place pour tes rendez-vous','Balaie le calendrier pour changer de période. En vue Jour ou Semaine, garde le doigt sur une heure et étire le créneau.'],
+  ['bibliotheque','Suis tes lectures','Choisis un livre et ajoute les pages que tu lis. Tes idées et tes notes de lecture ont aussi leur place dans l’onglet Notes.']
+ ]
+ const [route,title,description]=steps[i]
+ openRoute(route)
+ modal('Découvrir Horizon',`${guideArt(i)}<h1>${title}</h1><p>${description}</p>
+ <div class="dots" aria-label="Étape ${i+1} sur ${steps.length}">${arr(steps.length,k=>`<i class="${k===i?'on':''}"></i>`)}</div>
+ <button class="primary" id="nextGuide">${i<steps.length-1?'Suivant':'Ouvrir mon accueil'}</button>
+ <button id="skipGuide">Passer la visite</button>`,'tour')
+ const closeTour=()=>{dlg.close();navigate(false)}
+ $('#nextGuide').onclick=()=>i<steps.length-1?guide(i+1):closeTour()
+ $('#skipGuide').onclick=closeTour
+ dlg.addEventListener('close',restoreTourRoute,{once:true})
+}
+function restoreTourRoute(){openRoute(routeFromHash())}
+
+const googleMark=`<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5a12.3 12.3 0 0 1-18.3-6.4H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12.1 12.1 0 0 1 0-7.4v-5.2H5.8a20 20 0 0 0 0 17.8l6.8-5.2Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3l5.9-5.9A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.2A12 12 0 0 1 24 11.9Z"/></svg>`
+
+function beginSplash(){
+ const splash=$('#splash')
+ if(reduce()||demo||localStorage.getItem('visited-'+location.pathname)||localStorage.getItem(sessionKey)){
+  splash.remove()
+  return Promise.resolve()
+ }
+ splash.innerHTML=`<div class="introBrand">${floret()}<span>Horizon</span></div>`
+ return new Promise(resolve=>setTimeout(()=>{splash.remove();resolve()},1060))
+}
+function setupArt(step){
+ const shapes=[
+  '<circle cx="150" cy="111" r="44" fill="var(--main)" opacity=".18"/><circle cx="150" cy="111" r="31" fill="var(--main)"/>',
+  '<path d="M150 76c14 21 21 23 41 35-20 11-27 15-41 36-12-21-19-25-40-36 21-12 28-14 40-35Z" fill="var(--main)"/><circle cx="150" cy="111" r="48" stroke="var(--main)" stroke-dasharray="2 7" opacity=".55"/>',
+  '<path d="M166 67a48 48 0 1 0 27 66 44 44 0 0 1-27-66Z" fill="var(--main)"/><path d="M192 76v25m-12-12h25" stroke="var(--main)" stroke-width="2" stroke-linecap="round"/>',
+  '<circle cx="150" cy="111" r="43" stroke="var(--main)" opacity=".32" stroke-width="2"/><path d="M150 68a43 43 0 1 1-43 43" stroke="var(--main)" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="111" r="12" fill="var(--main)"/>'
+ ]
+ if(step===4)return guideArt(2)
+ return `<svg class="setupOrbit" viewBox="0 0 300 225" aria-hidden="true">
+ <circle cx="150" cy="111" r="93" stroke="var(--main)" opacity=".16" fill="none"/>
+ <path d="M18 127h264" stroke="var(--main)" opacity=".25" stroke-dasharray="2 6" fill="none"/>
+ <path class="orbitTrace" pathLength="1" d="M18 142c64 24 77-72 137-72s91 76 127 54" stroke="var(--main)" opacity=".65" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <g class="orbitSubject" fill="none">${shapes[step]}</g>
+ <circle cx="44" cy="75" r="2.5" fill="var(--main)" opacity=".8"/>
+ <circle cx="250" cy="162" r="3" fill="var(--main)" opacity=".65"/>
+ </svg>`
+}
+function arrangeSetup(step){
+ const root=$('#modal'),header=root.querySelector('.head')
+ const content=[...root.children].filter(el=>el!==header&&el.id!=='lost')
+ const progress=step===0?'':`<div class="setupProgress" aria-label="Étape ${step} sur 4">${arr(4,i=>`<span class="${i<step?'filled':''}"></span>`)}</div>`
+ root.insertAdjacentHTML('beforeend',`<div class="setupLayout">
+ <div class="setupVisual" aria-hidden="true"><div class="setupBrand">${floret()}<span>Horizon</span></div>${setupArt(step)}</div>
+ <div class="setupContent">${progress}</div>
+ </div>`)
+ const panel=root.querySelector('.setupContent')
+ panel.append(header,...content)
+ if($('#lost').parentElement===root)panel.append($('#lost'))
+ dlg.scrollTop=0
+ header.querySelector('h2').setAttribute('tabindex','-1')
+ header.querySelector('h2').focus({preventScroll:true})
+}
+function setupForm(step,title,body,onSubmit,next,back){
+ form(title,body+`<button type="button" class="setupBack" id="setupPrevious">Retour</button>`,onSubmit,'Continuer','onboard',next)
+ const submit=$('#modal form .primary')
+ submit.after($('#setupPrevious'))
+ $('#setupPrevious').onclick=back
+ arrangeSetup(step)
+}
+async function startSetup(){
+ const previous=S.setupStep
+ S.setupStep='name'
+ if(await save()){
+  if(user)sessionStorage.removeItem('horizon-setup')
+  setupName()
+  return
+ }
+ if(previous)S.setupStep=previous
+ else delete S.setupStep
+}
+function setupName(){
+ setupForm(1,'Comment t’appelles-tu ?',`<p>Ton prénom s’affichera sur ton accueil.</p>
+ <label>Prénom<input name="nickname" value="${safe(S.nickname||'')}" autocomplete="given-name" maxlength="32" placeholder="Ton prénom"></label>`,
+ v=>{S.nickname=v.nickname;S.setupStep='sleep';render()},
+ setupSleep,()=>user?account():welcomeAccount(true))
+}
+function setupSleep(){
+ const shown=limits(today).targets[1]
+ setupForm(2,'Combien d’heures veux-tu dormir ?',`<p>Choisis ton objectif par nuit.</p>
+ <div class="sleepGoal">
+ <button type="button" id="sleepMinus" aria-label="Diminuer de trente minutes">${I('minus',20)}</button>
+ <label><input name="sleep" aria-label="Objectif de sommeil en heures" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="${shown}" required><span>heures</span></label>
+ <button type="button" id="sleepPlus" aria-label="Ajouter trente minutes">${I('plus',20)}</button>
+ </div>`,
+ v=>{
+  const config=limits(today)
+  const targets=config.targets.slice()
+  targets[1]=+v.sleep
+  S.settings[today]={targets,ml:config.ml}
+  S.setupStep='goals';render()
+ },setupGoals,setupName)
+ const sleep=$('[name=sleep]')
+ function adjustSleep(amount){
+  sleep.value=Math.max(0,Math.min(24,(Number(sleep.value)||0)+amount))
+  if(!reduce())sleep.animate([{transform:'scale(.89)',opacity:.68},{transform:'scale(1)',opacity:1}],{duration:270,easing:'cubic-bezier(.16,1,.3,1)'})
+ }
+ $('#sleepMinus').onclick=()=>adjustSleep(-.5)
+ $('#sleepPlus').onclick=()=>adjustSleep(.5)
+}
+function setupGoals(){
+ const config=limits(today)
+ const controls=[
+  ['water','Eau','verres',0,80],
+  ['activity','Activité','minutes',2,1440],
+  ['pages','Lecture','pages',3,100000]
+ ]
+ setupForm(3,'Tes objectifs pour la journée',`<p>Une cible à zéro désactive sa jauge.</p>
+ <div class="setupGoals">${controls.map(([name,label,unit,index,max])=>`<label class="setupGoal"><span>${label}</span><input name="${name}" inputmode="numeric" type="number" required min="0" max="${max}" value="${config.targets[index]}"><span>${unit}</span></label>`).join('')}</div>`,
+ v=>{S.settings[today]={targets:[+v.water,config.targets[1],+v.activity,+v.pages],ml:config.ml};S.setupStep='books';render()},
+ setupBooks,setupSleep)
 }
 function setupBooks(){
  const active=S.books.filter(book=>!book.archived)
- modal('Mes premières lectures',`<p>Recherche un titre ou un ISBN pour l’ajouter à ta bibliothèque.</p>
+ modal('Mes premières lectures',`<p>Ajoute un livre par titre ou par ISBN.</p>
  ${active.length?`<ul class="setupBookList" aria-label="Livres dans ta bibliothèque">${active.map(book=>`<li><strong>${safe(book.name)}</strong><small>${safe(book.author)}</small></li>`).join('')}</ul>`:''}
  <button class="primary" id="setupAddBook">${I('plus',17)} Ajouter un livre</button>
- <button class="soft" id="setupFinishBooks">${active.length?'Terminer':'Passer cette étape'}</button>`,'account')
+ <button class="setupBack" id="setupFinishBooks">${active.length?'Découvrir Horizon':'Passer aux conseils'}</button>
+ <button class="setupBack" id="setupPrevious">Retour</button>`,'onboard')
+ arrangeSetup(4)
  $('#setupAddBook').onclick=()=>{
   bookForm(undefined,setupBooks)
   $('#modal form').insertAdjacentHTML('beforeend','<button type="button" class="soft" id="setupBack">Retour à mes lectures</button>')
   $('#setupBack').onclick=setupBooks
  }
- $('#setupFinishBooks').onclick=()=>dlg.close()
+ $('#setupPrevious').onclick=setupGoals
+ const finish=$('#setupFinishBooks')
+ finish.onclick=async()=>{
+  finish.disabled=true
+  S.introduced=true
+  delete S.setupStep
+  if(await save()){if(finish.isConnected&&dlg.open)guide();return}
+  S.introduced=false
+  S.setupStep='books'
+  finish.disabled=false
+ }
 }
-function firstRun(){
- const splash=$('#splash')
- setTimeout(()=>splash.remove(),reduce()?0:1080)
+function resumeSetup(){
+ const resume={name:setupName,sleep:setupSleep,goals:setupGoals,books:setupBooks}
+ if(Object.hasOwn(resume,S.setupStep))resume[S.setupStep]()
+}
+async function firstRun(){
  if(demo)return
- if(user){
-  connectSync()
-  if(sessionStorage.getItem('horizon-setup')){
-   sessionStorage.removeItem('horizon-setup');S.introduced=true;save();preferences(setupBooks);return
-  }
+ if(user)connectSync()
+ await introDone
+ if(dlg.open)return
+ const setupAccount=sessionStorage.getItem('horizon-setup')
+ if(user&&(setupAccount===user.uid||setupAccount==='yes')){
+  await startSetup()
+  return
  }
+ if(S.setupStep){resumeSetup();return}
  if(user||S.introduced)return
- if(!S.introduced&&!dlg.open){
-  const existing=S.legacy||S.books.length||S.habits.length||Object.values(S.days).some(d=>d.journal||d.tasks?.length||d.wellness||d.events?.length)
-  if(!existing&&!localStorage.getItem('visited-'+location.pathname))setTimeout(()=>{
-   if(!dlg.open&&!S.introduced){
-    guide();localStorage.setItem('visited-'+location.pathname,'1')
-   }
-  },reduce()?0:900)
+ const visitKey='visited-'+location.pathname
+ const existing=S.legacy||S.books.length||S.habits.length||Object.values(S.days).some(d=>d.journal||d.tasks?.length||d.wellness||d.events?.length)
+ if(!existing&&!localStorage.getItem(visitKey)){
+  localStorage.setItem(visitKey,'1')
+  welcomeAccount(true)
  }
 }
-
 
 const firebaseConfig={"projectId": "horizon-derka1385", "appId": "1:984914095557:web:d77e6902e83b99e8526fac", "storageBucket": "horizon-derka1385.firebasestorage.app", "apiKey": "AIzaSyCwxG1wNlX978pbNz_Xw0UBgjdxiUEtOAI", "authDomain": "horizon-derka1385.firebaseapp.com", "messagingSenderId": "984914095557", "projectNumber": "984914095557", "version": "2", "databaseURL": "https://horizon-derka1385-default-rtdb.europe-west1.firebasedatabase.app"}
 
@@ -3714,7 +3910,7 @@ function account(){
  ${choice('themes','palette','Thèmes')}
  ${choice('progress','trophy','Progression et récompenses')}
  ${choice('data','books','Mes données et sauvegardes')}
- ${choice('guide','player-play','Revoir la visite')}`,'account')
+ ${S.setupStep?choice('resumeSetup','arrow-right','Reprendre la configuration'):choice('guide','player-play','Revoir la visite')}`,'account')
  if($('#login'))$('#login').onclick=()=>welcomeAccount(false)
  if(!user)return
  $('#pull').onclick=pullRemote
@@ -3730,15 +3926,17 @@ async function resetPassword(email,status){
  try{await loadAuth();await authSDK.sendPasswordResetEmail(auth,email);status('Si ce compte existe, consulte ta boîte de réception.')}
  catch{status('Vérifie ton adresse ou réessaie plus tard.')}
 }
-function welcomeAccount(onboarding=true){
- modal('Ton espace Horizon',`<p>Un compte synchronise tes notes et tes suivis avec Firebase. Sans compte, tes données restent sur cet appareil.</p>
- <button class="choice" id="googleLogin" disabled hidden>Continuer avec Google</button>
+function welcomeAccount(onboarding=false){
+ modal(onboarding?'Bienvenue sur Horizon':'Ton espace Horizon',`<p>Connecte-toi pour retrouver ton espace sur tous tes appareils.</p>
+ <button class="primary" id="googleLogin" disabled hidden>${googleMark} Continuer avec Google</button>
+ <details ${onboarding?'':'open'} class="emailOption"><summary>Utiliser mon adresse e-mail</summary>
  <form id="emailLogin"><label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
  <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
  <button class="primary">Se connecter</button><button type="submit" class="choice" id="register">Créer un compte</button></form>
- <button class="choice" id="forgot">Mot de passe oublié</button>
+ <button class="choice" id="forgot">Mot de passe oublié</button></details>
  <small id="authStatus" role="alert"></small>
- <button class="soft" id="localOnly">${onboarding?'Continuer sans compte':'Retour'}</button>`,'account')
+ <button class="soft" id="localOnly">${onboarding?'Continuer sans compte':'Retour'}</button>`,onboarding?'onboard':'account')
+ if(onboarding)arrangeSetup(0)
  const f=$('#emailLogin'),status=$('#authStatus'),google=$('#googleLogin')
  let busy=false
  const message=s=>status.textContent=s
@@ -3747,7 +3945,7 @@ function welcomeAccount(onboarding=true){
  $('#localOnly').onclick=()=>{
   if(busy)return
   if(!onboarding)return account()
-  S.introduced=true;save();preferences(setupBooks)
+  startSetup()
  }
  $('#forgot').onclick=()=>{if(f.email.reportValidity())resetPassword(f.email.value.trim(),message)}
  async function login(mode){
@@ -3777,7 +3975,7 @@ function welcomeAccount(onboarding=true){
     const local=db,prior=generation
     try{db=await connect(who.uid);generation='';await persistAll(JSON.parse(rec.snapshot),true);localStorage.setItem(sessionKey+'-'+who.uid,rec.rev)}
     finally{db=local;generation=prior}
-   }else if(!current.exists())sessionStorage.setItem('horizon-setup','yes')
+   }else if(!current.exists())sessionStorage.setItem('horizon-setup',who.uid)
    localStorage.setItem(sessionKey,who.uid);location.reload()
   }catch(e){
    busy=false;google.disabled=!auth
@@ -3828,7 +4026,7 @@ const dlg=$('dialog')
 function modal(title,content,cl=''){
  if($('#lost'))document.body.append($('#lost'))
  dlg.className=cl;$('#modal').innerHTML=`<div class="head"><h2>${title}</h2><div class="end">${ico('x','close','Fermer')}</div></div>${content}`
- if(!$('#lost').hidden)$('#modal').append($('#lost'));if(!dlg.open)dlg.showModal();motion($('#modal'));dlg.scrollTop=0
+ if(!$('#lost').hidden)$('#modal').append($('#lost'));if(!dlg.open)dlg.showModal();if(cl!=='onboard')motion($('#modal'));dlg.scrollTop=0
 }
 function field(name,title,v='',type='text',extra=''){return `<label>${title}<input required name="${name}" type="${type}" value="${safe(v)}" ${extra} ${type==='text'?'maxlength="72"':''}></label>`}
 function form(title,body,fn,label='Enregistrer',cl='',afterSave){
@@ -3981,8 +4179,8 @@ $('#nav').innerHTML=[['home','layout-grid','Aujourd’hui'],['month','calendar-w
 $$('[data-i]').forEach(x=>x.innerHTML=I(x.dataset.i,18))
 $('.appearance').setAttribute('aria-label','Apparence')
 dlg.addEventListener('close',()=>{if($('#lost')&&$('#lost').parentElement!==document.body)document.body.append($('#lost'))})
-$('#splash').innerHTML=floret()+'Horizon'
-startProfile().then(profile=>{S=profile;launch();firstRun()}).catch(e=>{console.error(e.message);recovery()})
+const introDone=beginSplash()
+startProfile().then(profile=>{S=profile;launch();return firstRun()}).catch(e=>{console.error(e.message);recovery()})
 
 function eventForm(i){
  const [origin,index]=i?.split('~')||[date],hour=pendingTime??10
