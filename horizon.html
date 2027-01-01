@@ -1316,6 +1316,11 @@ dialog:is(.tour,.account,.prefs){max-height:90dvh;overflow:auto}
 .result small{display:block;color:var(--sub)}
 @media(prefers-reduced-motion:reduce){#splash{display:none}.guideArt *{animation:none!important}}
 
+
+.setupBookList{list-style:none;padding:0;margin:16px 0;max-height:28dvh;overflow:auto}
+.setupBookList li{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.setupBookList small{display:block;color:var(--sub)}
+#setupFinishBooks,#setupBack{width:100%;margin-top:8px;min-height:44px}
 </style><!--MIT License
 
 Copyright (c) 2020-2026 Paweł Kuna
@@ -2314,7 +2319,7 @@ function jacket(b,id){
  return src?`<img src="${safe(src)}" alt="">`:`<span class="cloth">${I('sparkles',19)}<b>${safe(b.name||'Mon livre')}</b><small>${safe(b.author||'')}</small></span>`
 }
 function library(){navigate('bibliotheque')}
-function bookForm(id){
+function bookForm(id,afterSave){
  const b=S.books[id]||{name:'',author:'',total:'',start:0}
  const logged=id==null?0:pages(id)
  let cover=b.cover
@@ -2333,7 +2338,7 @@ function bookForm(id){
   S.books[index]=next
   if(id==null){S.book=index;bookFilter='all';bookQuery=''}
   render()
- })
+ },'Enregistrer','',afterSave)
  const f=$('#modal form'),file=f.querySelector('[type=file]'),status=f.querySelector('[role=status]'),remove=f.querySelector('.erase'),submit=f.querySelector('.primary')
  const preview=()=>{
   const e=f.elements
@@ -3530,7 +3535,7 @@ function nextAction(a,i){
  }
  return true
 }
-function preferences(){
+function preferences(afterSave){
  const cfg=limits(today),keys=['water','sleep','activity','pagesRead','tasks','habits','journal','goals','pixels','feelings']
  const labels=['Verres d’eau','Sommeil en heures','Activité en minutes','Pages à lire']
  const hidden=S.board?.hidden||[]
@@ -3552,7 +3557,7 @@ function preferences(){
   })
   board.hidden=[...visibility]
   render();placeTiles()
- },'Enregistrer','prefs')
+ },'Enregistrer','prefs',afterSave)
 }
 function guideArt(i){
  const checks=arr(3,k=>`<g transform="translate(79 ${54+k*32})"><circle r="9" stroke="var(--main)" stroke-width="2" fill="none"/><path class="ink" style="animation-delay:${k*.35}s" pathLength="1" d="M-4 0l3 3 6-7"/><rect x="21" y="-3" width="${[96,71,109][k]}" height="6" rx="3" fill="var(--sub)"/></g>`)
@@ -3562,12 +3567,25 @@ function guideArt(i){
  return `<svg class="guideArt" aria-hidden="true" viewBox="0 0 280 172"><g fill="var(--main)" opacity=".55">${glint(33,76,.7)+glint(243,101,1)+glint(227,22,.55)}</g>${i===2?'':'<rect x="52" y="22" width="176" height="128" rx="21" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>'}${art}</svg>`
 }
 function guide(i=0,replay=false){
- const steps=[['Ta journée, à ton rythme','Coche tes tâches et tes habitudes pour faire fleurir ta journée. Avec Modifier, déplace les cartes ou regroupe-les.'],['Du bout des doigts','Balaie le calendrier pour changer de période. En vue Jour ou Semaine, garde le doigt sur une heure puis étire le créneau.'],['Une page à la fois','Dans Livres, cherche un titre et ajoute les pages lues. Dans Notes, écris chaque jour et retrouve tes idées par mot-clé.']]
+ const steps=[['Ta journée, à ton rythme','Coche tes tâches et tes habitudes pour faire fleurir ta journée. Avec Modifier, déplace les cartes ou regroupe-les.'],['Du bout des doigts','Balaie le calendrier pour changer de période. En vue Jour ou Semaine, garde le doigt sur une heure puis étire le créneau.'],['Une page à la fois','Choisis tes premières lectures pendant la configuration. Retrouve-les ensuite dans Livres. Dans Notes, écris et retrouve tes idées par mot-clé.']]
  modal('Horizon',`${guideArt(i)}<h1>${steps[i][0]}</h1><p>${steps[i][1]}</p><div class="dots">${arr(3,k=>`<i class="${k===i?'on':''}"></i>`)}</div>
- <button class="primary" id="nextGuide">${i<2?'Continuer':replay?'Terminer':'Commencer'}</button>
+ <button class="primary" id="nextGuide">${i<2?'Continuer':replay?'Choisir mes livres':'Configurer Horizon'}</button>
  <button id="skipGuide">${i?'Retour':'Passer'}</button>`,'tour')
- $('#nextGuide').onclick=()=>i<2?guide(i+1,replay):replay?dlg.close():welcomeAccount()
+ $('#nextGuide').onclick=()=>i<2?guide(i+1,replay):replay?setupBooks():welcomeAccount()
  $('#skipGuide').onclick=()=>i?guide(i-1,replay):replay?dlg.close():welcomeAccount()
+}
+function setupBooks(){
+ const active=S.books.filter(book=>!book.archived)
+ modal('Mes premières lectures',`<p>Recherche un titre ou un ISBN pour l’ajouter à ta bibliothèque.</p>
+ ${active.length?`<ul class="setupBookList" aria-label="Livres dans ta bibliothèque">${active.map(book=>`<li><strong>${safe(book.name)}</strong><small>${safe(book.author)}</small></li>`).join('')}</ul>`:''}
+ <button class="primary" id="setupAddBook">${I('plus',17)} Ajouter un livre</button>
+ <button class="soft" id="setupFinishBooks">${active.length?'Terminer':'Passer cette étape'}</button>`,'account')
+ $('#setupAddBook').onclick=()=>{
+  bookForm(undefined,setupBooks)
+  $('#modal form').insertAdjacentHTML('beforeend','<button type="button" class="soft" id="setupBack">Retour à mes lectures</button>')
+  $('#setupBack').onclick=setupBooks
+ }
+ $('#setupFinishBooks').onclick=()=>dlg.close()
 }
 function firstRun(){
  const splash=$('#splash')
@@ -3576,7 +3594,7 @@ function firstRun(){
  if(user){
   connectSync()
   if(sessionStorage.getItem('horizon-setup')){
-   sessionStorage.removeItem('horizon-setup');S.introduced=true;save();preferences();return
+   sessionStorage.removeItem('horizon-setup');S.introduced=true;save();preferences(setupBooks);return
   }
  }
  if(user||S.introduced)return
@@ -3729,7 +3747,7 @@ function welcomeAccount(onboarding=true){
  $('#localOnly').onclick=()=>{
   if(busy)return
   if(!onboarding)return account()
-  S.introduced=true;save();preferences()
+  S.introduced=true;save();preferences(setupBooks)
  }
  $('#forgot').onclick=()=>{if(f.email.reportValidity())resetPassword(f.email.value.trim(),message)}
  async function login(mode){
@@ -3813,7 +3831,7 @@ function modal(title,content,cl=''){
  if(!$('#lost').hidden)$('#modal').append($('#lost'));if(!dlg.open)dlg.showModal();motion($('#modal'));dlg.scrollTop=0
 }
 function field(name,title,v='',type='text',extra=''){return `<label>${title}<input required name="${name}" type="${type}" value="${safe(v)}" ${extra} ${type==='text'?'maxlength="72"':''}></label>`}
-function form(title,body,fn,label='Enregistrer',cl=''){
+function form(title,body,fn,label='Enregistrer',cl='',afterSave){
  modal(title,`<form>${body}<button class="primary">${label}</button></form>`,cl)
  const f=$('#modal form')
  f.addEventListener('input',e=>e.target.setCustomValidity?.(''))
@@ -3836,7 +3854,10 @@ function form(title,body,fn,label='Enregistrer',cl=''){
   const ok=await lastWrite
   delete f.dataset.pending
   if(!ok){S=backup;date=originalDate;muted=new Set(S.muted);render(false);return}
-  if(f.isConnected)dlg.close()
+  if(f.isConnected){
+   if(afterSave)afterSave()
+   else dlg.close()
+  }
  }
 }
 function week(d){return arr(7,i=>dayButton(move(monday(d),i),days[i]))}
