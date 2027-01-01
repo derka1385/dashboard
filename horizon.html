@@ -1389,6 +1389,10 @@ dialog.onboard{width:min(870px,calc(100% - 44px));max-height:calc(100dvh - 44px)
  dialog.onboard[open],.orbitSubject,.orbitTrace,.setupContent>*{animation:none}
 }
 
+body.waitingForAccount > :is(header,main,.wrap,.skyDust,#demoBar){visibility:hidden}
+body.waitingForAccount .setupContent .head .end{display:none}
+body.waitingForAccount .onboard::backdrop{background:var(--bg);backdrop-filter:none}
+
 </style><!--MIT License
 
 Copyright (c) 2020-2026 Paweł Kuna
@@ -1895,7 +1899,11 @@ function navigate(on){
  if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash)
  openRoute(on);window.scrollTo(0,0);motion(inTodos?$('#todos'):inBooks?$('#bookroom'):inAdventure?$('#adventure'):inJournal?$('#lueur'):inCalendar?$('#planner'):$('#home'))
 }
-window.addEventListener('popstate',()=>{dlg.close();openRoute(routeFromHash())})
+window.addEventListener('popstate',()=>{
+ if(accountRequired&&!user)return
+ dlg.close()
+ openRoute(routeFromHash())
+})
 function eventsFor(d,all=false){
  const list=[]
  for(const origin in S.days){
@@ -2911,7 +2919,8 @@ function deskAction(a,k){
 }
 
 // Les anciennes données restent intactes. Les écritures du carnet ne touchent jamais au profil.
-const demo=new URLSearchParams(location.search).has('demo')
+const accountRequired=true
+const demo=!accountRequired&&new URLSearchParams(location.search).has('demo')
 const fresh=()=>({version:2,theme:'alpes',days:{},moods:{},logs:[],books:[],book:-1,habits:[],goals:[],years:{},periods:[],settings:{},muted:[]})
 let db,revision=0,generation='',rawLegacy,blocked=false,pending=0,dirty=false,chain=Promise.resolve(true),copies=[],noteVersions={},lastWrite=chain
 const uid=()=>crypto.randomUUID()
@@ -2998,7 +3007,7 @@ function fault(msg){
 }
 function connect(who=user?.uid||''){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open('horizon-v2-'+location.pathname.replace(/[^/]*$/,'')+who,1)
+  const req=indexedDB.open((accountRequired?'horizon-clean-v1-':'horizon-v2-')+location.pathname.replace(/[^/]*$/,'')+who,1)
   req.onupgradeneeded=()=>req.result.createObjectStore('records')
   req.onsuccess=()=>resolve(req.result)
   req.onerror=req.onblocked=()=>reject(Error('Stockage indisponible'))
@@ -3656,9 +3665,11 @@ function restoreTourRoute(){openRoute(routeFromHash())}
 
 const googleMark=`<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5h6.6c3.9-3.6 6.1-8.8 6.1-14.9Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5a12.3 12.3 0 0 1-18.3-6.4H5.8v5.2A20 20 0 0 0 24 44Z"/><path fill="#FBBC05" d="M12.6 27.7a12.1 12.1 0 0 1 0-7.4v-5.2H5.8a20 20 0 0 0 0 17.8l6.8-5.2Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3l5.9-5.9A19.2 19.2 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.2A12 12 0 0 1 24 11.9Z"/></svg>`
 
+const visitKey=(accountRequired?'visited-clean-v1-':'visited-')+location.pathname
 function beginSplash(){
+ document.body.classList.toggle('waitingForAccount',accountRequired)
  const splash=$('#splash')
- if(reduce()||demo||localStorage.getItem('visited-'+location.pathname)||localStorage.getItem(sessionKey)){
+ if(reduce()||demo||localStorage.getItem(visitKey)||localStorage.getItem(sessionKey)){
   splash.remove()
   return Promise.resolve()
  }
@@ -3797,7 +3808,6 @@ async function firstRun(){
  }
  if(S.setupStep){resumeSetup();return}
  if(user||S.introduced)return
- const visitKey='visited-'+location.pathname
  const existing=S.legacy||S.books.length||S.habits.length||Object.values(S.days).some(d=>d.journal||d.tasks?.length||d.wellness||d.events?.length)
  if(!existing&&!localStorage.getItem(visitKey)){
   localStorage.setItem(visitKey,'1')
@@ -3809,29 +3819,31 @@ const firebaseConfig={"projectId": "horizon-derka1385", "appId": "1:984914095557
 
 const googleEnabled=true
 let user=null,authSDK,auth,appSDK,cloud,remoteRef,cloudTimer,uploading=false,cloudMessage='',incoming=null
-const sessionKey='horizon-auth-'+location.pathname
+const sessionKey=(accountRequired?'horizon-auth-clean-v1-':'horizon-auth-')+location.pathname
+const profileRoot=accountRequired?'profiles-v2':'users'
 const cloudKey=()=>sessionKey+'-'+user.uid
 const marker=()=>cloudKey()+'-pending'
 const markPending=()=>localStorage.setItem(marker(),'1')
 const sdk=name=>import('https://www.gstatic.com/firebasejs/11.10.0/firebase-'+name+'.js')
 async function loadAuth(){
- if(auth)return
+ if(auth)return auth.authStateReady()
  const [app,identity]=await Promise.all([sdk('app'),sdk('auth')])
  appSDK=app.initializeApp(firebaseConfig,'horizon-web')
  authSDK=identity;auth=identity.getAuth(appSDK);auth.languageCode='fr'
  await auth.authStateReady()
 }
 async function startProfile(){
+ if(!demo)window.addEventListener('storage',e=>{if(e.key===sessionKey)location.reload()})
  if(!demo&&localStorage.getItem(sessionKey)){
   try{
    await loadAuth()
    user=auth.currentUser
    if(user?.uid!==localStorage.getItem(sessionKey)){user=null;localStorage.removeItem(sessionKey)}
   }catch{
-   setTimeout(()=>notify('Connexion indisponible. Profil local ouvert.'),1100)
+   if(!accountRequired)setTimeout(()=>notify('Connexion indisponible. Profil local ouvert.'),1100)
   }
  }
- if(!demo)window.addEventListener('storage',e=>{if(e.key===sessionKey)location.reload()})
+ if(accountRequired&&!user)return null
  return loadProfile()
 }
 function cloudStatus(text){
@@ -3843,7 +3855,7 @@ function cloudStatus(text){
 async function connectSync(){
  try{
   cloud=await sdk('database')
-  remoteRef=cloud.ref(cloud.getDatabase(appSDK),'users/'+user.uid)
+  remoteRef=cloud.ref(cloud.getDatabase(appSDK),profileRoot+'/'+user.uid)
   cloudStatus('Synchronisation…')
   cloud.onValue(remoteRef,snap=>{
    const record=snap.val()
@@ -3927,7 +3939,7 @@ async function resetPassword(email,status){
  catch{status('Vérifie ton adresse ou réessaie plus tard.')}
 }
 function welcomeAccount(onboarding=false){
- modal(onboarding?'Bienvenue sur Horizon':'Ton espace Horizon',`<p>Connecte-toi pour retrouver ton espace sur tous tes appareils.</p>
+ modal(onboarding?'Bienvenue sur Horizon':'Ton espace Horizon',`<p>${accountRequired?'Crée ton compte pour commencer ou connecte-toi pour retrouver ton espace.':'Connecte-toi pour retrouver ton espace sur tous tes appareils.'}</p>
  <button class="primary" id="googleLogin" disabled hidden>${googleMark} Continuer avec Google</button>
  <details ${onboarding?'':'open'} class="emailOption"><summary>Utiliser mon adresse e-mail</summary>
  <form id="emailLogin"><label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
@@ -3935,14 +3947,14 @@ function welcomeAccount(onboarding=false){
  <button class="primary">Se connecter</button><button type="submit" class="choice" id="register">Créer un compte</button></form>
  <button class="choice" id="forgot">Mot de passe oublié</button></details>
  <small id="authStatus" role="alert"></small>
- <button class="soft" id="localOnly">${onboarding?'Continuer sans compte':'Retour'}</button>`,onboarding?'onboard':'account')
+ ${accountRequired?'':`<button class="soft" id="localOnly">${onboarding?'Continuer sans compte':'Retour'}</button>`}`,onboarding?'onboard':'account')
  if(onboarding)arrangeSetup(0)
  const f=$('#emailLogin'),status=$('#authStatus'),google=$('#googleLogin')
  let busy=false
  const message=s=>status.textContent=s
  google.hidden=!googleEnabled;google.disabled=true
- loadAuth().then(()=>google.disabled=false).catch(()=>message('Connexion indisponible. Tu peux continuer sur cet appareil.'))
- $('#localOnly').onclick=()=>{
+ loadAuth().then(()=>google.disabled=false).catch(()=>message(accountRequired?'Connexion indisponible. Vérifie ton réseau puis recharge la page.':'Connexion indisponible. Tu peux continuer sur cet appareil.'))
+ if($('#localOnly'))$('#localOnly').onclick=()=>{
   if(busy)return
   if(!onboarding)return account()
   startSetup()
@@ -3958,7 +3970,7 @@ function welcomeAccount(onboarding=false){
    const result=mode==='google'?await authSDK.signInWithPopup(auth,new authSDK.GoogleAuthProvider()):
     await authSDK[mode==='create'?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'](auth,f.email.value.trim(),f.password.value)
    const remote=await sdk('database'),who=result.user
-   const ref=remote.ref(remote.getDatabase(appSDK),'users/'+who.uid)
+   const ref=remote.ref(remote.getDatabase(appSDK),profileRoot+'/'+who.uid)
    const current=await remote.get(ref)
    if(current.exists()&&!localStorage.getItem(sessionKey+'-'+who.uid+'-pending')){
     const rec=current.val(),data=upgrade(JSON.parse(rec.snapshot))
@@ -3968,7 +3980,7 @@ function welcomeAccount(onboarding=false){
      await persistAll(data,true)
      localStorage.setItem(sessionKey+'-'+who.uid,rec.rev)
     }finally{db=local;generation=prior}
-   }else if(!current.exists()&&!onboarding&&confirm('Copier les données de cet appareil, notes comprises, vers ce nouveau compte ?')){
+   }else if(!current.exists()&&!accountRequired&&!onboarding&&confirm('Copier les données de cet appareil, notes comprises, vers ce nouveau compte ?')){
     const rec={rev:uid(),snapshot:JSON.stringify({...S,copies,introduced:true})}
     const result=await remote.runTransaction(ref,v=>v?undefined:rec)
     if(!result.committed)throw Error()
@@ -4180,7 +4192,22 @@ $$('[data-i]').forEach(x=>x.innerHTML=I(x.dataset.i,18))
 $('.appearance').setAttribute('aria-label','Apparence')
 dlg.addEventListener('close',()=>{if($('#lost')&&$('#lost').parentElement!==document.body)document.body.append($('#lost'))})
 const introDone=beginSplash()
-startProfile().then(profile=>{S=profile;launch();return firstRun()}).catch(e=>{console.error(e.message);recovery()})
+dlg.addEventListener('cancel',e=>{if(accountRequired&&!user)e.preventDefault()})
+startProfile().then(async profile=>{
+ if(!profile){
+  await introDone
+  localStorage.setItem(visitKey,'1')
+  welcomeAccount(true)
+  return
+ }
+ document.body.classList.remove('waitingForAccount')
+ S=profile;launch()
+ await firstRun()
+}).catch(e=>{
+ document.body.classList.remove('waitingForAccount')
+ console.error(e.message)
+ recovery()
+})
 
 function eventForm(i){
  const [origin,index]=i?.split('~')||[date],hour=pendingTime??10

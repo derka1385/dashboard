@@ -1,8 +1,12 @@
 const prefix='horizon-'+self.registration.scope+'-'
-const cacheName=prefix+'ef29ed6a7c5c29b3'
+const cacheName=prefix+'7f96007b5849894b'
 const urls=["index.html", "horizon.html", "manifest.webmanifest", "boot.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "apercu.webp"].map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>{
- event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})))))
+ event.waitUntil((async()=>{
+  const cache=await caches.open(cacheName)
+  await cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})))
+  await self.skipWaiting()
+ })())
 })
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
