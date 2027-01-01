@@ -3593,7 +3593,7 @@ function firstRun(){
 
 const firebaseConfig={"projectId": "horizon-derka1385", "appId": "1:984914095557:web:d77e6902e83b99e8526fac", "storageBucket": "horizon-derka1385.firebasestorage.app", "apiKey": "AIzaSyCwxG1wNlX978pbNz_Xw0UBgjdxiUEtOAI", "authDomain": "horizon-derka1385.firebaseapp.com", "messagingSenderId": "984914095557", "projectNumber": "984914095557", "version": "2", "databaseURL": "https://horizon-derka1385-default-rtdb.europe-west1.firebasedatabase.app"}
 
-const googleEnabled=false
+const googleEnabled=true
 let user=null,authSDK,auth,appSDK,cloud,remoteRef,cloudTimer,uploading=false,cloudMessage='',incoming=null
 const sessionKey='horizon-auth-'+location.pathname
 const cloudKey=()=>sessionKey+'-'+user.uid
@@ -3714,7 +3714,7 @@ async function resetPassword(email,status){
 }
 function welcomeAccount(onboarding=true){
  modal('Ton espace Horizon',`<p>Un compte synchronise tes notes et tes suivis avec Firebase. Sans compte, tes données restent sur cet appareil.</p>
- <button class="choice" id="googleLogin">Continuer avec Google</button>
+ <button class="choice" id="googleLogin" disabled hidden>Continuer avec Google</button>
  <form id="emailLogin"><label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
  <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
  <button class="primary">Se connecter</button><button type="submit" class="choice" id="register">Créer un compte</button></form>
@@ -3733,9 +3733,10 @@ function welcomeAccount(onboarding=true){
  }
  $('#forgot').onclick=()=>{if(f.email.reportValidity())resetPassword(f.email.value.trim(),message)}
  async function login(mode){
-  if(busy||!await chain||dirty)return
+  if(busy)return
+  if(pending||dirty)return message('Attends la fin de la sauvegarde locale avant de te connecter.')
   if(mode==='create'&&f.password.value.length<8)return message('Choisis au moins huit caractères.')
-  busy=true;message('Connexion…')
+  busy=true;google.disabled=true;message('Connexion…')
   try{
    if(!auth)await loadAuth()
    const result=mode==='google'?await authSDK.signInWithPopup(auth,new authSDK.GoogleAuthProvider()):
@@ -3761,8 +3762,8 @@ function welcomeAccount(onboarding=true){
    }else if(!current.exists())sessionStorage.setItem('horizon-setup','yes')
    localStorage.setItem(sessionKey,who.uid);location.reload()
   }catch(e){
-   busy=false
-   message(({'auth/email-already-in-use':'Cette adresse a déjà un compte. Connecte-toi.','auth/invalid-credential':'Adresse ou mot de passe incorrect.','auth/popup-closed-by-user':'Connexion annulée.','auth/popup-blocked':'Autorise les fenêtres de connexion Google.','auth/operation-not-allowed':'Cette méthode de connexion est indisponible.'})[e.code]||'Connexion impossible. Vérifie le réseau et réessaie.')
+   busy=false;google.disabled=!auth
+   message(({'auth/email-already-in-use':'Cette adresse a déjà un compte. Connecte-toi.','auth/invalid-credential':'Adresse ou mot de passe incorrect.','auth/cancelled-popup-request':'Connexion annulée.','auth/unauthorized-domain':'Ouvre Horizon depuis son adresse officielle.','auth/popup-closed-by-user':'Connexion annulée.','auth/popup-blocked':'Autorise les fenêtres de connexion Google.','auth/operation-not-allowed':'Cette méthode de connexion est indisponible.'})[e.code]||'Connexion impossible. Vérifie le réseau et réessaie.')
   }
  }
  google.onclick=()=>login('google')

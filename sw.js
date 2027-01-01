@@ -1,5 +1,5 @@
 const prefix='horizon-'+self.registration.scope+'-'
-const cacheName=prefix+'eb5392066f11d0e3'
+const cacheName=prefix+'cb47a14df87b8b6f'
 const urls=["index.html", "horizon.html", "manifest.webmanifest", "boot.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "apercu.webp"].map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(urls.map(url=>new Request(url,{cache:'reload'})))))
