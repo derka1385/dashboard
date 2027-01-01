@@ -1260,6 +1260,62 @@ dialog #lost{position:sticky;bottom:0}
 #modal .choice strong{flex-shrink:0}
 .tile.moreBelow.inStack::after{bottom:38px}
 .selectedDate{display:flex;margin:8px auto 16px}#lueur.distractionFree .selectedDate{display:none}
+#splash{position:fixed;inset:0;z-index:9999;background:var(--bg,#140e1b);display:flex;align-items:center;justify-content:center;gap:12px;pointer-events:none;color:var(--ink,#fff2f8);font:500 46px var(--title);animation:intro 1.05s both}
+#splash svg{color:var(--main);width:60px;height:60px;animation:bloomIn .86s var(--out) both}
+@keyframes intro{0%{opacity:1}72%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes bloomIn{from{transform:rotate(-60deg) scale(.3);filter:blur(5px)}to{transform:none;filter:none}}
+.tour{text-align:center;width:min(92vw,460px)}
+.tour .head h2{color:var(--main);font-family:var(--title)}
+.tour h1{font:400 clamp(29px,4vw,36px)/1.08 var(--title);letter-spacing:-.03em}
+.tour p,.prefs p,.account p{font-size:15px;line-height:1.55;color:var(--sub);margin:14px auto;max-width:38ch;overflow-wrap:anywhere}
+.guideArt{display:block;width:min(94%,330px);margin:0 auto 20px;max-height:28dvh;overflow:visible}
+.guideArt .ink{fill:none;stroke:var(--main);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;animation:drawLine 3s ease both infinite}
+@keyframes drawLine{0%,10%{stroke-dashoffset:1}32%,92%{stroke-dashoffset:0}100%{opacity:0}}
+.grow,.bob,.finger{transform-box:fill-box;transform-origin:top;animation:stretch 3s ease-in-out infinite}
+@keyframes stretch{0%,25%{transform:scaleY(.5)}60%,95%{transform:none}}
+.bob{animation-name:bloomIn;transform-origin:center}
+.finger{animation-name:strokeDrag}
+@keyframes strokeDrag{0%,25%{transform:translateY(25px)}60%,90%{transform:translateY(50px)}100%{opacity:0}}
+.dots{display:flex;justify-content:center;gap:6px;margin:20px auto}
+.dots i{background:var(--line);border-radius:8px;width:7px;height:7px}
+.dots .on{background:var(--main);width:20px}
+#skipGuide,#localOnly{width:100%;margin-top:8px;min-height:44px;color:var(--sub)}
+dialog:is(.tour,.account,.prefs){max-height:90dvh;overflow:auto}
+.account .choice,.account .soft,.prefs .prefRow,.eventFields label,.lookup label{display:flex;gap:12px;align-items:center;min-height:45px}
+.account .choice{width:100%;text-align:left;justify-content:flex-start;padding:12px;border-bottom:1px solid var(--line);font-size:15px}
+.account input,#modal .eventFields input,#modal .eventFields select,.prefs input:not([type=checkbox]),.lookup input{box-sizing:border-box;min-width:0;max-width:100%;min-height:45px;padding:10px 12px;border-radius:12px;font-size:16px;background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+#authStatus,#cloudState{display:block;color:var(--main);margin-block:10px;line-height:1.45}
+.user.unsent{outline:2px solid var(--apricot);outline-offset:3px}
+#modal .prefRow{justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;margin:0}
+#modal .prefRow label,#modal label.prefRow{display:flex;align-items:center;flex-direction:row;gap:12px;justify-content:flex-start;color:var(--ink);margin:0;font-size:15px}
+#modal .prefRow input[type=checkbox]{appearance:auto;width:22px;height:22px;margin:0;accent-color:var(--main)}
+#modal .prefRow input[type=number]{width:88px;margin:0}
+#modal .eventFields{display:grid;grid-template-columns:1.3fr 1fr;gap:15px 12px;padding:12px 0 0}
+#modal .eventFields label,.lookup label{flex-direction:column;align-items:stretch;gap:7px;min-width:0;margin:0}
+#modal .eventFields label:first-child,#modal .eventFields label:last-of-type,.eventFields button{grid-column:1/-1}
+#modal .eventFields :is(input,select){width:100%;margin:0}
+#modal .eventFields input::-webkit-date-and-time-value{text-align:left}
+@media(max-width:425px){#modal .eventFields{grid-template-columns:minmax(0,1fr);gap:10px}}
+.rangeMark{position:absolute;z-index:6;left:2px;right:2px;border-radius:10px;background:var(--soft);color:var(--main);border:1px solid currentColor;padding:6px;font-size:12px;pointer-events:none}
+#planner .schedule,#planner .slot{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#planner .bigMonth,#planner .daily{touch-action:pan-y}
+#sky{touch-action:none}
+#todos{max-width:720px;padding-bottom:110px}
+#todos .taskDate{justify-content:center;margin:15px auto 24px}
+#todos label{position:relative;font-size:17px}
+#todos input{position:absolute;inset:0;height:100%;width:100%;opacity:0}
+#todos .filterBooks{width:fit-content;margin-bottom:14px}
+#todos .line{text-align:left;min-height:48px;overflow-wrap:anywhere}
+#todos .line button.label{flex:1;justify-content:flex-start}
+#todos section{margin-bottom:16px}
+#todos .done .check{background:var(--main);color:var(--bg)}
+.lookup{margin:14px auto}
+#matches{max-height:230px;overflow:auto;font-size:13px;color:var(--sub);line-height:1.5}
+.result{display:flex;gap:12px;width:100%;align-items:center;padding:9px 2px;text-align:left;color:var(--ink);border-bottom:1px solid var(--line)}
+.result img{width:32px;border-radius:3px}
+.result small{display:block;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){#splash{display:none}.guideArt *{animation:none!important}}
+
 </style><!--MIT License
 
 Copyright (c) 2020-2026 Paweł Kuna
@@ -1477,11 +1533,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" href="./icon-192.png">
 <script defer src="./boot.js"></script></head>
-<body><div class="skyDust" aria-hidden="true"></div>
+<body><div id="splash" aria-hidden="true"></div><div class="skyDust" aria-hidden="true"></div>
 <header><div class="wrap row">
 <button class="brand" data-do="home"><i id="mark"></i>Horizon</button>
 <nav id="nav" aria-label="Navigation principale"></nav>
-<div class="row right"><button id="customize" aria-label="Personnaliser le tableau de bord" title="Personnaliser" data-do="editBoard"><i data-i="adjustments-horizontal"></i><span>Modifier</span></button><button class="appearance" data-do="themes"><i data-i="palette"></i><span>Apparence</span></button><button data-do="data" aria-label="Mes données et sauvegardes" title="Mes données" class="user">H</button></div>
+<div class="row right"><button id="customize" aria-label="Personnaliser le tableau de bord" title="Personnaliser" data-do="editBoard"><i data-i="adjustments-horizontal"></i><span>Modifier</span></button><button class="appearance" data-do="themes"><i data-i="palette"></i><span>Apparence</span></button><button data-do="account" aria-label="Compte et réglages" title="Compte et réglages" class="user">H</button></div>
 </div><div class="wrap" id="editBar"></div></header>
 <div id="lost" role="alert" hidden><span></span><button data-do="export">Exporter</button></div>
 <div id="demoBar" hidden>Démo temporaire · <a href="./horizon.html">Quitter</a></div>
@@ -1511,12 +1567,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </section>
 </div>
 <div class="grid">
-<div class="column garden"><section id="bloom"></section><section id="feelings"></section><section id="journal"></section><section id="music"></section><section id="pixels"></section></div>
+<div class="column garden"><section id="bloom"></section><section id="feelings"></section><section id="journal"></section><section id="pixels"></section></div>
 <div class="column plans"><section id="calendar"></section><section id="tasks"></section><section id="goals"></section></div>
 <div class="column routine"><div id="trackers"></div><section id="habits"></section><section id="reading"></section></div>
 </div></main>
 <main id="bookroom" class="wrap" hidden></main>
-<main id="adventure" class="wrap" hidden></main>
+<main id="todos" class="wrap" hidden></main><main id="adventure" class="wrap" hidden></main>
 <main id="lueur" class="wrap" hidden></main>
 <main id="planner" hidden></main>
 <dialog><div id="modal"></div></dialog><div id="toast" role="status"></div>
@@ -1542,7 +1598,7 @@ function initIllustrations(){
 function journalPage(){
  const entry=day()
  const noteDate=cap(fmt(date,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))
- $('#lueur').innerHTML=`<div class="lueurBar"><h1>Lueur</h1>
+ $('#lueur').innerHTML=`<div class="lueurBar"><h1>Notes</h1>
  ${B('shelf',I('books')+'<span>Bibliothèque</span>','shelfBtn','Bibliothèque')}
  <div class="row end">${B('machine',I('keyboard')+'<span>Machine à écrire</span>','machineBtn','Machine à écrire')} ${B('lamp',I('lamp')+'<span>Lampe</span>','lamp','Lampe de lecture')}
  ${brightness('large')} ${B('focus',I(writingFocus?'minimize':'maximize')+'<span>'+(writingFocus?'Quitter':'Concentration')+'</span>','zen','Mode concentration')}</div></div>
@@ -1713,12 +1769,12 @@ function widgetMotion(track,k){
 
 let inAdventure=false
 function routeFromHash(){
- return location.hash==='#bibliotheque'?'bibliotheque':location.hash==='#aventure'?'aventure':location.hash==='#lueur'?'lueur':location.hash==='#calendrier'
+ return location.hash==='#taches'?'taches':location.hash==='#notes'?'lueur':location.hash==='#bibliotheque'?'bibliotheque':location.hash==='#aventure'?'aventure':location.hash==='#lueur'?'lueur':location.hash==='#calendrier'
 }
 function adventure(){
  const {xp,lvl,skills}=stats()
- const quests=[['Terminer une tâche',items('tasks').some(t=>t[1]),'15 XP / tâche','tasks'],['Tenir une habitude',habitCount(date)>0,'10 XP / habitude','habits'],['Lire une page',S.logs.some(l=>l[0]===date&&l[2]>0),'2 XP / page','reading'],['Écrire dans Lueur',date<=today&&day().journal?.trim(),'20 XP / jour','journal']].filter(q=>!(S.board?.hidden||[]).includes(q[3]))
- $('#adventure').innerHTML=`<div class="journey"><div class="crest">${badge('rpg')}</div><div class="journeyLevel"><h1>Mon profil · Niveau ${lvl}</h1>
+ const quests=[['Terminer une tâche',items('tasks').some(t=>t[1]),'15 XP / tâche','tasks'],['Tenir une habitude',habitCount(date)>0,'10 XP / habitude','habits'],['Lire une page',S.logs.some(l=>l[0]===date&&l[2]>0),'2 XP / page','reading'],['Écrire dans Notes',date<=today&&day().journal?.trim(),'20 XP / jour','journal']].filter(q=>!(S.board?.hidden||[]).includes(q[3]))
+ $('#adventure').innerHTML=`<div class="journey"><div class="crest">${badge('rpg')}</div><div class="journeyLevel"><h1>Progression · Niveau ${lvl}</h1>
  ${meter(xp%1000/1000)}<div class="row"><small>${xp.toLocaleString('fr-FR')} XP</small><small class="end">${1000-xp%1000} XP avant le niveau ${lvl+1}</small></div></div></div>
  <div class="questGrid"><section><h2>Quêtes du jour</h2><p>${cap(fmt(date,{dateStyle:'long'}))} · ${quests.filter(q=>q[1]).length} sur ${quests.length} · XP sur les actions réalisées, retirée en cas d’annulation.</p>
  ${quests.map(([name,done,reward,target])=>B('quest:'+target,`<span class="check">${done?I('check',15):''}</span><span>${name}<small>${reward}</small></span>${I('chevron-right',16)}`,'line '+(done?'done':''))).join('')}</section>
@@ -1737,6 +1793,7 @@ function motion(el,x=0){
 }
 function openRoute(on){
  peekKey=null
+ inTodos=on==='taches';$('#todos').hidden=!inTodos
  if(layoutDraft)finishBoard(false)
  const leaving=inJournal&&on!=='lueur'
  if(on&&cycle)pause()
@@ -1746,23 +1803,24 @@ function openRoute(on){
  $('#planner').hidden=!inCalendar;$('#home').hidden=!!on;$('#lueur').hidden=!inJournal
  document.body.classList.toggle('planning',inCalendar)
  document.body.classList.toggle('writingPage',inJournal)
- document.title=inBooks?'Bibliothèque · Horizon':inAdventure?'Aventure · Horizon':inJournal?'Lueur · Horizon':inCalendar?'Calendrier · Horizon':'Horizon · Mon quotidien'
+ document.title=inTodos?'Tâches · Horizon':inBooks?'Bibliothèque · Horizon':inAdventure?'Progression · Horizon':inJournal?'Notes · Horizon':inCalendar?'Calendrier · Horizon':'Horizon · Mon quotidien'
  for(let b of $$('#nav button')){
-  let active=b.dataset.do===(inBooks?'bookshelf':inAdventure?'rpg':inJournal?'write':inCalendar?'month':'home')
+  let active=b.dataset.do===(inTodos?'todos':inBooks?'bookshelf':inAdventure?'rpg':inJournal?'write':inCalendar?'month':'home')
   b.classList.toggle('current',active)
   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
  }
  if(leaving){paperObserver?.disconnect();$('#lueur').classList.remove('distractionFree');$('#lueur').replaceChildren();writingFocus=false;monthShelf=false;clearTimeout(searchTimer);render(false)}
- if(inBooks){if(!libraryReady)booksPage()}
+ if(inTodos)todoPage()
+ else if(inBooks){if(!libraryReady)booksPage()}
  else if(inAdventure)adventure()
  else if(inJournal)journalPage()
  else if(inCalendar)calendarPage(true)
  else {placeTiles();celestial(minute);bloomTo((parseInt($('#percent').textContent)||0)/100,true)}
 }
 function navigate(on){
- const hash=on==='bibliotheque'?'#bibliotheque':on==='aventure'?'#aventure':on==='lueur'?'#lueur':on?'#calendrier':''
+ const hash=on==='taches'?'#taches':on==='bibliotheque'?'#bibliotheque':on==='aventure'?'#aventure':on==='lueur'?'#notes':on?'#calendrier':''
  if(location.hash!==hash)history.pushState(null,'',location.pathname+location.search+hash)
- openRoute(on);window.scrollTo(0,0);motion(inBooks?$('#bookroom'):inAdventure?$('#adventure'):inJournal?$('#lueur'):inCalendar?$('#planner'):$('#home'))
+ openRoute(on);window.scrollTo(0,0);motion(inTodos?$('#todos'):inBooks?$('#bookroom'):inAdventure?$('#adventure'):inJournal?$('#lueur'):inCalendar?$('#planner'):$('#home'))
 }
 window.addEventListener('popstate',()=>{dlg.close();openRoute(routeFromHash())})
 function eventsFor(d,all=false){
@@ -1836,6 +1894,7 @@ function calendarPage(reset=false){
  <h3>${cap(fmt(date,{weekday:'long',day:'numeric'}))}</h3>
  ${eventsFor(date).map(e=>B('edit:'+date+':'+e.i,`<small>${e.start}</small><span>${safe(e.title)}</span>`,'sideEvent c'+e.c)).join('')||'<small>Aucun événement</small>'}</aside>
  <div class="schedule">${view==='month'?monthView(false)+weekList():timeline()}</div></div>`
+ bindPlanner()
  const first=$('.bigMonth .expanded')
  if(first&&first.offsetTop+first.offsetHeight>first.parentNode.clientHeight)first.parentNode.scrollTop=first.offsetTop-45
  const current=$('.weekList .todayList')
@@ -1866,7 +1925,9 @@ function calAction(a,i,d){
  case 'shift':selectCal(nextMonth(date,j),view,j);break
  case 'pick':case 'focusDay':
  if(innerWidth<960)collapsed=true
- selectCal(i,a==='focusDay'?'day':view);break
+ selectCal(i,a==='focusDay'?'day':view)
+ if(!reduce())$('.bigMonth .picked .number')?.animate([{scale:'.72'},{scale:'1.09'},{scale:'1'}],{duration:280})
+ break
  case 'sidebar':collapsed=!collapsed;calendarPage();motion($('aside'),-12);break
  case 'filter':if(muted.has(j))muted.delete(j);else muted.add(j);S.muted=[...muted];save();calendarPage();break
  case 'newDay':date=i;render(false);eventForm();break
@@ -2071,8 +2132,8 @@ function gardenAction(a,i,d){
 const widgets={
  overview:['Date et ciel','sunset'],bloom:['Ma journée','flower'],calendar:['Programme','calendar'],
  water:['Eau','droplet'],sleep:['Sommeil','moon'],activity:['Activité','heart'],pagesRead:['Lecture','books'],
- feelings:['Humeur','sparkles'],journal:['Lueur','notebook'],tasks:['Mes tâches','list-check'],
- habits:['Habitudes','flame'],music:['Vinyle','headphones'],goals:['Objectifs','target'],reading:['Livre en cours','book-2'],pixels:['Année en pixels','layout-grid']
+ feelings:['Humeur','sparkles'],journal:['Notes','notebook'],tasks:['Mes tâches','list-check'],
+ habits:['Habitudes','flame'],goals:['Objectifs','target'],reading:['Livre en cours','book-2'],pixels:['Année en pixels','layout-grid']
 }
 const tiles=new Map(),isMetric=k=>['water','sleep','activity','pagesRead'].includes(k)
 const defaultSize=k=>k==='overview'?2:isMetric(k)?0:1
@@ -2081,8 +2142,8 @@ function layoutState(){return layoutDraft||S.board||{sizes:{},hidden:[]}}
 function boardOrder(){
  const n=boardColumns()
  const order=n===6?Object.keys(widgets):n===4?
- 'overview calendar water sleep activity pagesRead bloom tasks feelings habits journal reading music goals pixels'.split(' '):
- 'overview water sleep activity pagesRead calendar bloom feelings tasks habits reading journal goals music pixels'.split(' ')
+ 'overview calendar water sleep activity pagesRead bloom tasks feelings habits journal reading goals pixels'.split(' '):
+ 'overview water sleep activity pagesRead calendar bloom feelings tasks habits reading journal goals pixels'.split(' ')
  return layoutState().order||order
 }
 function boardColumns(){return innerWidth>1010?6:innerWidth>700?4:2}
@@ -2281,6 +2342,7 @@ function bookForm(id){
   e.start.max=e.total.value?Math.max(0,+e.total.value-logged):''
  }
  f.oninput=e=>{if(e.target!==file)preview()};preview()
+ if(id==null)bookSearch(f,async blob=>{const dt=new DataTransfer();dt.items.add(new File([blob],'couverture.jpg',{type:blob.type}));file.files=dt.files;await file.onchange()})
  remove.onclick=()=>{cover=null;file.value='';status.textContent='';preview()}
  file.onchange=async()=>{
   const image=file.files[0];if(!image)return
@@ -2713,7 +2775,7 @@ function typewriter(){
  <path d="M97 91H211" stroke="url(#nickel)" stroke-width="3" stroke-linecap="round"/>
  <g class="hammer"><path d="M155 97V74" stroke="#d7bb95" stroke-width="4"/><rect x="149" y="72" width="12" height="6" rx="2" fill="#ffe2c0"/></g>
  <path d="M120 81H190L183 98H127Z" fill="url(#frameColor)"/>
- <text x="155" y="93" fill="var(--on)" font-size="9" font-family="Newsreader" text-anchor="middle" letter-spacing="2">LUEUR</text>
+ <text x="155" y="93" fill="var(--on)" font-size="9" font-family="Newsreader" text-anchor="middle" letter-spacing="2">NOTES</text>
  <path d="M74 102H236L245 134H65Z" fill="#2b192b"/>
  ${arr(3,r=>arr(11,i=>`<g class="typeKey" transform="translate(${79+i*14.8+(r===1?3:0)} ${107+r*10.4})"><rect width="12" height="8" x="-6" y="-4" rx="3.5" fill="#ffead5"/><path d="M-1 0H1" stroke="#553149" stroke-width="1.6" stroke-linecap="round"/></g>`))}
  <rect x="111" y="136" width="88" height="6" rx="3" fill="#fff3e1"/>
@@ -2723,10 +2785,10 @@ function journalPreview(){
  const entry=day()
  const el=$('#journal')
  if(!$('#miniNote')){
-  el.innerHTML=`<div class="row miniHeading">${B('write','<h2>Lueur</h2>'+I('arrow-up-right',16),'expandNote','Ouvrir Lueur')}${B('power',I('power',17),'power end','Allumer la machine')}</div>
-  <div class="littleDesk">${typewriter()}<div class="miniPaper"><span class="paperLine"></span><textarea id="miniNote" spellcheck="true" rows="3" aria-label="Écrire dans Lueur" placeholder="Une pensée…"></textarea></div>
+  el.innerHTML=`<div class="row miniHeading">${B('write','<h2>Notes</h2>'+I('arrow-up-right',16),'expandNote','Ouvrir Notes')}${B('power',I('power',17),'power end','Allumer la machine')}</div>
+  <div class="littleDesk">${typewriter()}<div class="miniPaper"><span class="paperLine"></span><textarea id="miniNote" spellcheck="true" rows="3" aria-label="Écrire dans Notes" placeholder="Une pensée…"></textarea></div>
   ${B('power','','wake','Allumer la machine à écrire')}</div>
-  <div class="deskControls">${B('miniLamp',I('lamp',18),'miniLamp','Lampe de la machine')}${brightness('small')}${B('write',I('writing',17),'openPage','Continuer dans Lueur')}</div>`
+  <div class="deskControls">${B('miniLamp',I('lamp',18),'miniLamp','Lampe de la machine')}${brightness('small')}${B('write',I('writing',17),'openPage','Continuer dans Notes')}</div>`
   const field=$('#miniNote')
   field.oninput=e=>{
    day().journal=field.value;$('.paperLine').textContent=day().noteTitle||field.value.trim().slice(0,82)||'Une pensée à déposer…';saveNote(date)
@@ -2825,6 +2887,17 @@ function checked(x){
  return x
 }
 function upgrade(x){
+ const board=x?.board
+ if(board){
+  for(const key of ['hidden','order'])if(Array.isArray(board[key]))board[key]=board[key].filter(k=>k!=='music')
+  if(board.sizes)delete board.sizes.music
+  for(const map of Object.values(board.positions||{}))delete map.music
+  if(Array.isArray(board.stacks))board.stacks=board.stacks.map(s=>{
+   const keys=s.keys.filter(k=>k!=='music')
+   return {keys,active:s.active==='music'?keys[0]:s.active}
+  }).filter(s=>s.keys.length>1)
+ }
+ if(x?.nickname!=null&&!str(x.nickname))throw Error('Profil invalide')
  const old=!x.version
  checked(x)
  x.version=2;x.years??={[today.slice(0,4)]:x.goals};x.settings??={};x.muted??=[]
@@ -2850,9 +2923,9 @@ function fault(msg){
  box.hidden=false
  box.querySelector('span').textContent=msg
 }
-function connect(){
+function connect(who=user?.uid||''){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open('horizon-v2-'+location.pathname.replace(/[^/]*$/,''),1)
+  const req=indexedDB.open('horizon-v2-'+location.pathname.replace(/[^/]*$/,'')+who,1)
   req.onupgradeneeded=()=>req.result.createObjectStore('records')
   req.onsuccess=()=>resolve(req.result)
   req.onerror=req.onblocked=()=>reject(Error('Stockage indisponible'))
@@ -2901,7 +2974,7 @@ async function loadProfile(){
  db=await connect()
  let main=await transaction((store,get,done)=>get('main',done),'readonly')
  if(!main){
-  rawLegacy=localStorage.getItem('horizon-v1')
+  rawLegacy=user?null:localStorage.getItem('horizon-v1')
   const s=rawLegacy===null?fresh():upgrade(JSON.parse(rawLegacy))
   try{await persistAll(s)}catch(e){if(e.message!=="Profil déjà créé")throw e}
   main=await transaction((s,get,done)=>get('main',done),'readonly')
@@ -2923,11 +2996,11 @@ async function loadProfile(){
 }
 let bus
 const failedNotes=new Set(),pendingText=new Map()
-const draftKey='horizon-draft-'+location.pathname
+const draftKey=()=> 'horizon-draft-'+location.pathname+(user?.uid||'')
 function rescueDraft(){
  if(demo)return
  try{
-  const draft=JSON.parse(sessionStorage.getItem(draftKey))
+  const draft=JSON.parse(sessionStorage.getItem(draftKey()))
   if(draft?.generation!==generation)return
   for(const n of draft.notes){
    if(!validDay(n.date)||!str(n.journal)||!str(n.noteTitle))continue
@@ -2938,12 +3011,12 @@ function rescueDraft(){
    queue(()=>transaction(store=>store.put(copy,generation+'/copy/'+uid())))
    notify('Brouillon récupéré dans Mes données')
   }
-  chain.then(ok=>{if(ok&&!pendingText.size)sessionStorage.removeItem(draftKey)})
+  chain.then(ok=>{if(ok&&!pendingText.size)sessionStorage.removeItem(draftKey())})
  }catch{}
 }
 function keepDraft(){
  if(!pendingText.size)return
- try{sessionStorage.setItem(draftKey,JSON.stringify({generation,notes:[...pendingText.values()]}))}catch{}
+ try{sessionStorage.setItem(draftKey(),JSON.stringify({generation,notes:[...pendingText.values()]}))}catch{}
 }
 window.addEventListener('pagehide',keepDraft)
 
@@ -2955,6 +3028,7 @@ function queue(work,isMain=false){
   try{
    if(blocked)throw Error('Un autre profil a été ouvert. Exporte tes saisies avant de recharger.')
    await work()
+   queueCloud()
    if(isMain)failedMain=false
    saveOK=!failedMain&&!failedNotes.size
    if(saveOK){dirty=false;$('#lost').hidden=true}
@@ -3006,7 +3080,7 @@ function saveNote(d){
 }
 function watchTabs(){
  if(demo||!window.BroadcastChannel)return
- bus=new BroadcastChannel('horizon-'+location.pathname)
+ bus=new BroadcastChannel('horizon-'+location.pathname+(user?.uid||''))
  bus.onmessage=({data})=>{
   if(data.generation!==generation){blocked=true;fault('Profil remplacé. Exporte tes saisies puis recharge.');return}
   if(data.n){
@@ -3033,7 +3107,7 @@ function watchTabs(){
 window.addEventListener('beforeunload',e=>{if(pending||dirty){keepDraft();e.preventDefault();e.returnValue=''}})
 function dataPage(){
  if(demo)return modal('Démo temporaire','<p>Aucune modification ne sera enregistrée.</p><a href="./horizon.html">Quitter la démo</a>')
- modal('Mes données',`<p>Les données restent sur cet appareil. Le fichier exporté contient aussi tes notes privées et tes couvertures.</p>
+ modal('Mes données',`<p>${user?'Ton profil est synchronisé avec Firebase.':'Les données restent sur cet appareil.'} Le fichier exporté contient aussi tes notes privées et tes couvertures.</p>
  ${B('export','Exporter ma sauvegarde','primary')}
  <label class="upload">Importer une sauvegarde JSON<input type="file" id="restore" accept=".json,application/json"></label>
  <div role="alert" id="importError"></div>
@@ -3058,6 +3132,7 @@ function confirmReplace(data){
    e.target.disabled=true
    await chain
    await persistAll(data,true)
+   if(user)markPending()
    dirty=false;bus?.postMessage({generation:'reset'});location.reload()
   }catch{e.target.disabled=false;fault('Restauration impossible. Profil précédent conservé.')}
  }
@@ -3306,6 +3381,395 @@ async function restorePrevious(){
  }catch{$('#importError').textContent='Impossible de relire la copie précédente.'}
 }
 
+let inTodos=false,slotSelection,taskMode='all',skyHeld=false,skyReturn
+badges.todos=`<rect x="4" y="5" width="28" height="27" rx="7" stroke="var(--edge)" fill="url(#enamel)"/><path d="M10 14l2 2 4-5m-6 12 2 2 4-5m4-6h6m-6 9h6" fill="none" stroke="#51213b" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`
+function localMinute(){const now=new Date();return now.getHours()*60+now.getMinutes()}
+function bindSky(){
+ const sky=$('#sky')
+ function reset(){
+  skyHeld=false
+  const to=localMinute(),from=minute,start=performance.now()
+  cancelAnimationFrame(skyReturn)
+  function moveSun(t){
+   const f=reduce()?1:Math.min(1,(t-start)/420)
+   celestial(from+(to-from)*(1-(1-f)**3))
+   if(f<1)skyReturn=requestAnimationFrame(moveSun)
+  }
+  skyReturn=requestAnimationFrame(moveSun)
+ }
+ function drag(e){
+  if(!skyHeld)return
+  const box=sky.getBoundingClientRect()
+  if(box.width)celestial(Math.max(0,Math.min(1439,Math.round((e.clientX-box.left)*1440/box.width))))
+ }
+ sky.onpointerdown=e=>{e.preventDefault();pause();cancelAnimationFrame(skyReturn);skyHeld=true;sky.setPointerCapture(e.pointerId);drag(e)}
+ sky.onpointermove=drag
+ sky.onpointerup=sky.onpointercancel=sky.onlostpointercapture=()=>{if(skyHeld)reset()}
+ sky.oninput=()=>{cancelAnimationFrame(skyReturn);pause();celestial(+sky.value)}
+ sky.onkeyup=reset
+ sky.onblur=()=>{if(!skyHeld&&!cycle)reset()}
+ const now=()=>{if(!cycle&&!skyHeld&&S)celestial(localMinute())}
+ setInterval(now,15000);document.addEventListener('visibilitychange',now)
+}
+function bindPlanner(){
+ const panel=$('.schedule'),timeline=panel.querySelector('.timeline')
+ let origin,hold,active=false,block=false
+ const format=v=>pad(Math.floor(v/60)%24)+':'+pad(v%60)
+ function preview(y){
+  const {slot,lane}=origin,unit=slot.getBoundingClientRect().height/60
+  const a=Number(slot.dataset.do.split(':')[2])*60
+  const b=Math.max(0,Math.min(1440,Math.round((y-lane.getBoundingClientRect().top)/unit/15)*15))
+  const start=b<a-7?b:a,end=b<a-7?a+60:Math.max(a+60,b)
+  const d=lane.dataset.day
+  slotSelection=[format(start),format(end),'',0,end===1440?move(d,1):d]
+  const mark=lane.querySelector('.rangeMark')
+  mark.textContent=format(start)+' – '+format(end)
+  mark.style.top=start*unit+'px';mark.style.height=(end-start)*unit+'px'
+ }
+ function cancel(){clearTimeout(hold);origin=null;active=false;panel.querySelector('.rangeMark')?.remove();slotSelection=null}
+ panel.addEventListener('touchstart',e=>{
+  cancel();block=false
+  if(e.touches.length!==1)return
+  const slot=e.target.closest('.slot'),lane=slot?.closest('.lane'),p=e.touches[0]
+  origin={x:p.clientX,y:p.clientY,slot,lane,scroll:timeline?.scrollLeft||0}
+  if(slot)hold=setTimeout(()=>{
+   active=true;lane.insertAdjacentHTML('beforeend','<div class="rangeMark"></div>')
+   preview(slot.getBoundingClientRect().bottom)
+  },350)
+ },{passive:true})
+ panel.addEventListener('touchmove',e=>{
+  if(!origin)return
+  const p=e.touches[0]
+  if(active){if(e.cancelable)e.preventDefault();preview(p.clientY)}
+  else if(Math.hypot(p.clientX-origin.x,p.clientY-origin.y)>8)clearTimeout(hold)
+ },{passive:false})
+ panel.addEventListener('touchend',e=>{
+  if(!origin)return
+  clearTimeout(hold)
+  const p=e.changedTouches[0],dx=p.clientX-origin.x,dy=p.clientY-origin.y
+  if(active){
+   if(e.cancelable)e.preventDefault()
+   block=true;date=origin.lane.dataset.day;eventForm();cancel()
+   setTimeout(()=>block=false,450);return
+  }
+  const edge=!timeline||(dx>0?origin.scroll<2:origin.scroll+timeline.clientWidth>=timeline.scrollWidth-2)
+  if(edge&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6){
+   if(e.cancelable)e.preventDefault()
+   calAction('period',dx<0?'1':'-1')
+  }
+  cancel()
+ },{passive:false})
+ panel.addEventListener('touchcancel',cancel)
+ panel.addEventListener('contextmenu',e=>{if(e.target.closest('.slot'))e.preventDefault()})
+ panel.addEventListener('click',e=>{if(block)e.stopPropagation()},true)
+}
+function todoPage(){
+ const list=items('tasks'),mode=S.sortDone?'open':'plain'
+ let rows=list.map(([name,done],i)=>({name,done,i})).filter(t=>taskMode==='all'||t.done===(taskMode==='done'))
+ if(mode==='open')rows.sort((a,b)=>a.done-b.done)
+ $('#todos').innerHTML=`<div class="libraryHeader row"><h1>Tâches</h1>${B('task',I('plus',18)+'Ajouter','primary')}</div>
+ <div class="row taskDate">${ico('chevron-left','week:-1','Veille')}<label>${cap(fmt(date,{dateStyle:'full'}))}<input type="date" aria-label="Jour des tâches" value="${date}"></label>${ico('chevron-right','week:1','Lendemain')}</div>
+ <div class="filterBooks">${['Toutes','À faire','Terminées'].map((name,k)=>{const key=['all','open','done'][k];return B('taskFilter:'+key,name,taskMode===key?'current':'')}).join('')}</div>
+ <section>${rows.map(({name,done,i})=>`<div class="line">${B('taskToggle:'+i,`<span class="check">${done?I('check',16):''}</span><span>${safe(name)}</span>`,'line label '+(done?'done':''))}${ico('pencil','task:'+i,'Modifier la tâche')}</div>`).join('')||'<p>Aucune tâche dans cette liste.</p>'}
+ ${B('task',I('plus',18)+'Nouvelle tâche','emptyAction')}</section>
+ <div class="row">${B('preferences','Organiser mes suivis','soft')}${B('taskToday','Aujourd’hui','soft end')}</div>`
+ $('#todos input').onchange=e=>{if(validDay(e.target.value))go(e.target.value)}
+}
+function bookSearch(f,useImage){
+ f.insertAdjacentHTML('afterbegin',`<div class="lookup"><label>Rechercher dans Open Library<input type="search" placeholder="Titre ou ISBN" autocomplete="off"></label><div role="status" id="matches"></div></div>`)
+ const search=f.querySelector('input[type=search]'),result=f.querySelector('#matches')
+ let timer,request
+ search.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()}
+ search.oninput=()=>{
+  request?.abort();clearTimeout(timer);result.replaceChildren()
+  const query=search.value.trim()
+  if(query.length<2)return
+  request=new AbortController()
+  const signal=request.signal
+  timer=setTimeout(async()=>{
+   result.textContent='Recherche…'
+   try{
+    const response=await fetch('https://openlibrary.org/search.json?lang=fr&limit=6&fields=title,author_name,cover_i,number_of_pages_median,first_publish_year&q='+encodeURIComponent(query),{signal})
+    if(!response.ok)throw Error()
+    const {docs}=await response.json()
+    if(signal.aborted)return
+    result.innerHTML=docs.map((b,i)=>`<button type="button" class="result" data-index="${i}">${Number.isInteger(b.cover_i)?`<img src="https://covers.openlibrary.org/b/id/${b.cover_i}-S.jpg" alt="">`:I('books')}<span>${safe(b.title)}<small>${safe(b.author_name?.join(', ')||'')} · ${Number(b.first_publish_year)||'—'} · ${Number(b.number_of_pages_median)||'—'} p.</small></span></button>`).join('')||'Aucun résultat. Tu peux saisir le livre ci-dessous.'
+    result.onclick=async e=>{
+     const b=docs[e.target.closest('button')?.dataset.index]
+     if(!b)return
+     const fields=f.elements
+     fields.n.value=b.title||'';fields.a.value=b.author_name?.join(', ')||'';fields.total.value=Number(b.number_of_pages_median)||''
+     fields.n.dispatchEvent(new Event('input',{bubbles:true}))
+     result.textContent='Vérifie le nombre de pages de ton édition.'
+     if(!Number.isInteger(b.cover_i))return
+     const submit=f.querySelector('.primary')
+     submit.disabled=true
+     try{
+      const cover=await fetch('https://covers.openlibrary.org/b/id/'+b.cover_i+'-M.jpg?default=false',{signal})
+      if(!cover.ok)throw Error()
+      const blob=await cover.blob()
+      if(!signal.aborted)await useImage(blob)
+     }catch{if(!signal.aborted)result.textContent+=' Couverture indisponible.'}
+     finally{submit.disabled=false}
+    }
+   }catch{if(!signal.aborted)result.textContent='Catalogue indisponible. Ajoute le livre manuellement.'}
+  },650)
+ }
+}
+function nextAction(a,i){
+ switch(a){
+ case 'todos':navigate('taches');break
+ case 'taskToday':go(today);break
+ case 'taskFilter':taskMode=i;todoPage();break
+ case 'account':account();break
+ case 'preferences':preferences();break
+ case 'guide':guide(0,true);break
+ case 'manageHabits':modal('Mes habitudes',currentHabits().map(id=>B('habit:'+id,I('pencil')+safe(S.habits[id]),'choice')).join('')+B('habit','Ajouter une habitude','primary'));break
+ case 'progress':dlg.close();navigate('aventure');break
+ default:return false
+ }
+ return true
+}
+function preferences(){
+ const cfg=limits(today),keys=['water','sleep','activity','pagesRead','tasks','habits','journal','goals','pixels','feelings']
+ const labels=['Verres d’eau','Sommeil en heures','Activité en minutes','Pages à lire']
+ const hidden=S.board?.hidden||[]
+ form('Ton quotidien',`<label>Prénom<input name="nickname" maxlength="32" value="${safe(S.nickname||'')}"></label><p>Choisis les cartes de ton accueil et tes objectifs à partir d’aujourd’hui.</p>
+ ${keys.map((key,i)=>`<div class="prefRow"><label><input type="checkbox" name="show${i}" ${hidden.includes(key)?'':'checked'}>${labels[i]||widgets[key][0]}</label>${i<4?`<input type="number" aria-label="${labels[i]}" required name="target${i}" min="0" step="${i===1?.5:1}" max="${[80,24,1440,100000][i]}" value="${cfg.targets[i]}">`:''}</div>`).join('')}
+ <label class="prefRow"><input type="checkbox" name="sortDone" ${S.sortDone?'checked':''}>Tâches terminées en bas de la liste</label>
+ <small>Une cible à zéro désactive la jauge. Masquer une carte conserve son historique.</small>`,v=>{
+  S.nickname=v.nickname;S.sortDone=!!v.sortDone
+  S.settings[today]={targets:metrics.map((_,k)=>+v['target'+k]),ml:cfg.ml}
+  const board=S.board??={hidden:[],sizes:{}}
+  const visibility=new Set(board.hidden)
+  keys.forEach((key,i)=>{
+   if(v['show'+i])visibility.delete(key)
+   else{
+    visibility.add(key)
+    const group=stackOf(key)
+    if(group){group.keys=group.keys.filter(k=>k!==key);if(group.active===key)group.active=group.keys[0];if(group.keys.length<2)ungroup(board,group)}
+   }
+  })
+  board.hidden=[...visibility]
+  render();placeTiles()
+ },'Enregistrer','prefs')
+}
+function guideArt(i){
+ const checks=arr(3,k=>`<g transform="translate(79 ${54+k*32})"><circle r="9" stroke="var(--main)" stroke-width="2" fill="none"/><path class="ink" style="animation-delay:${k*.35}s" pathLength="1" d="M-4 0l3 3 6-7"/><rect x="21" y="-3" width="${[96,71,109][k]}" height="6" rx="3" fill="var(--sub)"/></g>`)
+ const lines=arr(4,k=>`<path d="M66 ${47+k*27}h148" stroke="var(--line)" stroke-width="2"/>`)
+ const art=[checks,lines+'<g class="grow"><rect x="85" y="49" width="109" height="51" rx="9" fill="var(--soft)"/><text x="99" y="78" fill="var(--main)" font-size="13">09 h – 11 h</text></g><circle class="finger" cx="193" cy="50" r="8" fill="var(--main)"/>',
+ `<path d="M140 47Q99 28 62 44v88q38-16 78 3 40-19 78-3V44q-37-16-78 3" fill="var(--soft)" stroke="var(--main)" stroke-width="2"/><path d="M140 47v88" stroke="var(--main)"/>${arr(4,k=>`<path class="ink" style="animation-delay:${k*.24}s" pathLength="1" d="M78 ${61+k*14}h44"/>`)}<g class="bob"><path d="M181 55l6 19 15 6-15 6-6 19-6-19-15-6 15-6Z" fill="var(--main)"/></g>`][i]
+ return `<svg class="guideArt" aria-hidden="true" viewBox="0 0 280 172"><g fill="var(--main)" opacity=".55">${glint(33,76,.7)+glint(243,101,1)+glint(227,22,.55)}</g>${i===2?'':'<rect x="52" y="22" width="176" height="128" rx="21" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>'}${art}</svg>`
+}
+function guide(i=0,replay=false){
+ const steps=[['Ta journée, à ton rythme','Coche tes tâches et tes habitudes pour faire fleurir ta journée. Avec Modifier, déplace les cartes ou regroupe-les.'],['Du bout des doigts','Balaie le calendrier pour changer de période. En vue Jour ou Semaine, garde le doigt sur une heure puis étire le créneau.'],['Une page à la fois','Dans Livres, cherche un titre et ajoute les pages lues. Dans Notes, écris chaque jour et retrouve tes idées par mot-clé.']]
+ modal('Horizon',`${guideArt(i)}<h1>${steps[i][0]}</h1><p>${steps[i][1]}</p><div class="dots">${arr(3,k=>`<i class="${k===i?'on':''}"></i>`)}</div>
+ <button class="primary" id="nextGuide">${i<2?'Continuer':replay?'Terminer':'Commencer'}</button>
+ <button id="skipGuide">${i?'Retour':'Passer'}</button>`,'tour')
+ $('#nextGuide').onclick=()=>i<2?guide(i+1,replay):replay?dlg.close():welcomeAccount()
+ $('#skipGuide').onclick=()=>i?guide(i-1,replay):replay?dlg.close():welcomeAccount()
+}
+function firstRun(){
+ const splash=$('#splash')
+ setTimeout(()=>splash.remove(),reduce()?0:1080)
+ if(demo)return
+ if(user){
+  connectSync()
+  if(sessionStorage.getItem('horizon-setup')){
+   sessionStorage.removeItem('horizon-setup');S.introduced=true;save();preferences();return
+  }
+ }
+ if(user||S.introduced)return
+ if(!S.introduced&&!dlg.open){
+  const existing=S.legacy||S.books.length||S.habits.length||Object.values(S.days).some(d=>d.journal||d.tasks?.length||d.wellness||d.events?.length)
+  if(!existing&&!localStorage.getItem('visited-'+location.pathname))setTimeout(()=>{
+   if(!dlg.open&&!S.introduced){
+    guide();localStorage.setItem('visited-'+location.pathname,'1')
+   }
+  },reduce()?0:900)
+ }
+}
+
+
+const firebaseConfig={"projectId": "horizon-derka1385", "appId": "1:984914095557:web:d77e6902e83b99e8526fac", "storageBucket": "horizon-derka1385.firebasestorage.app", "apiKey": "AIzaSyCwxG1wNlX978pbNz_Xw0UBgjdxiUEtOAI", "authDomain": "horizon-derka1385.firebaseapp.com", "messagingSenderId": "984914095557", "projectNumber": "984914095557", "version": "2", "databaseURL": "https://horizon-derka1385-default-rtdb.europe-west1.firebasedatabase.app"}
+
+const googleEnabled=false
+let user=null,authSDK,auth,appSDK,cloud,remoteRef,cloudTimer,uploading=false,cloudMessage='',incoming=null
+const sessionKey='horizon-auth-'+location.pathname
+const cloudKey=()=>sessionKey+'-'+user.uid
+const marker=()=>cloudKey()+'-pending'
+const markPending=()=>localStorage.setItem(marker(),'1')
+const sdk=name=>import('https://www.gstatic.com/firebasejs/11.10.0/firebase-'+name+'.js')
+async function loadAuth(){
+ if(auth)return
+ const [app,identity]=await Promise.all([sdk('app'),sdk('auth')])
+ appSDK=app.initializeApp(firebaseConfig,'horizon-web')
+ authSDK=identity;auth=identity.getAuth(appSDK);auth.languageCode='fr'
+ await auth.authStateReady()
+}
+async function startProfile(){
+ if(!demo&&localStorage.getItem(sessionKey)){
+  try{
+   await loadAuth()
+   user=auth.currentUser
+   if(user?.uid!==localStorage.getItem(sessionKey)){user=null;localStorage.removeItem(sessionKey)}
+  }catch{
+   setTimeout(()=>notify('Connexion indisponible. Profil local ouvert.'),1100)
+  }
+ }
+ if(!demo)window.addEventListener('storage',e=>{if(e.key===sessionKey)location.reload()})
+ return loadProfile()
+}
+function cloudStatus(text){
+ cloudMessage=text
+ if($('#cloudState'))$('#cloudState').textContent=text
+ $('.user').classList.toggle('unsent',!!incoming||!!user&&!!localStorage.getItem(marker()))
+ if($('#pull'))$('#pull').hidden=!incoming
+}
+async function connectSync(){
+ try{
+  cloud=await sdk('database')
+  remoteRef=cloud.ref(cloud.getDatabase(appSDK),'users/'+user.uid)
+  cloudStatus('Synchronisation…')
+  cloud.onValue(remoteRef,snap=>{
+   const record=snap.val()
+   if(!record){
+    if(localStorage.getItem(marker()))queueCloud()
+    else cloudStatus('Espace en ligne prêt')
+    return
+   }
+   if(record.rev===localStorage.getItem(cloudKey())){
+    if(localStorage.getItem(marker()))queueCloud()
+    else cloudStatus('Profil synchronisé')
+   }else if(!uploading)showRemote(record)
+  },()=>cloudStatus('Accès refusé. Reconnecte-toi.'))
+  window.addEventListener('online',()=>{if(localStorage.getItem(marker()))queueCloud()})
+ }catch{cloudStatus('Sauvegarde locale · réessaie en ligne')}
+}
+function showRemote(record){
+ incoming=record
+ cloudStatus(localStorage.getItem(marker())?'Deux versions. Exporte ta copie locale avant de charger celle du compte.':'Nouvelle version disponible sur ton compte')
+ notify('Ouvre ton compte pour charger les changements.')
+}
+async function pullRemote(){
+ if(!incoming||!await chain||dirty)return
+ const record=incoming
+ if(localStorage.getItem(marker())&&!confirm('Remplacer tes changements locaux par la version du compte ? Une copie locale sera conservée.'))return
+ try{
+  await persistAll(upgrade(JSON.parse(record.snapshot)),true)
+  localStorage.setItem(cloudKey(),record.rev);localStorage.removeItem(marker())
+  bus?.postMessage({generation:'reset'});location.reload()
+ }catch{cloudStatus('Impossible de restaurer cette version.')}
+}
+function queueCloud(){
+ if(!user||demo)return
+ markPending()
+ cloudStatus(incoming?'Deux versions à comparer':navigator.onLine?'En attente de synchronisation':'Hors connexion · sauvegarde locale')
+ clearTimeout(cloudTimer);cloudTimer=setTimeout(pushProfile,1200)
+}
+async function pushProfile(){
+ if(!remoteRef||uploading||incoming||!navigator.onLine||dirty||blocked||auth.currentUser?.uid!==user.uid)return
+ if(pending){queueCloud();return}
+ uploading=true
+ const rev=uid(),snapshot=JSON.stringify({...S,copies}),base=localStorage.getItem(cloudKey())
+ try{
+  if(snapshot.length>7000000){cloudStatus('Profil trop volumineux. Exporte une copie et réduis les couvertures.');return}
+  const result=await cloud.runTransaction(remoteRef,old=>old&&old.rev!==base?undefined:{rev,snapshot},{applyLocally:false})
+  if(!result.committed){showRemote(result.snapshot.val());return}
+  localStorage.setItem(cloudKey(),rev)
+  if(snapshot===JSON.stringify({...S,copies})&&!pending){
+   localStorage.removeItem(marker());cloudStatus('Profil synchronisé')
+  }else queueCloud()
+ }catch{cloudStatus('Échec de synchronisation · copie locale conservée')}
+ finally{uploading=false}
+}
+function account(){
+ const choice=(a,icon,label)=>B(a,I(icon,19)+label,'choice')
+ modal('Compte et réglages',`<p>${safe(user?.email||'Sur cet appareil')}</p>${user?`<small id="cloudState" role="status">${safe(cloudMessage||'Connexion…')}</small>
+ <button id="pull" class="primary" ${incoming?'':'hidden'}>Charger la version du compte</button>
+ <button id="syncNow" class="choice">Synchroniser maintenant</button>
+ ${user.providerData.some(p=>p.providerId==='password')?'<button id="resetPassword" class="choice">Changer de mot de passe par e-mail</button>':'<a class="choice" href="https://myaccount.google.com/security" target="_blank" rel="noopener">Sécurité du compte Google</a>'}
+ <button id="logout" class="choice">Se déconnecter</button>`:demo?'':'<button id="login" class="primary">Se connecter ou créer un compte</button>'}
+ ${choice('preferences','adjustments-horizontal','Mes suivis et mes tâches')}
+ ${choice('manageHabits','flower','Mes habitudes')}
+ ${choice('settings','target','Cibles et volume des verres')}
+ ${choice('themes','palette','Thèmes')}
+ ${choice('progress','trophy','Progression et récompenses')}
+ ${choice('data','books','Mes données et sauvegardes')}
+ ${choice('guide','player-play','Revoir la visite')}`,'account')
+ if($('#login'))$('#login').onclick=()=>welcomeAccount(false)
+ if(!user)return
+ $('#pull').onclick=pullRemote
+ $('#syncNow').onclick=()=>incoming?pullRemote():queueCloud()
+ if($('#resetPassword'))$('#resetPassword').onclick=()=>resetPassword(user.email,cloudStatus)
+ $('#logout').onclick=async()=>{
+  if(!await chain||dirty||uploading){cloudStatus('Enregistrement en cours. Réessaie dans un instant.');return}
+  if(localStorage.getItem(marker())&&!confirm('Des modifications restent sur cet appareil. Te déconnecter quand même ?'))return
+  clearTimeout(cloudTimer);await authSDK.signOut(auth);localStorage.removeItem(sessionKey);location.reload()
+ }
+}
+async function resetPassword(email,status){
+ try{await loadAuth();await authSDK.sendPasswordResetEmail(auth,email);status('Si ce compte existe, consulte ta boîte de réception.')}
+ catch{status('Vérifie ton adresse ou réessaie plus tard.')}
+}
+function welcomeAccount(onboarding=true){
+ modal('Ton espace Horizon',`<p>Un compte synchronise tes notes et tes suivis avec Firebase. Sans compte, tes données restent sur cet appareil.</p>
+ <button class="choice" id="googleLogin">Continuer avec Google</button>
+ <form id="emailLogin"><label>Adresse e-mail<input type="email" name="email" autocomplete="email" required></label>
+ <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+ <button class="primary">Se connecter</button><button type="submit" class="choice" id="register">Créer un compte</button></form>
+ <button class="choice" id="forgot">Mot de passe oublié</button>
+ <small id="authStatus" role="alert"></small>
+ <button class="soft" id="localOnly">${onboarding?'Continuer sans compte':'Retour'}</button>`,'account')
+ const f=$('#emailLogin'),status=$('#authStatus'),google=$('#googleLogin')
+ let busy=false
+ const message=s=>status.textContent=s
+ google.hidden=!googleEnabled;google.disabled=true
+ loadAuth().then(()=>google.disabled=false).catch(()=>message('Connexion indisponible. Tu peux continuer sur cet appareil.'))
+ $('#localOnly').onclick=()=>{
+  if(busy)return
+  if(!onboarding)return account()
+  S.introduced=true;save();preferences()
+ }
+ $('#forgot').onclick=()=>{if(f.email.reportValidity())resetPassword(f.email.value.trim(),message)}
+ async function login(mode){
+  if(busy||!await chain||dirty)return
+  if(mode==='create'&&f.password.value.length<8)return message('Choisis au moins huit caractères.')
+  busy=true;message('Connexion…')
+  try{
+   if(!auth)await loadAuth()
+   const result=mode==='google'?await authSDK.signInWithPopup(auth,new authSDK.GoogleAuthProvider()):
+    await authSDK[mode==='create'?'createUserWithEmailAndPassword':'signInWithEmailAndPassword'](auth,f.email.value.trim(),f.password.value)
+   const remote=await sdk('database'),who=result.user
+   const ref=remote.ref(remote.getDatabase(appSDK),'users/'+who.uid)
+   const current=await remote.get(ref)
+   if(current.exists()&&!localStorage.getItem(sessionKey+'-'+who.uid+'-pending')){
+    const rec=current.val(),data=upgrade(JSON.parse(rec.snapshot))
+    const local=db,prior=generation
+    try{
+     db=await connect(who.uid);generation=''
+     await persistAll(data,true)
+     localStorage.setItem(sessionKey+'-'+who.uid,rec.rev)
+    }finally{db=local;generation=prior}
+   }else if(!current.exists()&&!onboarding&&confirm('Copier les données de cet appareil, notes comprises, vers ce nouveau compte ?')){
+    const rec={rev:uid(),snapshot:JSON.stringify({...S,copies,introduced:true})}
+    const result=await remote.runTransaction(ref,v=>v?undefined:rec)
+    if(!result.committed)throw Error()
+    const local=db,prior=generation
+    try{db=await connect(who.uid);generation='';await persistAll(JSON.parse(rec.snapshot),true);localStorage.setItem(sessionKey+'-'+who.uid,rec.rev)}
+    finally{db=local;generation=prior}
+   }else if(!current.exists())sessionStorage.setItem('horizon-setup','yes')
+   localStorage.setItem(sessionKey,who.uid);location.reload()
+  }catch(e){
+   busy=false
+   message(({'auth/email-already-in-use':'Cette adresse a déjà un compte. Connecte-toi.','auth/invalid-credential':'Adresse ou mot de passe incorrect.','auth/popup-closed-by-user':'Connexion annulée.','auth/popup-blocked':'Autorise les fenêtres de connexion Google.','auth/operation-not-allowed':'Cette méthode de connexion est indisponible.'})[e.code]||'Connexion impossible. Vérifie le réseau et réessaie.')
+  }
+ }
+ google.onclick=()=>login('google')
+ f.onsubmit=e=>{e.preventDefault();login(e.submitter?.id==='register'?'create':'login')}
+}
+
+
 
 const icons={"layout-grid": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n", "calendar-week": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" />\n  <path d=\"M16 3v4\" />\n  <path d=\"M8 3v4\" />\n  <path d=\"M4 11h16\" />\n  <path d=\"M7 14h.013\" />\n  <path d=\"M10.01 14h.005\" />\n  <path d=\"M13.01 14h.005\" />\n  <path d=\"M16.015 14h.005\" />\n  <path d=\"M13.015 17h.005\" />\n  <path d=\"M7.01 17h.005\" />\n  <path d=\"M10.01 17h.005\" />\n", "notebook": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18\" />\n  <path d=\"M13 8l2 0\" />\n  <path d=\"M13 12l2 0\" />\n", "sword": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M20 4v5l-9 7l-4 4l-3 -3l4 -4l7 -9l5 0\" />\n  <path d=\"M6.5 11.5l6 6\" />\n", "palette": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25\" />\n  <path d=\"M7.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11.5 7.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M15.5 10.5a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n", "chevron-left": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 6l-6 6l6 6\" />\n", "chevron-right": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 6l6 6l-6 6\" />\n", "plus": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 5l0 14\" />\n  <path d=\"M5 12l14 0\" />\n", "arrow-up-right": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M17 7l-10 10\" />\n  <path d=\"M8 7l9 0l0 9\" />\n", "check": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l5 5l10 -10\" />\n", "book-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" />\n  <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" />\n  <path d=\"M9 8h6\" />\n", "headphones": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" />\n  <path d=\"M15 15a2 2 0 0 1 2 -2h1a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-1a2 2 0 0 1 -2 -2l0 -3\" />\n  <path d=\"M4 15v-3a8 8 0 0 1 16 0v3\" />\n", "list-check": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3.5 5.5l1.5 1.5l2.5 -2.5\" />\n  <path d=\"M3.5 11.5l1.5 1.5l2.5 -2.5\" />\n  <path d=\"M3.5 17.5l1.5 1.5l2.5 -2.5\" />\n  <path d=\"M11 6l9 0\" />\n  <path d=\"M11 12l9 0\" />\n  <path d=\"M11 18l9 0\" />\n", "flame": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235\" />\n", "target": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n", "dots": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n", "writing": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M20 17v-12c0 -1.121 -.879 -2 -2 -2s-2 .879 -2 2v12l2 2l2 -2\" />\n  <path d=\"M16 7h4\" />\n  <path d=\"M18 19h-13a2 2 0 1 1 0 -4h4a2 2 0 1 0 0 -4h-3\" />\n", "feather": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 20l10 -10m0 -5v5h5m-9 -1v5h5m-9 -1v5h5m-5 -5l4 -4l4 -4\" />\n  <path d=\"M19 10c.638 -.636 1 -1.515 1 -2.486a3.515 3.515 0 0 0 -3.517 -3.514c-.97 0 -1.847 .367 -2.483 1m-3 13l4 -4l4 -4\" />\n", "brand-spotify": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n  <path d=\"M8 11.973c2.5 -1.473 5.5 -.973 7.5 .527\" />\n  <path d=\"M9 15c1.5 -1 4 -1 5 .5\" />\n  <path d=\"M7 9c2 -1 6 -2 10 .5\" />\n", "moon": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008\" />\n", "sun": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" />\n  <path d=\"M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7\" />\n", "player-play": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 4v16l13 -8l-13 -8\" />\n", "player-pause": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />\n  <path d=\"M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12\" />\n", "x": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M18 6l-12 12\" />\n  <path d=\"M6 6l12 12\" />\n", "trash": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7l16 0\" />\n  <path d=\"M10 11l0 6\" />\n  <path d=\"M14 11l0 6\" />\n  <path d=\"M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12\" />\n  <path d=\"M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3\" />\n", "arrow-left": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l14 0\" />\n  <path d=\"M5 12l6 6\" />\n  <path d=\"M5 12l6 -6\" />\n", "arrow-right": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l14 0\" />\n  <path d=\"M13 18l6 -6\" />\n  <path d=\"M13 6l6 6\" />\n", "sparkles": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" />\n", "barbell": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M2 12h1\" />\n  <path d=\"M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2\" />\n  <path d=\"M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\" />\n  <path d=\"M9 12h6\" />\n  <path d=\"M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1\" />\n  <path d=\"M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2\" />\n  <path d=\"M22 12h-1\" />\n", "code": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 8l-4 4l4 4\" />\n  <path d=\"M17 8l4 4l-4 4\" />\n  <path d=\"M14 4l-4 16\" />\n", "coffee": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1\" />\n  <path d=\"M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\" />\n  <path d=\"M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2\" />\n  <path d=\"M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5\" />\n  <path d=\"M16.746 16.726a3 3 0 1 0 .252 -5.555\" />\n", "run": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 17l5 1l.75 -1.5\" />\n  <path d=\"M15 21v-4l-4 -3l1 -6\" />\n  <path d=\"M7 12v-3l5 -1l3 3l3 1\" />\n", "school": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M22 9l-10 -4l-10 4l10 4l10 -4v6\" />\n  <path d=\"M6 10.6v5.4a6 3 0 0 0 12 0v-5.4\" />\n", "device-laptop": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 19l18 0\" />\n  <path d=\"M5 7a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -8\" />\n", "music": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />\n  <path d=\"M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0\" />\n  <path d=\"M9 17v-13h10v13\" />\n  <path d=\"M9 8h10\" />\n", "bolt": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />\n", "pencil": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4\" />\n  <path d=\"M13.5 6.5l4 4\" />\n", "checkup-list": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2\" />\n  <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2\" />\n  <path d=\"M9 14h.01\" />\n  <path d=\"M9 17h.01\" />\n  <path d=\"M12 16l1 1l3 -3\" />\n", "mountain": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 20h18l-6.921 -14.612a2.3 2.3 0 0 0 -4.158 0l-6.921 14.612\" />\n  <path d=\"M7.5 11l2 2.5l2.5 -2.5l2 3l2.5 -2\" />\n", "flag": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 5a5 5 0 0 1 7 0a5 5 0 0 0 7 0v9a5 5 0 0 1 -7 0a5 5 0 0 0 -7 0v-9\" />\n  <path d=\"M5 21v-7\" />\n", "trophy": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M8 21l8 0\" />\n  <path d=\"M12 17l0 4\" />\n  <path d=\"M7 4l10 0\" />\n  <path d=\"M17 4v8a5 5 0 0 1 -10 0v-8\" />\n  <path d=\"M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n", "square-rounded-check": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 12l2 2l4 -4\" />\n  <path d=\"M12 3c7.2 0 9 1.8 9 9c0 7.2 -1.8 9 -9 9c-7.2 0 -9 -1.8 -9 -9c0 -7.2 1.8 -9 9 -9\" />\n", "flower": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n  <path d=\"M12 2a3 3 0 0 1 3 3c0 .562 -.259 1.442 -.776 2.64l-.724 1.36l1.76 -1.893c.499 -.6 .922 -1 1.27 -1.205a2.968 2.968 0 0 1 4.07 1.099a3.011 3.011 0 0 1 -1.09 4.098c-.374 .217 -.99 .396 -1.846 .535l-2.664 .366l2.4 .326c1 .145 1.698 .337 2.11 .576a3.011 3.011 0 0 1 1.09 4.098a2.968 2.968 0 0 1 -4.07 1.098c-.348 -.202 -.771 -.604 -1.27 -1.205l-1.76 -1.893l.724 1.36c.516 1.199 .776 2.079 .776 2.64a3 3 0 0 1 -6 0c0 -.562 .259 -1.442 .776 -2.64l.724 -1.36l-1.76 1.893c-.499 .601 -.922 1 -1.27 1.205a2.968 2.968 0 0 1 -4.07 -1.098a3.011 3.011 0 0 1 1.09 -4.098c.374 -.218 .99 -.396 1.846 -.536l2.664 -.366l-2.4 -.325c-1 -.145 -1.698 -.337 -2.11 -.576a3.011 3.011 0 0 1 -1.09 -4.099a2.968 2.968 0 0 1 4.07 -1.099c.348 .203 .771 .604 1.27 1.205l1.76 1.894c-1 -2.292 -1.5 -3.625 -1.5 -4a3 3 0 0 1 3 -3\" />\n", "leaf": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 21c.5 -4.5 2.5 -8 7 -10\" />\n  <path d=\"M9 18c6.218 0 10.5 -3.288 11 -12v-2h-4.014c-9 0 -11.986 4 -12 9c0 1 0 3 2 5h3l.014 0\" />\n", "wind": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24\" />\n  <path d=\"M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24\" />\n  <path d=\"M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24\" />\n", "calendar-event": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" />\n  <path d=\"M16 3l0 4\" />\n  <path d=\"M8 3l0 4\" />\n  <path d=\"M4 11l16 0\" />\n  <path d=\"M8 15h2v2h-2l0 -2\" />\n", "star": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245\" />\n", "brush": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 21v-4a4 4 0 1 1 4 4h-4\" />\n  <path d=\"M21 3a16 16 0 0 0 -12.8 10.2\" />\n  <path d=\"M21 3a16 16 0 0 1 -10.2 12.8\" />\n  <path d=\"M10.6 9a9 9 0 0 1 4.4 4.4\" />\n", "heart": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572\" />\n", "brain": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15.5 13a3.5 3.5 0 0 0 -3.5 3.5v1a3.5 3.5 0 0 0 7 0v-1.8\" />\n  <path d=\"M8.5 13a3.5 3.5 0 0 1 3.5 3.5v1a3.5 3.5 0 0 1 -7 0v-1.8\" />\n  <path d=\"M17.5 16a3.5 3.5 0 0 0 0 -7h-.5\" />\n  <path d=\"M19 9.3v-2.8a3.5 3.5 0 0 0 -7 0\" />\n  <path d=\"M6.5 16a3.5 3.5 0 0 1 0 -7h.5\" />\n  <path d=\"M5 9.3v-2.8a3.5 3.5 0 0 1 7 0v10\" />\n", "droplet": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546\" />\n", "chart-bar": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 13a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -6\" />\n  <path d=\"M15 9a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v10a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -10\" />\n  <path d=\"M9 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -14\" />\n  <path d=\"M4 20h14\" />\n", "world": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" />\n  <path d=\"M3.6 9h16.8\" />\n  <path d=\"M3.6 15h16.8\" />\n  <path d=\"M11.5 3a17 17 0 0 0 0 18\" />\n  <path d=\"M12.5 3a17 17 0 0 1 0 18\" />\n", "sunrise": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0\" />\n  <path d=\"M3 21l18 0\" />\n  <path d=\"M12 9v-6l3 3m-6 0l3 -3\" />\n", "sunset": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 17h1m16 0h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7m-9.7 5.7a4 4 0 0 1 8 0\" />\n  <path d=\"M3 21l18 0\" />\n  <path d=\"M12 3v6l3 -3m-6 0l3 3\" />\n", "settings-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033\" />\n  <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n", "clock": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0\" />\n  <path d=\"M12 7v5l3 3\" />\n", "refresh": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4\" />\n  <path d=\"M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4\" />\n", "layout-sidebar": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 6a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12\" />\n  <path d=\"M9 4l0 16\" />\n", "calendar": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" />\n  <path d=\"M16 3v4\" />\n  <path d=\"M8 3v4\" />\n  <path d=\"M4 11h16\" />\n", "calendar-month": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12\" />\n  <path d=\"M16 3v4\" />\n  <path d=\"M8 3v4\" />\n  <path d=\"M4 11h16\" />\n  <path d=\"M8 14v4\" />\n  <path d=\"M12 14v4\" />\n  <path d=\"M16 14v4\" />\n", "chevron-down": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M6 9l6 6l6 -6\" />\n", "sun-high": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656\" />\n  <path d=\"M6.343 17.657l-1.414 1.414\" />\n  <path d=\"M6.343 6.343l-1.414 -1.414\" />\n  <path d=\"M17.657 6.343l1.414 -1.414\" />\n  <path d=\"M17.657 17.657l1.414 1.414\" />\n  <path d=\"M4 12h-2\" />\n  <path d=\"M12 4v-2\" />\n  <path d=\"M20 12h2\" />\n  <path d=\"M12 20v2\" />\n", "minus": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 12l14 0\" />\n", "books": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" />\n  <path d=\"M9 5a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -14\" />\n  <path d=\"M5 8h4\" />\n  <path d=\"M9 16h4\" />\n  <path d=\"M13.803 4.56l2.184 -.53c.562 -.135 1.133 .19 1.282 .732l3.695 13.418a1.02 1.02 0 0 1 -.634 1.219l-.133 .041l-2.184 .53c-.562 .135 -1.133 -.19 -1.282 -.732l-3.695 -13.418a1.02 1.02 0 0 1 .634 -1.219l.133 -.041\" />\n  <path d=\"M14 9l4 -1\" />\n  <path d=\"M16 16l3.923 -.98\" />\n", "lamp": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 20h6\" />\n  <path d=\"M12 20v-8\" />\n  <path d=\"M5 12h14l-4 -8h-6l-4 8\" />\n", "minimize": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 19v-2a2 2 0 0 1 2 -2h2\" />\n  <path d=\"M15 5v2a2 2 0 0 0 2 2h2\" />\n  <path d=\"M5 15h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M5 9h2a2 2 0 0 0 2 -2v-2\" />\n", "maximize": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 8v-2a2 2 0 0 1 2 -2h2\" />\n  <path d=\"M4 16v2a2 2 0 0 0 2 2h2\" />\n  <path d=\"M16 4h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M16 20h2a2 2 0 0 0 2 -2v-2\" />\n", "search": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" />\n  <path d=\"M21 21l-6 -6\" />\n", "grip-horizontal": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M4 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M11 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M18 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M18 15a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n", "arrows-diagonal-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M16 20l4 0l0 -4\" />\n  <path d=\"M14 14l6 6\" />\n  <path d=\"M8 4l-4 0l0 4\" />\n  <path d=\"M4 4l6 6\" />\n", "keyboard": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M2 8a2 2 0 0 1 2 -2h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2l0 -8\" />\n  <path d=\"M6 10l0 .01\" />\n  <path d=\"M10 10l0 .01\" />\n  <path d=\"M14 10l0 .01\" />\n  <path d=\"M18 10l0 .01\" />\n  <path d=\"M6 14l0 .01\" />\n  <path d=\"M18 14l0 .01\" />\n  <path d=\"M10 14l4 .01\" />\n", "photo-plus": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 8h.01\" />\n  <path d=\"M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5\" />\n  <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l4 4\" />\n  <path d=\"M14 14l1 -1c.67 -.644 1.45 -.824 2.182 -.54\" />\n  <path d=\"M16 19h6\" />\n  <path d=\"M19 16v6\" />\n", "adjustments-horizontal": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 6l8 0\" />\n  <path d=\"M16 6l4 0\" />\n  <path d=\"M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 12l2 0\" />\n  <path d=\"M10 12l10 0\" />\n  <path d=\"M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 18l11 0\" />\n  <path d=\"M19 18l1 0\" />\n", "stack-2": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 4l-8 4l8 4l8 -4l-8 -4\" />\n  <path d=\"M4 12l8 4l8 -4\" />\n  <path d=\"M4 16l8 4l8 -4\" />\n", "power": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 6a7.75 7.75 0 1 0 10 0\" />\n  <path d=\"M12 4l0 8\" />\n", "bulb": "\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7\" />\n  <path d=\"M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3\" />\n  <path d=\"M9.7 17l4.6 0\" />\n"}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
@@ -3319,7 +3783,7 @@ const pad=x=>String(x).padStart(2,'0'),key=d=>[d.getFullYear(),pad(d.getMonth()+
 const parse=s=>new Date(s+'T12:00:00'), move=(s,n)=>{let d=parse(s);d.setDate(d.getDate()+n);return key(d)}
 const fmt=(s,o)=>parse(s).toLocaleDateString('fr-FR',o),cap=s=>s[0].toUpperCase()+s.slice(1)
 let today=key(new Date());const monday=s=>move(s,-((parse(s).getDay()+6)%7)),arr=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
-let date=today,month=date.slice(0,7)+'-01',timer,cycle,minute=1000
+let date=today,month=date.slice(0,7)+'-01',timer,cycle,minute=localMinute()
 const cols=['var(--violet)','var(--lilac)','var(--apricot)','var(--mint)','var(--main)'],days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],moods=['Difficile','Bof','Neutre','Bien','Super'],mc=['#d88799','#f7bc83','#f1d36d','#77cdb3','#6593ea']
 const themes={alpes:'Orchidée',nuit:'Clair de lune',papier:'Matcha',rose:'Lait de rose',ambre:'Caramel'}
 let S
@@ -3345,7 +3809,7 @@ const dlg=$('dialog')
 function modal(title,content,cl=''){
  if($('#lost'))document.body.append($('#lost'))
  dlg.className=cl;$('#modal').innerHTML=`<div class="head"><h2>${title}</h2><div class="end">${ico('x','close','Fermer')}</div></div>${content}`
- if(!$('#lost').hidden)$('#modal').append($('#lost'));if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+ if(!$('#lost').hidden)$('#modal').append($('#lost'));if(!dlg.open)dlg.showModal();motion($('#modal'));dlg.scrollTop=0
 }
 function field(name,title,v='',type='text',extra=''){return `<label>${title}<input required name="${name}" type="${type}" value="${safe(v)}" ${extra} ${type==='text'?'maxlength="72"':''}></label>`}
 function form(title,body,fn,label='Enregistrer',cl=''){
@@ -3388,7 +3852,7 @@ function render(write=true){
  $('#dateBar').innerHTML=fmt(date,{dateStyle:'long'})+' · '+B('home','Revenir à aujourd’hui')
  
  document.body.dataset.theme=S.theme
- $('#date').textContent=cap(fmt(date,{weekday:'long',day:'numeric',month:'long'}));$('#welcome').textContent=date===today?'Bienvenue sur Horizon':fmt(date,{year:'numeric'})
+ $('#date').textContent=cap(fmt(date,{weekday:'long',day:'numeric',month:'long'}));$('#welcome').textContent=date===today?(S.nickname?'Bonjour, '+S.nickname:'Bienvenue sur Horizon'):fmt(date,{year:'numeric'})
  let {xp,lvl}=stats()
  $('#level').textContent='Niveau '+lvl;$('#xp small').textContent=xp%1000+' / 1 000 XP';$('#xpRing').style.strokeDasharray=(xp%1000/10)+' 100'
  let ev=eventsFor(date,true),tasks=items('tasks')
@@ -3408,7 +3872,6 @@ function render(write=true){
  let id=S.book,b=S.books[id],p=b.start+pages(id),pc=Math.round(100*p/b.total)
  $('#reading').innerHTML=head('book-2','Livre en cours',ico('arrow-up-right','library','Ma bibliothèque')+add('book','Nouveau livre'))+`<div class="row book">${B('library',jacket(b,id),'cover')}<div class="booktext"><h3>${safe(b.name)}</h3><span class="sub">${safe(b.author)}</span>${meter(p/b.total)}<div class="row"><small>${p} / ${b.total} pages</small><b>${pc} %</b></div></div></div><div class="row readingfoot"><span><strong>+${pages(id,date)} pages</strong> ${date===today?'aujourd’hui':'ce jour'}</span>${B(p<b.total?'pages':'book',p<b.total?I('plus',15)+' Pages':'Nouveau livre','soft')}</div>`
  }
- $('#music').innerHTML=head('headphones','Musique · Démo',B('spotify',I('brand-spotify',24),'spotify','Spotify · Démo'))+B('spotify',`<img class="album" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MiA5MiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0idCIgeDI9IjAiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjMTYxNzM3Ii8+PHN0b3Agb2Zmc2V0PSIuNTgiIHN0b3AtY29sb3I9IiM5NTZiOTEiLz48c3RvcCBvZmZzZXQ9Ii43NSIgc3RvcC1jb2xvcj0iI2ZmOTk2MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFiMTgzYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cGF0aCBmaWxsPSJ1cmwoI3QpIiBkPSJNMCAwSDkyVjkySDBaIi8+PGNpcmNsZSBjeD0iNDYiIGN5PSI1NCIgcj0iMTAiIGZpbGw9IiNmZmUwOWYiLz4KPHBhdGggZmlsbD0iIzM2MzE1YSIgZD0iTTAgNTBMMTQgNTQgMjggNjIgNDcgNjQgNTggNjEgNzUgNTQgOTIgNDdWOTJIMCIvPgo8cGF0aCBmaWxsPSIjMTQxNjMzIiBkPSJNMCA1NUwyMCA2NSA0NiA2OSA3MCA2MyA5MiA1M1Y5MkgwIi8+CjxwYXRoIGZpbGw9IiM2ODYwODAiIGQ9Ik00NCA2OUw0OCA2OSA4MyA5Mkg5WiIvPjxwYXRoIHN0cm9rZT0iI2ZmYjc4NyIgc3Ryb2tlLWRhc2hhcnJheT0iMyA0IiBkPSJNNDYgNjlWOTIiLz4KPHRleHQgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDYiIHk9IjIxIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNiIgbGV0dGVyLXNwYWNpbmc9IjMiPk04MzwvdGV4dD4KPC9zdmc+Cg==" alt=""><span class="label"><strong>Midnight City</strong><br><small>M83 · 4 min 03</small></span><span class="eq">${arr(8,i=>`<i style="height:${[9,15,24,17,11,22,18,8][i]}px;animation-delay:-${i*.23}s"></i>`)}</span>`,'line')+'<small style="display:block;margin-top:12px">Spotify · Aperçu fictif</small>'
  journalPreview()
  renderGoals()
  const start=date.slice(0,4)+'-01-01'
@@ -3416,6 +3879,8 @@ function render(write=true){
  renderGarden()
  if(inCalendar)calendarPage()
  if(inBooks)booksPage()
+ if(inTodos)todoPage()
+ $('.user').textContent=(S.nickname||user?.displayName||'H').trim().slice(0,1).toUpperCase()||'H'
  if(write)save()
  refreshOverflow()
 }
@@ -3423,14 +3888,11 @@ function moodButtons(){return `<div class="moods">${moods.map((s,i)=>B('feel:'+i
 
 
 function pause(){cancelAnimationFrame(cycle);cycle=0;celestial(minute)}
-$('#sky').oninput=e=>{let v=+e.target.value;pause();celestial(v)}
-$('#sky').onpointerdown=e=>{pause();e.target.setPointerCapture(e.pointerId)}
-$('#sky').onkeydown=()=>{if(cycle)pause()}
-$('#sky').onpointermove=e=>{if(e.target.hasPointerCapture(e.pointerId)){let box=e.target.getBoundingClientRect();celestial(Math.min(1439,Math.max(0,1440*(e.clientX-box.left)/box.width)))}}
+bindSky()
 function play(){
  if(cycle)return pause()
  const start=performance.now(),at=minute
- function update(now){const delta=(now-start)/12000;if(delta>=1){minute=at;pause();return}cycle=requestAnimationFrame(update);celestial(at+1440*delta)}
+ function update(now){const delta=(now-start)/12000;if(delta>=1){minute=localMinute();pause();return}cycle=requestAnimationFrame(update);celestial(at+1440*delta)}
  cycle=requestAnimationFrame(update)
 }
 const del=(what,i)=>i===undefined?'':B('remove:'+what+':'+i,I('trash',15)+' Supprimer','sub')
@@ -3439,7 +3901,7 @@ document.onclick=e=>{
  let btn=e.target.closest('[data-do]');if(!btn)return
  if(loading)return
  let [a,i,d]=btn.dataset.do.split(':'),j=+i
- if(actionLife(a,i,d)||studioAction(a,i,btn)||journalAction(a,i)||gardenAction(a,i,d)||calAction(a,i,d))return
+ if(nextAction(a,i,d)||actionLife(a,i,d)||studioAction(a,i,btn)||journalAction(a,i)||gardenAction(a,i,d)||calAction(a,i,d))return
  switch(a){
  case 'quick':{
  const t=$('.quick input').value.trim()
@@ -3455,7 +3917,7 @@ document.onclick=e=>{
  }else{const input=$('.quick input');input.setCustomValidity('Saisis une tâche.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}
  $('.quick input').focus();break}
  case 'close':dlg.close();break
- case 'cycle':play();break
+ case 'cycle':if(cycle){pause();celestial(localMinute())}else{cancelAnimationFrame(skyReturn);play()}break
  case 'selectedDay':dlg.close();navigate(false);render(false);break
  case 'home':{
  const refresh=date!==today&&!inJournal
@@ -3486,7 +3948,6 @@ document.onclick=e=>{
  case 'select':S.book=j;dlg.close();render();if(inBooks){window.scrollTo({top:0,behavior:reduce()?'instant':'smooth'});motion($('.featured'))}break
  case 'mood':modal('Humeur · '+fmt(date,{day:'numeric',month:'long'}),moodButtons());break
  case 'feel':S.moods[date]=j;render();dlg.close();motion($('#feelings .chosenMood'));notify('Humeur enregistrée');break
- case 'spotify':modal('Spotify · Démonstration','<p>Le morceau et les statistiques sont des exemples. Aucun compte connecté.</p><br><h3>Cette semaine · 6 h 42</h3>'+['M83','Bonobo','Men I Trust'].map((n,k)=>'<div class="stat">'+n+meter([.88,.6,.35][k],'#28bd7a')+'</div>').join(''));break
  case 'rpg':navigate('aventure');break
  case 'quest':
  if(i==='journal')navigate('lueur')
@@ -3494,16 +3955,18 @@ document.onclick=e=>{
  break
  }
 }
-$('#nav').innerHTML=[['home','layout-grid','Aujourd’hui'],['month','calendar-week','Calendrier'],['write','notebook','Lueur'],['bookshelf','books','Bibliothèque'],['rpg','sword','Aventure']].map(([a,k,n],i)=>B(a,badge(a)+n,i?'':'current')).join('')
+$('#nav').innerHTML=[['home','layout-grid','Aujourd’hui'],['month','calendar-week','Calendrier'],['todos','list-check','Tâches'],['write','notebook','Notes'],['bookshelf','books','Livres']].map(([a,k,n],i)=>B(a,badge(a)+n,i?'':'current')).join('')
 $$('[data-i]').forEach(x=>x.innerHTML=I(x.dataset.i,18))
 $('.appearance').setAttribute('aria-label','Apparence')
 dlg.addEventListener('close',()=>{if($('#lost')&&$('#lost').parentElement!==document.body)document.body.append($('#lost'))})
-loadProfile().then(profile=>{S=profile;launch()}).catch(e=>{console.error(e.message);recovery()})
+$('#splash').innerHTML=floret()+'Horizon'
+startProfile().then(profile=>{S=profile;launch();firstRun()}).catch(e=>{console.error(e.message);recovery()})
 
 function eventForm(i){
  const [origin,index]=i?.split('~')||[date],hour=pendingTime??10
  pendingTime=null
- const [t,u,n,c,endDate=origin]=S.days[origin]?.events?.[index]||[pad(hour)+':00',pad((hour+1)%24)+':00','',0,hour===23?move(origin,1):origin]
+ const [t,u,n,c,endDate=origin]=S.days[origin]?.events?.[index]||slotSelection||[pad(hour)+':00',pad((hour+1)%24)+':00','',0,hour===23?move(origin,1):origin]
+ slotSelection=null
  form(i?'Événement':'Nouvel événement',field('n','Titre',n)+field('d','Date de début',origin,'date')+field('t','Début',t,'time')+field('endDate','Date de fin',endDate,'date')+field('u','Fin',u,'time')+selectField('c','Catégorie',types,String(c))+(i?B('deleteEvent:'+origin+':'+index,'Supprimer','sub'):''),v=>{
  if(v.endDate<v.d||v.d===v.endDate&&v.u<=v.t){
   const f=$('[name=u]');f.setCustomValidity('La fin doit suivre le début. Vérifie la date de fin.');f.reportValidity();f.form.oninput=()=>f.setCustomValidity('');return false
@@ -3512,6 +3975,7 @@ function eventForm(i){
  date=v.d;items('events').push([v.t,v.u,v.n,+v.c,v.endDate]);muted.delete(+v.c);S.muted=[...muted];render()
  if(inCalendar&&$('.timeline'))$('.timeline').scrollTop=(mins(v.t)/60-1)*parseFloat(getComputedStyle($('.timeline')).getPropertyValue('--hour'))
  })
+ $('#modal form').classList.add('eventFields')
  const fields=$('#modal form').elements
  fields.d.onchange=()=>{if(fields.endDate.value===origin||fields.endDate.value<fields.d.value)fields.endDate.value=fields.d.value}
 }
